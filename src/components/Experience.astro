@@ -1,5 +1,6 @@
 ---
 import type { Lang } from '../types';
+import { routes, workPath } from '../lib/i18n';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 interface Props {
@@ -10,30 +11,39 @@ const pt = lang === 'pt';
 ---
 
 <section class="section" id="career" aria-labelledby="background">
-  <h2 id="background">{ui[lang].sections.career}</h2>
+  <div><h2 id="background">{ui[lang].sections.career}</h2></div>
   <div class="copy">
     <p>
       {
         pt
-          ? 'Sou Norberto Milton Paiva Knebel, advogado e pesquisador de Ijuí, no Rio Grande do Sul. Me formei em Direito na FADERGS e fiz o mestrado na Universidade La Salle, em Canoas, onde estudei as transformações do bairro Humaitá, em Porto Alegre.'
+          ? 'Sou Norberto Milton Paiva Knebel, advogado e pesquisador de Ijuí, no Rio Grande do Sul. Cursei Direito na FADERGS e fiz o mestrado na Universidade La Salle, em Canoas, onde estudei as transformações do bairro Humaitá, em Porto Alegre.'
           : 'I’m Norberto Milton Paiva Knebel, a lawyer and researcher from Ijuí, in southern Brazil. I studied law at FADERGS and earned a master’s degree from Universidade La Salle in Canoas, where I studied changes in Porto Alegre’s Humaitá neighbourhood.'
       }
     </p>
     <p>
+      {pt ? 'Em 2021, defendi a ' : 'In 2021, I defended the '}
+      <a href={workPath(lang, 'cidades-inteligentes-e-participacao')}
+        >{pt ? 'primeira tese' : 'first thesis'}</a
+      >
       {
         pt
-          ? 'Em 2021, defendi a primeira tese do Doutorado em Direitos Humanos da Unijuí. Voltei à universidade para o pós-doutorado, com bolsa da CAPES, em um projeto sobre direito à moradia e vulnerabilidade.'
-          : 'In 2021, I defended the first thesis in Unijuí’s doctoral programme in Human Rights. I returned to the university as a CAPES postdoctoral fellow to study housing rights and vulnerability.'
+          ? ' do Doutorado em Direitos Humanos da Unijuí. Voltei à universidade para o pós-doutorado, com bolsa da CAPES, em um projeto sobre direito à moradia e vulnerabilidade.'
+          : ' in Unijuí’s doctoral programme in Human Rights. I returned to the university as a CAPES postdoctoral fellow to study housing rights and vulnerability.'
       }
     </p>
     <p>
       {pt ? 'Sou sócio da ' : 'I am a partner at '}<a href={profile.firm}>Knebel &amp; Knebel</a>
       {
         pt
-          ? 'e atuo também na área de proteção de dados pessoais.'
-          : 'and also work in personal data protection.'
+          ? ' e trabalho com proteção de dados pessoais.'
+          : ' and work in personal data protection.'
       }
     </p>
+    <div class="links">
+      <a class="outbound" href={routes.background[lang]}
+        >{pt ? 'Trajetória completa' : 'Full background'}</a
+      >
+    </div>
   </div>
 </section>
 <style>
@@ -45,6 +55,20 @@ const pt = lang === 'pt';
   .copy {
     max-width: 40em;
     font-size: 1.105rem;
+  }
+  .links {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.8rem;
+    font-size: 1rem;
+  }
+  .links a {
+    color: var(--link);
+    text-underline-offset: 0.28em;
+  }
+  .links a:hover {
+    color: var(--ink);
   }
   p + p {
     margin-top: 1rem;

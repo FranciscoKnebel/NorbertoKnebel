@@ -28,7 +28,7 @@ const destinations = [
     href: routes.publications[lang],
     section: Astro.url.pathname.startsWith(routes.publications[lang]),
   },
-  { label: sections.career, href: prefix + '#career' },
+  { label: sections.career, href: prefix ? routes.background[lang] : '#career' },
   { label: sections.contact, href: '#contact' },
 ];
 ---
