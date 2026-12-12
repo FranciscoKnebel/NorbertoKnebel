@@ -22,11 +22,15 @@ const sections = {
   reviews: pt ? 'Pareceres' : 'Peer review',
 };
 const description = pt
-  ? 'Na graduação em Direito, estudei as ocupações urbanas e o acesso à moradia. No mestrado e no doutorado, estudei como a segurança privada e as plataformas digitais mudam a vida nas cidades.'
-  : 'As a law undergraduate, I studied urban occupations and access to housing. During my master’s and PhD, I studied how private security and digital platforms change life in cities.';
+  ? 'Na graduação em Direito, estudei as ocupações urbanas e o acesso à moradia. No mestrado e no doutorado, investiguei como a segurança privada e as plataformas digitais mudam a vida nas cidades.'
+  : 'As a law undergraduate, I studied urban occupations and access to housing. During my master’s and PhD, I explored how private security and digital platforms change life in cities.';
 const courses = [
-  { label: pt ? 'Especializações' : 'Postgraduate specialisations', list: postgraduate },
-  { label: pt ? 'Formação complementar' : 'Continuing education', list: training },
+  {
+    id: 'specialisations',
+    label: pt ? 'Especializações' : 'Postgraduate specialisations',
+    list: postgraduate,
+  },
+  { id: 'training', label: pt ? 'Formação complementar' : 'Continuing education', list: training },
 ];
 ---
 
@@ -39,6 +43,7 @@ const courses = [
         </a>
       ))
     }
+    <a class="outbound" href={routes.cv[lang]}>{ui[lang].sections.cv}</a>
   </nav>
   <section id="education">
     <h2>{sections.education}</h2>
@@ -76,8 +81,8 @@ const courses = [
       }
     </ol>
     {
-      courses.map(({ label, list }) => (
-        <details>
+      courses.map(({ id, label, list }) => (
+        <details id={id}>
           <summary>
             {label} ({list.length})
           </summary>
@@ -191,6 +196,14 @@ const courses = [
     </ul>
   </section>
 </ContentPage>
+<script>
+  function expandTarget() {
+    const current = document.getElementById(location.hash.slice(1));
+    if (current instanceof HTMLDetailsElement) current.open = true;
+  }
+  expandTarget();
+  window.addEventListener('hashchange', expandTarget);
+</script>
 <style>
   .index,
   .links {
