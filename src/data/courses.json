@@ -1,0 +1,116 @@
+{
+  "postgraduate": [
+    {
+      "start": 2024,
+      "end": 2025,
+      "title": "Recursos Gramaticais para Revisão Textual",
+      "institution": "Faculdade Iguaçu"
+    },
+    {
+      "start": 2024,
+      "end": 2025,
+      "title": "MBA em Gestão de Pessoas e Recursos Humanos",
+      "institution": "Faculdade Focus"
+    },
+    {
+      "start": 2022,
+      "title": "Segurança da Informação",
+      "institution": "Faculdade Focus"
+    },
+    {
+      "start": 2022,
+      "title": "Direito Tributário",
+      "institution": "Faculdade Focus"
+    },
+    {
+      "start": 2018,
+      "end": 2019,
+      "title": "Direito Ambiental",
+      "institution": "Centro Universitário das Faculdades Metropolitanas Unidas (FMU)",
+      "paper": "O ecossocialismo como crítica ao Direito"
+    },
+    {
+      "start": 2016,
+      "title": "Direito Penal e Processo Penal",
+      "institution": "Faculdade Meridional (IMED)",
+      "paper": "Magistratura e pensamento jurídico crítico no Brasil: o caso do Movimento Direito Alternativo no Rio Grande do Sul"
+    }
+  ],
+  "training": [
+    {
+      "start": 2024,
+      "title": "Gestão e Fiscalização de Contratos Administrativos",
+      "institution": "Enap",
+      "hours": 40
+    },
+    {
+      "start": 2023,
+      "title": "Revista Científica: Qualificação para novos editores",
+      "institution": "UERGS",
+      "hours": 90
+    },
+    {
+      "start": 2022,
+      "title": "Design for Privacy",
+      "lang": "en",
+      "institution": "Instituto de Tecnologia e Sociedade",
+      "hours": 7
+    },
+    {
+      "start": 2021,
+      "title": "Cybersecurity Essentials",
+      "lang": "en",
+      "institution": "Cisco Networking Academy",
+      "hours": 10
+    },
+    {
+      "start": 2020,
+      "title": "Introdução aos métodos ágeis",
+      "institution": "Canal Valor",
+      "hours": 3
+    },
+    {
+      "start": 2020,
+      "title": "Big data e inteligência artificial como sabedoria tecnológica da indústria",
+      "institution": "Instituto Euvaldo Lodi",
+      "hours": 12
+    },
+    {
+      "start": 2019,
+      "end": 2020,
+      "title": "Blockchain Tezos: Introdução à Programação",
+      "institution": "Instituto de Tecnologia e Sociedade",
+      "hours": 6
+    },
+    {
+      "start": 2019,
+      "title": "Cidades Inteligentes e dados abertos",
+      "institution": "Instituto de Tecnologia e Sociedade",
+      "hours": 8
+    },
+    {
+      "start": 2019,
+      "title": "Michel Foucault: arqueologia do saber, genealogia do poder, ética",
+      "institution": "Unijuí",
+      "hours": 9
+    },
+    {
+      "start": 2018,
+      "title": "Curso introdutório de Direito Urbano para profissionais da Advocacia",
+      "institution": "Escola Superior de Advocacia, OAB/RS",
+      "hours": 16
+    },
+    {
+      "start": 2016,
+      "title": "3º Curso de Métodos e Técnicas de Pesquisa Empírica em Direito",
+      "institution": "Universidade La Salle",
+      "hours": 20
+    },
+    {
+      "start": 2012,
+      "title": "Extensão universitária em Políticas Públicas e Práticas Sociais",
+      "institution": "FADERGS",
+      "hours": 16
+    }
+  ]
+}

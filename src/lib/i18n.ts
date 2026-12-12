@@ -3,6 +3,7 @@ import type { Lang, Localized } from '../types';
 
 export const routes = {
   home: { pt: '/', en: '/en/' },
+  background: { pt: '/trajetoria/', en: '/en/background/' },
   privacy: { pt: '/privacidade/', en: '/en/privacy/' },
   publications: { pt: '/publicacoes/', en: '/en/publications/' },
 } satisfies Record<string, Localized>;
