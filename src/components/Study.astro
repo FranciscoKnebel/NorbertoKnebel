@@ -1,0 +1,91 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import type { Lang } from '../types';
+import { ui } from '../data/ui';
+import type { topics } from '../data/topics';
+import { profile } from '../data/profile';
+import { workById, publications } from '../lib/publications';
+import { homePath, routes, workPath } from '../lib/i18n';
+import ContentPage from './ContentPage.astro';
+import Publication from './Publication.astro';
+import TopicArt from './TopicArt.astro';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'studies'>;
+  topic: (typeof topics)[number];
+}
+const { lang, entry, topic } = Astro.props;
+const { Content } = await render(entry);
+const t = ui[lang].research;
+const { summary } = entry.data;
+const title = topic.title[lang];
+const readings = topic.readings.map(workById);
+const related = publications.filter((work) => work.topics.includes(topic.id));
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description: summary,
+  url: new URL(topic.paths[lang], Astro.site).href,
+  inLanguage: lang,
+  about: { '@id': new URL('/#person', Astro.site).href, '@type': 'Person', name: profile.name },
+  citation: readings.map((work) => new URL(workPath(lang, work.id), Astro.site).href),
+};
+---
+
+<ContentPage
+  lang={lang}
+  title={title}
+  description={summary}
+  back={{ href: homePath(lang) + '#research', label: t.title }}
+  structuredData={schema}
+>
+  <div class="text">
+    <TopicArt topic={topic.id} />
+    <div class="prose"><Content /></div>
+  </div>
+  <section data-pagefind-ignore aria-labelledby="read">
+    <div class="heading">
+      <h2 id="read">{lang === 'pt' ? 'Leituras sugeridas' : 'Suggested reading'}</h2>
+      <a class="outbound" href={routes.publications[lang] + '?topic=' + topic.id}
+        >{lang === 'pt' ? 'Publicações sobre o tema' : 'Works on this topic'} ({related.length})</a
+      >
+    </div>
+    {readings.map((work) => <Publication lang={lang} work={work} />)}
+  </section>
+</ContentPage>
+<style>
+  .text {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+    margin-top: 2.25rem;
+    border-top: 1px solid var(--line);
+    padding-top: 2.4rem;
+  }
+  .text :global(h2:first-child) {
+    margin-top: 0;
+  }
+  section {
+    margin-top: 2.4rem;
+  }
+  section h2 {
+    font-size: clamp(1.85rem, 3vw, 2.45rem);
+  }
+  .heading {
+    gap: 0.3rem 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 45rem) {
+    .text {
+      display: block;
+      padding-top: 1.6rem;
+      margin-top: 1.75rem;
+    }
+    .text :global(svg) {
+      margin-bottom: 1.2rem;
+    }
+  }
+</style>
