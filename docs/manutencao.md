@@ -36,6 +36,10 @@ O Astro atualiza os componentes durante o desenvolvimento. O Pagefind lê o HTML
 
 O catálogo exporta `/publications.bib` e um arquivo em `/bib/<id>.bib` por trabalho. Os dois currículos ficam em `/cv/norberto-knebel-pt.pdf` e `/cv/norberto-knebel-en.pdf`. Não edite os arquivos em `dist/`. Eles são recriados a cada compilação.
 
+## Dependências de compilação
+
+O [package.json](../package.json) fixa `css-what` em 8.1.0 apenas na árvore de `svgo@4.1.0`. Essa combinação permite usar a [versão corrigida](https://github.com/advisories/GHSA-4x64-245j-54h4) no Node.js 24. Em futuras atualizações do SVGO, confira `npm ls css-what` e `npm audit`, remova a exceção quando a dependência já vier corrigida e teste a geração dos ícones.
+
 ## Validação local
 
 ```sh
@@ -49,7 +53,7 @@ npm run validate:html
 npx --no-install playwright test
 ```
 
-O Playwright usa a porta 4327 e encerra a prévia ao terminar. Para compilar e testar em uma etapa, use `npm test`. Os testes percorrem as páginas nos temas claro e escuro, verificam links internos e fragmentos, executam o axe e exercitam menu, filtros, busca, idiomas, metadados, créditos, downloads e impressão. A [validação de qualidade](../.github/workflows/quality.yml) inclui o [Lighthouse](../lighthouserc.json) e guarda os dois currículos como artefatos.
+O Playwright usa a porta 4327. A opção `--ignore-lock` mantém o Astro em primeiro plano e permite ao Playwright encerrar a prévia ao terminar. Para compilar e testar em uma etapa, use `npm test`. Os testes percorrem as páginas nos temas claro e escuro, verificam links internos e fragmentos, executam o axe e exercitam menu, filtros, busca, idiomas, metadados, créditos, downloads e impressão. A [validação de qualidade](../.github/workflows/quality.yml) inclui o [Lighthouse](../lighthouserc.json) e guarda os dois currículos como artefatos.
 
 Para ensaiar a conferência do site em um segundo terminal, mantenha a prévia do build identificado acima na porta 4328 e execute o comando abaixo.
 
@@ -59,7 +63,7 @@ PUBLIC_SITE_URL=http://127.0.0.1:4328 EXPECTED_REVISION="$(git rev-parse HEAD)" 
 
 ## Stack de revisão
 
-A implantação inicial foi dividida em uma base e onze branches locais cumulativas. A versão completa está em `stack/11-entrega`. Para conferir uma etapa, compare a branch da linha anterior com a da etapa em questão. Por exemplo, `git diff stack/02-bibliografia...stack/03-publicacoes` mostra a integração do catálogo.
+A versão inicial foi dividida em uma base e doze branches locais cumulativas. A versão completa está em `stack/12-dependencias`. Para conferir uma etapa, compare a branch da linha anterior com a da etapa em questão. Por exemplo, `git diff stack/02-bibliografia...stack/03-publicacoes` mostra a integração do catálogo.
 
 | Branch                  | Conteúdo acrescentado                                               |
 | ----------------------- | ------------------------------------------------------------------- |
@@ -75,6 +79,7 @@ A implantação inicial foi dividida em uma base e onze branches locais cumulati
 | `stack/09-qualidade`    | Testes de acessibilidade, metadados e publicação                    |
 | `stack/10-navegacao`    | Links diretos para os resultados da trajetória e revisão das fontes |
 | `stack/11-entrega`      | Validação contínua, publicação manual e documentação                |
+| `stack/12-dependencias` | Atualização das dependências e controle da prévia nos testes        |
 
 ## Publicação futura
 
