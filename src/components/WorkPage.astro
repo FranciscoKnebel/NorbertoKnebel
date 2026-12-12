@@ -5,7 +5,7 @@ import Publication from './Publication.astro';
 import type { Lang } from '../types';
 import { catalog, kindLabel, subjects } from '../data/catalog';
 import { ui } from '../data/ui';
-import { workById, publications, isThesis, doiLink } from '../lib/publications';
+import { workById, publications, isThesis, doiLink, openAlexLink } from '../lib/publications';
 import { bibEntry, reference } from '../lib/bibliography';
 import { scholarlyWork } from '../lib/structured-data';
 import { routes, workPath } from '../lib/i18n';
@@ -17,7 +17,15 @@ const { lang, id } = Astro.props;
 const work = workById(id);
 const t = catalog[lang];
 const kind = kindLabel(work, lang);
-const source = work.type === 'phd' ? t.defense : work.type === 'chapter' ? t.source : t.open;
+const sourceURL = new URL(work.url);
+const needsAccount = sourceURL.hostname === 'editoraunijui.com.br';
+function sourceLabel() {
+  if (work.type === 'phd') return t.defense;
+  if (sourceURL.hostname === 'www.academia.edu') return t.academia;
+  if (sourceURL.pathname.endsWith('.pdf')) return t.pdf;
+  if (work.type === 'chapter' || needsAccount) return t.source;
+  return t.open;
+}
 const thesis = isThesis(work);
 const companion =
   work.type === 'masters'
@@ -106,7 +114,7 @@ const volume = [
       {
         work.editors && (
           <>
-            <dt>{t.editor}</dt>
+            <dt>{work.publisher === 'CONPEDI' ? t.coordination : t.editor}</dt>
             <dd>{work.editors.join(' · ')}</dd>
           </>
         )
@@ -194,7 +202,14 @@ const volume = [
           </form>
         )
       }
-      <a href={work.url} class={work.type === 'phd' ? 'outbound' : 'button'}>{source}</a>
+      <a href={work.url} class={work.type === 'phd' ? 'outbound' : 'button'}>{sourceLabel()}</a>
+      {
+        work.pdf && (
+          <a class="outbound" href={work.pdf}>
+            {t.pdf}
+          </a>
+        )
+      }
       {
         work.alternate && (
           <a class="outbound" href={work.alternate}>
@@ -202,7 +217,14 @@ const volume = [
               ? lang === 'pt'
                 ? 'Acervo da La Salle'
                 : 'La Salle repository'
-              : t.alt}
+              : 'BDJur'}
+          </a>
+        )
+      }
+      {
+        work.openAlex && (
+          <a class="outbound" href={openAlexLink(work.openAlex)}>
+            {t.archive}
           </a>
         )
       }
@@ -214,6 +236,13 @@ const volume = [
         )
       }
     </div>
+    {
+      needsAccount && (
+        <p class="access copy" data-pagefind-ignore>
+          {t.account}
+        </p>
+      )
+    }
     <section id="cite" data-pagefind-ignore>
       <h2>{t.citation}</h2>
       <p lang="pt" id="reference" class="copy">{reference(work)}</p>
@@ -298,6 +327,10 @@ const volume = [
     align-items: center;
     gap: 0.5rem 1.6rem;
     margin-top: 2rem;
+  }
+  .access {
+    margin-top: 0.8rem;
+    font-size: 0.96rem;
   }
   .actions span {
     color: var(--link);

@@ -19,7 +19,9 @@
     "pages": "e251",
     "doi": "10.7213/revdireconsoc.v15i1.29497",
     "url": "https://periodicos.pucpr.br/direitoeconomico/article/view/29497",
-    "alternate": "https://dialnet.unirioja.es/servlet/articulo?codigo=10111573",
+    "issn": "2179-8214",
+    "pdf": "https://dialnet.unirioja.es/descarga/articulo/10111573.pdf",
+    "openAlex": "W4404176259",
     "topics": ["data", "housing"],
     "summary": {
       "pt": "A indústria 4.0 promete ganhos ambientais, mas também cria riscos. O artigo investiga como o Direito pode lidar com ambos.",
@@ -42,6 +44,8 @@
     "pages": "897-943",
     "doi": "10.12957/rdc.2023.62342",
     "url": "https://www.e-publicacoes.uerj.br/rdc/article/view/62342",
+    "issn": "2317-7721",
+    "openAlex": "W4389303272",
     "topics": ["city"],
     "summary": {
       "pt": "Os autores revisitam a reforma urbana brasileira e perguntam por que a desigualdade persiste nas cidades apesar dos avanços na legislação.",
@@ -69,6 +73,9 @@
     "pages": "1686-1713",
     "doi": "10.1590/2179-8966/2022/62903",
     "url": "https://www.scielo.br/j/rdp/a/5NSMRCFsLQr3P5djCHHKfCN/?lang=en",
+    "issn": "2179-8966",
+    "pdf": "https://www.scielo.br/j/rdp/a/5NSMRCFsLQr3P5djCHHKfCN/?lang=en&format=pdf",
+    "openAlex": "W4387620162",
     "topics": ["city"],
     "summary": {
       "pt": "Quem consegue participar das decisões sobre a cidade? O artigo propõe formas de incluir no planejamento grupos que enfrentam barreiras diferentes.",
@@ -97,6 +104,8 @@
     "doi": "10.18623/rvd.v19i43.2257",
     "url": "https://ojs.veredasjournal.com/index.php/veredas/article/view/2257",
     "alternate": "https://bdjur.stj.jus.br/handle/2011/165341",
+    "issn": "2179-8699",
+    "openAlex": "W4415153377",
     "topics": ["city", "data"],
     "summary": {
       "pt": "O artigo investiga em que condições as ferramentas digitais podem ampliar a participação de moradores nas decisões sobre a cidade.",
@@ -124,6 +133,9 @@
     "pages": "258-274",
     "doi": "10.5102/rdi.v19i1.8096",
     "url": "https://publicacoesacademicas.uniceub.br/rdi/en/article/view/8096",
+    "issn": "2237-1036",
+    "pdf": "https://publicacoesacademicas.uniceub.br/rdi/en/article/download/8096/pdf",
+    "openAlex": "W4224609726",
     "topics": ["city", "data"],
     "summary": {
       "pt": "Quando empresas controlam as redes digitais da cidade, que poder de decisão resta aos moradores? O artigo discute como eles podem recuperar esse espaço.",
@@ -146,6 +158,9 @@
     "pages": "162-177",
     "doi": "10.18226/22370021.v11.n3.08",
     "url": "https://sou.ucs.br/etc/revistas/index.php/direitoambiental/article/view/10694",
+    "issn": "2237-0021",
+    "pdf": "https://sou.ucs.br/etc/revistas/index.php/direitoambiental/article/download/10694/5002",
+    "openAlex": "W4212781312",
     "topics": ["city"],
     "summary": {
       "pt": "O estudo acompanha como diretrizes internacionais de política urbana chegam ao plano diretor, instrumento de planejamento dos municípios brasileiros.",
@@ -167,7 +182,9 @@
     "issue": "2",
     "pages": "45-61",
     "doi": "10.24067/rjfa7;18.2:1191",
-    "url": "https://www.academia.edu/82983437/",
+    "url": "https://www.academia.edu/82983437/O_Direito_De_Vizinhan%C3%A7a_Sob_a_Publiciza%C3%A7%C3%A3o_Do_Direito_Urban%C3%ADstico_O_Estudo_De_Impacto_De_Vizinhan%C3%A7a_Em_Megaeventos_e_a_Gest%C3%A3o_Democr%C3%A1tica_Das_Cidades",
+    "issn": "2447-9055",
+    "openAlex": "W4293145812",
     "topics": ["city"],
     "summary": {
       "pt": "A partir dos megaeventos no Brasil, os autores discutem como o estudo de impacto de vizinhança pode dar voz a moradores afetados por grandes obras.",
@@ -190,6 +207,9 @@
     "pages": "1002-1033",
     "doi": "10.1590/2179-8966/2020/46944",
     "url": "https://www.scielo.br/j/rdp/a/hTqmGJVy7FP5PWq4Z7RsbCG/?lang=pt",
+    "issn": "2179-8966",
+    "pdf": "https://www.scielo.br/j/rdp/a/hTqmGJVy7FP5PWq4Z7RsbCG/?lang=pt&format=pdf",
+    "openAlex": "W3034060846",
     "topics": ["data"],
     "summary": {
       "pt": "Como o consentimento previsto na LGPD se relaciona com a venda de previsões de comportamento? O artigo acompanha a transformação de hábitos cotidianos em mercadoria.",
@@ -212,6 +232,8 @@
     "pages": "218-237",
     "doi": "10.26843/direitoedesenvolvimento.v12i1.1399",
     "url": "https://pbagora.s3.amazonaws.com/2021/07/30150359/document.pdf#page=217",
+    "issn": "2236-0859",
+    "openAlex": "W3191312172",
     "topics": ["data"],
     "summary": {
       "pt": "O artigo examina como a venda direta de eletricidade entre consumidores por meio de contratos inteligentes se encaixa nas regras do setor elétrico brasileiro.",
@@ -237,6 +259,8 @@
     "issue": "1",
     "pages": "192-217",
     "url": "https://revistas.unaerp.br/paradigma/pt_BR/article/view/1954",
+    "issn": "2318-8650",
+    "pdf": "https://revistas.unaerp.br/paradigma/pt_BR/article/download/1954/1848",
     "topics": ["data"],
     "summary": {
       "pt": "Quando consumidores passam a fabricar objetos em casa, como ficam a segurança dos produtos e a propriedade intelectual? O estudo analisa essas questões na impressão 3D.",
@@ -263,6 +287,9 @@
     "pages": "1536-1559",
     "doi": "10.21783/rei.v6i3.506",
     "url": "https://www.estudosinstitucionais.com/REI/article/view/506",
+    "issn": "2447-5467",
+    "pdf": "https://www.estudosinstitucionais.com/REI/article/download/506/652",
+    "openAlex": "W3128903077",
     "topics": ["data"],
     "summary": {
       "pt": "O estudo examina como a publicidade orienta escolhas de consumo e propõe que os usuários possam auditar os algoritmos usados pelas plataformas.",
@@ -284,6 +311,9 @@
     "issue": "95",
     "pages": "266-289",
     "url": "https://www.portaldeperiodicos.idp.edu.br/direitopublico/article/view/3713",
+    "issn": "2236-1766",
+    "pdf": "https://www.portaldeperiodicos.idp.edu.br/direitopublico/article/download/3713/Fornasier%3B%20Knebel%2C%202020",
+    "openAlex": "W3126058897",
     "topics": ["data", "city"],
     "summary": {
       "pt": "Cada viagem gera dados de localização que ajudam a orientar o transporte urbano. Os autores analisam como a LGPD se aplica ao uso e à circulação desses dados.",
@@ -306,6 +336,9 @@
     "pages": "309-346",
     "doi": "10.22293/2179-507x.v12i28.1435",
     "url": "https://revistas.faculdadedamas.edu.br/index.php/cihjur/article/view/1435",
+    "issn": "2179-507X",
+    "pdf": "https://revistas.faculdadedamas.edu.br/index.php/cihjur/article/download/1435/1024",
+    "openAlex": "W3130198579",
     "topics": ["data"],
     "summary": {
       "pt": "O artigo propõe incorporar a proteção de dados e a liberdade de escolha ao código dos sistemas que recomendam música, filmes e outros bens culturais.",
@@ -328,6 +361,9 @@
     "pages": "174-194",
     "doi": "10.5433/2178-8189.2020v24n3p174",
     "url": "https://ojs.uel.br/revistas/uel/index.php/iuris/article/view/42212",
+    "issn": "2178-8189",
+    "pdf": "https://ojs.uel.br/revistas/uel/index.php/iuris/article/download/42212/28422",
+    "openAlex": "W3111398733",
     "topics": ["data"],
     "summary": {
       "pt": "Se uma empresa administra os documentos de um órgão público, como garantir que a população continue a ter acesso a essas informações?",
@@ -354,6 +390,9 @@
     "pages": "227-244",
     "doi": "10.18316/redes.v8i2.6756",
     "url": "https://revistas.unilasalle.edu.br/index.php/redes/article/view/6756",
+    "issn": "2318-8081",
+    "pdf": "https://revistas.unilasalle.edu.br/index.php/redes/article/download/6756/pdf",
+    "openAlex": "W3040342313",
     "topics": ["data"],
     "summary": {
       "pt": "O artigo distingue Deep Web e Dark Web e discute como as investigações de mercados clandestinos afetam a privacidade dos usuários.",
@@ -375,6 +414,9 @@
     "issue": "43",
     "pages": "207-228",
     "url": "https://revista.unisal.br/lo/index.php/direitoepaz/article/view/1279",
+    "issn": "2359-5035",
+    "pdf": "https://revista.unisal.br/lo/index.php/direitoepaz/article/download/1279/546",
+    "openAlex": "W3115953587",
     "topics": ["data"],
     "summary": {
       "pt": "Os autores defendem que a população participe das decisões sobre o desenvolvimento e a adoção de sistemas de inteligência artificial.",
@@ -401,6 +443,9 @@
     "pages": "e5104",
     "doi": "10.18617/liinc.v16i1.5104",
     "url": "https://revista.ibict.br/liinc/article/view/5104",
+    "issn": "1808-3536",
+    "pdf": "https://revista.ibict.br/liinc/article/download/5104/4634",
+    "openAlex": "W3034805041",
     "topics": ["data"],
     "summary": {
       "pt": "Os autores comparam os usos que empresas e governos fazem dos dados pessoais gerados em comunicações on-line.",
@@ -427,6 +472,9 @@
     "pages": "76-94",
     "doi": "10.5585/prismaj.v19n1.16828",
     "url": "https://periodicos.uninove.br/prisma/article/view/16828",
+    "issn": "1983-9286",
+    "pdf": "https://periodicos.uninove.br/prisma/article/download/16828/8255",
+    "openAlex": "W3036801364",
     "topics": ["data", "city"],
     "summary": {
       "pt": "O estudo pergunta como proteger a privacidade nas cidades quando drones coletam dados pessoais e os cruzam com informações de outros dispositivos.",
@@ -453,6 +501,9 @@
     "pages": "116-129",
     "doi": "10.46560/meritum.v15i1.7771",
     "url": "https://revista.fumec.br/index.php/meritum/article/view/7771",
+    "issn": "2238-6939",
+    "pdf": "https://revista.fumec.br/index.php/meritum/article/download/7771/pdf_1",
+    "openAlex": "W3096645101",
     "topics": ["data"],
     "summary": {
       "pt": "Os autores comparam a criação de um tipo penal específico para o phishing com medidas educativas e de prevenção à fraude digital.",
@@ -474,6 +525,9 @@
     "issue": "28",
     "pages": "53-72",
     "url": "https://periodicoseletronicos.ufma.br/index.php/revistahumus/article/view/13420",
+    "issn": "2236-4358",
+    "pdf": "https://periodicoseletronicos.ufma.br/index.php/revistahumus/article/download/13420/7797",
+    "openAlex": "W3035832890",
     "topics": ["data", "law"],
     "summary": {
       "pt": "O artigo aproxima a ética de Rosi Braidotti e a metáfora do ciborgue de Donna Haraway para discutir a liberdade de modificar o próprio corpo.",
@@ -496,6 +550,9 @@
     "pages": "1-15",
     "doi": "10.26668/IndexLawJournals/2525-989X/2018.v4i2.4711",
     "url": "https://www.indexlaw.org/index.php/revistaDireitoUrbanistico/pt_BR/article/view/4711",
+    "issn": "2525-989X",
+    "pdf": "https://www.indexlaw.org/index.php/revistaDireitoUrbanistico/pt_BR/article/download/4711/pdf",
+    "openAlex": "W2912287357",
     "topics": ["city", "data"],
     "summary": {
       "pt": "Os autores discutem como os moradores podem assumir o controle das ferramentas de planejamento urbano que hoje orientam a gestão empresarial das cidades.",
@@ -518,6 +575,9 @@
     "pages": "133-146",
     "doi": "10.55663/rbdu.v4i6.582",
     "url": "https://biblioteca.ibdu.org.br/direitourbanistico/article/view/582",
+    "issn": "2448-1386",
+    "pdf": "https://biblioteca.ibdu.org.br/direitourbanistico/article/download/582/360",
+    "openAlex": "W4235335036",
     "topics": ["city", "law"],
     "summary": {
       "pt": "Norberto relaciona as lutas dos movimentos sociais pelo direito à cidade com a crítica marxista da forma jurídica.",
@@ -539,6 +599,9 @@
     "issue": "1",
     "pages": "250-269",
     "url": "https://revistas.unaerp.br/rcd/pt_BR/article/view/640",
+    "issn": "2358-7008",
+    "pdf": "https://revistas.unaerp.br/rcd/pt_BR/article/download/640/pdf",
+    "openAlex": "W2746804788",
     "topics": ["city", "housing"],
     "summary": {
       "pt": "O estudo analisa como o Movimento dos Trabalhadores Sem-Teto mobiliza a Constituição de 1988 em sua luta por moradia.",
