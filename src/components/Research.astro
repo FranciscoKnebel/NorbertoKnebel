@@ -1,0 +1,77 @@
+---
+import { topics } from '../data/topics';
+import { ui } from '../data/ui';
+import TopicArt from './TopicArt.astro';
+import type { Lang } from '../types';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section id="research" class="section" aria-labelledby="areas">
+  <div class="heading"><h2 id="areas">{ui[lang].research.title}</h2></div>
+  <div class="topics">
+    {
+      topics.map((topic) => (
+        <article>
+          <TopicArt topic={topic.id} />
+          <h3>
+            <a href={topic.source}>{topic.title[lang]}</a>
+          </h3>
+          <p class="copy">{topic.summary[lang]}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+<style>
+  .topics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  article {
+    position: relative;
+    --gutter: clamp(1.35rem, 3.1vw, 3rem);
+    padding-inline: var(--gutter);
+    border-left: 1px solid var(--line);
+  }
+  article:first-child {
+    padding-left: 0;
+    border: none;
+  }
+  article:last-child {
+    padding-right: 0;
+  }
+  h3 {
+    margin: 1.15rem 0 0.65rem;
+  }
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  @media (max-width: 47rem) {
+    .topics {
+      display: block;
+    }
+    article {
+      padding: 0;
+      border: 0;
+      display: grid;
+      grid-template-columns: 3.4rem 1fr;
+      column-gap: 1.05rem;
+    }
+    article + article {
+      margin-top: 2rem;
+    }
+    article :global(svg) {
+      width: 100%;
+      height: auto;
+      grid-row: span 2;
+    }
+    h3 {
+      margin: 0.2rem 0 0.45rem;
+    }
+  }
+</style>

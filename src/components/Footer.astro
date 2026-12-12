@@ -1,0 +1,132 @@
+---
+import type { Lang } from '../types';
+import { ui } from '../data/ui';
+import { profile } from '../data/profile';
+import { routes } from '../lib/i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { footer } = ui[lang];
+---
+
+<footer class="shell" id="contact">
+  <div class="section">
+    <div>
+      <h2>{footer.title}</h2>
+      <div class="email">
+        <a href={'mailto:' + profile.email}>{profile.email}</a>
+        <button
+          id="copy-address"
+          type="button"
+          hidden
+          title={footer.copy}
+          aria-label={footer.copy}
+          data-success={footer.copied}
+          data-failed={footer.failed}
+        >
+          <Icon name="copy" /><Icon name="check" />
+        </button>
+        <span role="status"></span>
+      </div>
+    </div>
+    <div class="profiles">
+      {Object.values(profile.profiles).map(({ href, label }) => <a href={href}>{label}</a>)}
+      <a href={profile.firm}>{footer.firm}</a>
+    </div>
+  </div>
+  <div class="credits">
+    <span>© {new Date().getFullYear()} {profile.name}</span>
+    <a href={routes.privacy[lang]}>{footer.privacy}</a>
+    <a href="#top">{footer.top}</a>
+  </div>
+</footer>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('#copy-address')!;
+  const status = copy.nextElementSibling!;
+  let reset: number;
+  if (navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(copy.previousElementSibling!.textContent!.trim());
+        copy.classList.add('success');
+        status.textContent = copy.dataset.success!;
+      } catch {
+        status.textContent = copy.dataset.failed!;
+      }
+      window.clearTimeout(reset);
+      reset = window.setTimeout(() => {
+        copy.classList.remove('success');
+        status.textContent = '';
+      }, 3000);
+    });
+  }
+</script>
+<style>
+  .section,
+  .email,
+  .credits,
+  .profiles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .section {
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .profiles {
+    gap: 0 1.8rem;
+    font-weight: 510;
+  }
+  .profiles a,
+  .credits a {
+    padding-block: 0.72rem;
+  }
+  a:hover,
+  button:hover {
+    color: var(--link);
+  }
+  .email {
+    margin-top: 1rem;
+    position: relative;
+    gap: 0.5rem;
+  }
+  .email a {
+    font-size: clamp(1rem, 2vw, 1.65rem);
+    color: var(--link);
+    letter-spacing: -0.025em;
+  }
+  .email a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.23em;
+  }
+  .email button:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .success :global(.copy),
+  button:not(.success) :global(.check) {
+    display: none;
+  }
+  [role='status'] {
+    font-size: 0.9rem;
+    position: absolute;
+    top: 100%;
+  }
+  .credits {
+    border-top: 1px solid var(--line);
+    gap: 0.25rem 1.75rem;
+    padding-block: 1.2rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .credits span {
+    margin-right: auto;
+  }
+</style>
