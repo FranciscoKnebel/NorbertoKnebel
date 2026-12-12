@@ -1,6 +1,7 @@
 {
   "events": [
     {
+      "id": "conpedi-2024",
       "date": "2024-09-20",
       "title": "Neoliberalismo e direito dos desastres: abordagem crítica ao conceito de cidades resilientes",
       "event": "XIII Encontro Internacional do CONPEDI",
@@ -12,6 +13,7 @@
       "location": "Montevidéu, Uruguai"
     },
     {
+      "id": "seminario-moradia-2024",
       "date": "2024-05-15",
       "title": "Vulnerabilidades sociais e o direito à moradia: habitação social e favelização no sistema de dados do IBGE",
       "event": "I Seminário de Direito à Moradia e Vulnerabilidades Sociais",
@@ -23,6 +25,7 @@
       "location": "Unijuí, Ijuí"
     },
     {
+      "id": "ipdms-2023",
       "date": "2023-08-24",
       "title": "Crise político-normativa e recomposição da esquerda a partir da pesquisa militante",
       "event": "IX Seminário Nacional do Instituto de Pesquisa, Direitos e Movimentos Sociais (IPDMS)",
@@ -34,6 +37,7 @@
       "location": "Faculdade de Direito da UFMG, Belo Horizonte"
     },
     {
+      "id": "direitos-humanos-2023",
       "date": "2023",
       "title": "Diretrizes internacionais para o direito à moradia durante a pandemia da COVID-19: neoliberalismo, remoções forçadas e o desprezo sistemático aos direitos humanos",
       "event": "XX Congresso Internacional de Direitos Humanos",
@@ -44,6 +48,7 @@
       "href": "https://lattes.cnpq.br/4232557221807840"
     },
     {
+      "id": "abrasd-2022",
       "date": "2022-12",
       "title": "Neoconservadorismo, cidades e superexploração racial do trabalho",
       "event": "XIII Congresso Internacional da ABraSD",
@@ -55,6 +60,7 @@
       "location": "UnB, Brasília"
     },
     {
+      "id": "seminario-2021",
       "date": "2021-08-20",
       "title": "Direito urbanístico na era das cidades inteligentes",
       "event": "III Seminário Discente do Doutorado em Direitos Humanos",
@@ -66,6 +72,7 @@
       "location": "Unijuí, online"
     },
     {
+      "id": "seminario-2020",
       "date": "2020-05-27",
       "title": "Cidade e novas tecnologias: desafios para a regulação",
       "event": "II Seminário Discente do Doutorado em Direitos Humanos",
@@ -77,6 +84,7 @@
       "location": "Unijuí, online"
     },
     {
+      "id": "seminario-2019",
       "date": "2019-08-22",
       "title": "Direito à cidade e cidades inteligentes",
       "event": "I Seminário do Doutorado em Direitos Humanos",
@@ -88,6 +96,7 @@
       "location": "Unijuí, Ijuí"
     },
     {
+      "id": "conpedi-2018",
       "date": "2018-11",
       "title": "Smart cities no atual estágio da cidade-empresa: perspectivas tecnopolíticas para o direito à cidade",
       "event": "XXVII Congresso Nacional do CONPEDI",
@@ -99,6 +108,7 @@
       "location": "Porto Alegre"
     },
     {
+      "id": "abrasd-2017",
       "date": "2017-11-08",
       "title": "Direito e metageografia: virada espacial na criminologia crítica",
       "event": "VIII Congresso da ABraSD",
@@ -110,6 +120,7 @@
       "location": "Unisinos, Porto Alegre"
     },
     {
+      "id": "conpedi-2016",
       "date": "2016",
       "title": "Gentrificação e criminalidade urbana: uma abordagem a partir da sociologia urbana e da criminologia crítica",
       "event": "V Encontro Internacional do CONPEDI",
@@ -121,6 +132,7 @@
       "location": "Montevidéu, Uruguai"
     },
     {
+      "id": "sipe-2014",
       "date": "2014",
       "title": "A Utopia de Thomas Morus e o discurso ideal do aparelho judiciário estatal",
       "event": "Salão de Iniciação Científica, Pesquisa e Extensão",
@@ -134,6 +146,7 @@
   ],
   "interviews": [
     {
+      "id": "entrevista-unijui",
       "title": "Participação da população no planejamento urbano é assunto de tese de doutorado",
       "date": "2022",
       "event": "Unijuí",
@@ -144,6 +157,7 @@
       }
     },
     {
+      "id": "capitalismo-de-vigilancia",
       "date": "2020-07-20",
       "title": "O que é o capitalismo de vigilância?",
       "event": "Capitalistas de Merda, episódio 7",

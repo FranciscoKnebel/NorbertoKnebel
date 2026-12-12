@@ -212,12 +212,8 @@ const volume = [
       }
       {
         work.alternate && (
-          <a class="outbound" href={work.alternate}>
-            {work.type === 'masters'
-              ? lang === 'pt'
-                ? 'Acervo da La Salle'
-                : 'La Salle repository'
-              : 'BDJur'}
+          <a class="outbound" href={work.alternate.href}>
+            {work.alternate.label}
           </a>
         )
       }

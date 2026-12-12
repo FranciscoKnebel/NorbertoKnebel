@@ -90,7 +90,7 @@ test('clearing a running query prevents stale hits after the engine loads', asyn
   await page.getByRole('button', { name: 'Clear', exact: true }).click();
   release();
   await input.fill('Bedin');
-  await expect(page.locator('#search-results a[href="/en/background/"]')).toBeVisible();
+  await expect(page.locator('#search-results a[href="/en/background/#education"]')).toBeVisible();
   await expect(
     page.locator('#search-results a[href="/en/publications/gentrificacao-do-humaita/"]'),
   ).toHaveCount(0);
@@ -129,3 +129,31 @@ test('results arrive in batches, with keyboard focus moved to the new items', as
   ).toBeVisible();
   await expect(page.locator('#more')).toBeHidden();
 });
+
+for (const [lang, term, fragment] of [
+  ['pt', 'Morus', 'sipe-2014'],
+  ['en', 'Cisco', 'cybersecurity-essentials'],
+  ['pt', 'Tributário', 'direito-tributario'],
+] as const) {
+  test(
+    'a result for ' + term + ' reveals the matching item in the background',
+    async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 820 });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(routes.search[lang]);
+      await page.getByRole('searchbox').fill(term);
+      const result = page.locator('#search-results a[href^="' + routes.background[lang] + '"]');
+      const path = routes.background[lang] + '#' + fragment;
+      await expect(result).toHaveAttribute('href', path);
+      await result.click();
+      await expect(page).toHaveURL(path);
+      const target = page.locator('details[open] li#' + fragment);
+      await expect(target).toContainText(term);
+      await expect(target).toBeInViewport();
+      const other = lang === 'pt' ? 'en' : 'pt';
+      await page.locator('.languages a[hreflang="' + other + '"]').click();
+      await expect(page).toHaveURL(routes.background[other] + '#' + fragment);
+      await expect(target).toBeInViewport();
+    },
+  );
+}

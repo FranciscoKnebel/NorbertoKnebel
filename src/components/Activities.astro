@@ -21,8 +21,8 @@ const formatDate = (iso: string) => {
 
 <ul class="activities">
   {
-    items.map(({ date, title, event, href, role, location }) => (
-      <li>
+    items.map(({ id, date, title, event, href, role, location }) => (
+      <li id={id}>
         <time datetime={date}>{formatDate(date)}</time>
         <div>
           <h3 lang="pt">
