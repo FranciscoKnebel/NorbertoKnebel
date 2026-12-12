@@ -1,12 +1,23 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import { localePaths } from './src/lib/i18n';
+import sirv from 'sirv';
+import { localePaths, routes } from './src/lib/i18n';
 
 export default defineConfig({
   site: 'https://norberto.knebel.inf.br',
   integrations: [
+    {
+      name: 'local-pagefind',
+      hooks: {
+        'astro:server:setup'({ server }) {
+          // Let the dev server use the same local search index as the static build.
+          server.middlewares.use('/pagefind', sirv('dist/pagefind', { dev: true }));
+        },
+      },
+    },
     sitemap({
+      filter: (url) => !Object.values(routes.search).includes(new URL(url).pathname),
       serialize(item) {
         const paths = localePaths(new URL(item.url).pathname);
         item.links = Object.entries(paths).map(([lang, path]) => ({
