@@ -10,6 +10,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const { footer } = ui[lang];
+const { columns: _, ...profiles } = profile.profiles;
 ---
 
 <footer class="shell" id="contact">
@@ -34,7 +35,7 @@ const { footer } = ui[lang];
       </div>
     </div>
     <div class="profiles">
-      {Object.values(profile.profiles).map(({ href, label }) => <a href={href}>{label}</a>)}
+      {Object.values(profiles).map(({ href, label }) => <a href={href}>{label}</a>)}
       <a href={profile.firm}>{footer.firm}</a>
     </div>
   </div>

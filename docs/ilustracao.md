@@ -2,7 +2,13 @@
 
 A abertura e as imagens de compartilhamento usam [a mesma ilustração](../src/assets/guaiba.webp), gerada com a ferramenta integrada ImageGen e codificada em WebP com Sharp. É uma interpretação artística de Porto Alegre. A composição não pretende reproduzir uma vista topográfica exata.
 
-## Prompt
+## Edição da gravura
+
+O ImageGen removeu o disco alaranjado do céu a partir da gravura original. A versão editada conserva a orla, a chaminé da Usina do Gasômetro e os prédios ao fundo. O arquivo WebP tem 1536 por 1024 pixels.
+
+Edit the supplied 1536 by 1024 landscape engraving of the Guaíba waterfront in Porto Alegre for the website. Remove the large vermilion sun completely. Fill its entire area with the same clean white sky as the neighboring background. Keep the skyline, individual rooftop silhouettes and antennae sharp against the white sky, and keep the small engraved horizontal clouds and flying birds already present. Leave no circle, outline, halo, orange ink, tint, or trace of any celestial body. Retain the original dark navy ink engraving, fine hatching, trees, architecture, people, water, curved path, chimney and all other details as closely as possible. Preserve the exact original framing and scale, natural tapering at all four edges, white border and 3:2 landscape aspect ratio. The full drawing must fit inside the canvas. No additions, new objects, lettering or background texture.
+
+## Prompt original
 
 Use case: illustration-story
 Asset type: standalone editorial spot illustration for an academic website about cities, law and human rights. Landscape composition, 3:2, very high resolution.

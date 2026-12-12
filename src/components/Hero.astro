@@ -17,7 +17,7 @@ const { hero } = ui[lang];
   <div class="byline">
     <p class="eyebrow">{profile.role[lang]}</p>
     <h1 id="name" data-pagefind-meta={'title:' + profile.name}>
-      Norberto <br />Knebel<span aria-hidden="true">.</span>
+      Norberto <br />Knebel
     </h1>
     <p class="bio">{hero.bio}</p>
     <div class="actions">
@@ -34,8 +34,8 @@ const { hero } = ui[lang];
     quality={82}
     priority
     alt={lang === 'pt'
-      ? 'Gravura da orla do Guaíba em Porto Alegre, com a chaminé da Usina do Gasômetro e o sol vermelho.'
-      : 'Illustration of the Guaíba waterfront in Porto Alegre, with the Gasômetro chimney and a red sun.'}
+      ? 'Gravura da orla do Guaíba em Porto Alegre, com a chaminé da Usina do Gasômetro.'
+      : 'Engraving of the Guaíba waterfront in Porto Alegre with the Gasômetro chimney.'}
   />
 </section>
 <style>
@@ -55,9 +55,6 @@ const { hero } = ui[lang];
     letter-spacing: -0.042em;
     line-height: 0.895;
     margin: 0.265em 0 0.115em -0.042em;
-  }
-  h1 span {
-    color: var(--accent);
   }
   .bio {
     max-width: 23em;

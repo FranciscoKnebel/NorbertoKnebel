@@ -19,10 +19,7 @@ const { topic } = Astro.props;
 >
   {
     topic === 'city' && (
-      <>
-        <circle cx="45" cy="17" r="12" fill="var(--accent)" stroke="none" />
-        <path d="M3 54h64M9 54V25h13v29m-3-29V12l13-5v47m0-28h13v28M46 30l12-4v28M25 17h2m-2 7h2m-2 7h2m-2 7h2m-2 7h2m-13-14h3m-3 6h3m-3 6h3m19-12h4m-4 6h4m-4 6h4m10-10h2m-2 6h2m-2 6h2M62 54v-8m0 1c-7 0-3-14 0-14s7 14 0 14Z" />
-      </>
+      <path d="M3 54h64M9 54V25h13v29m-3-29V12l13-5v47m0-28h13v28M46 30l12-4v28M25 17h2m-2 7h2m-2 7h2m-2 7h2m-2 7h2m-13-14h3m-3 6h3m-3 6h3m19-12h4m-4 6h4m-4 6h4m10-10h2m-2 6h2m-2 6h2M62 54v-8m0 1c-7 0-3-14 0-14s7 14 0 14Z" />
     )
   }
   {
@@ -37,19 +34,16 @@ const { topic } = Astro.props;
           [46, 52],
           [23, 53],
           [9, 37],
+          [32, 31],
         ].map(([x, y]) => (
           <circle cx={x} cy={y} r="3.7" fill="var(--paper)" />
         ))}
-        <circle cx="32" cy="31" r="7.5" fill="var(--accent)" stroke="none" />
       </>
     )
   }
   {
     topic === 'housing' && (
-      <>
-        <circle cx="47" cy="18" r="12" stroke="none" fill="var(--accent)" />
-        <path d="M6 32 27 13l21 19M12 27v15m29-15v15m-20 0V30h11v12M53 43v-9m0 2c-7 0-3-13 0-13s7 13 0 13ZM6 45q5 4 10 0t10 0 10 0 10 0 10 0 10 0M6 53q5 4 10 0t10 0 10 0 10 0 10 0 10 0" />
-      </>
+      <path d="M6 32 27 13l21 19M12 27v15m29-15v15m-20 0V30h11v12M53 43v-9m0 2c-7 0-3-13 0-13s7 13 0 13ZM6 45q5 4 10 0t10 0 10 0 10 0 10 0 10 0M6 53q5 4 10 0t10 0 10 0 10 0 10 0 10 0" />
     )
   }
 </svg>
