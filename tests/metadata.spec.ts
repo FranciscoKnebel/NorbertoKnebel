@@ -1,0 +1,142 @@
+import { expect, test } from '@playwright/test';
+import { globSync, readFileSync } from 'node:fs';
+import sharp from 'sharp';
+import { jsonLd } from '../src/lib/structured-data';
+import { localePaths, routes } from '../src/lib/i18n';
+import { workById } from '../src/lib/publications';
+import { profile } from '../src/data/profile';
+
+test('sharing assets and metadata use the active language and current identity', async ({
+  page,
+}) => {
+  await page.route(/^https:/, (route) => route.abort());
+  const base = 'https://norberto.knebel.inf.br';
+  const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
+  expect(readFileSync('dist/robots.txt', 'utf8')).toContain(base + '/sitemap-index.xml');
+  for (const [route, image] of [
+    ['/en/', '/og-image.en.png'],
+    ['/', '/og-image.pt.png'],
+  ]) {
+    await page.goto(route);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', base + route);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      base + image,
+    );
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+      'content',
+      base + image,
+    );
+    const person = JSON.parse(
+      (await page.locator('script[type="application/ld+json"]').textContent())!,
+    );
+    expect(person['@type']).toEqual('Person');
+    expect(person.sameAs).toContain('https://orcid.org/0000-0003-0674-8872');
+    expect(sitemap).toContain('href="' + base + route + '"');
+    expect(await sharp('dist' + image).metadata()).toMatchObject({
+      format: 'png',
+      width: 1200,
+      height: 630,
+    });
+  }
+  for (const size of [192, 512]) {
+    expect(await sharp(`dist/icon-${size}.png`).metadata()).toMatchObject({
+      width: size,
+      height: size,
+    });
+  }
+});
+
+test('404 offers both home pages and stays out of the index', async ({ page }) => {
+  await page.route(/^https:/, (route) => route.abort());
+  await page.goto('/404.html');
+  await expect(page).toHaveTitle('Página não encontrada | Norberto Knebel');
+  await expect(page.locator('main a[href="/en/"]')).toBeVisible();
+  await expect(page.locator('main a[href="/"]')).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('link[rel="canonical"], link[rel="alternate"]')).toHaveCount(0);
+  expect(readFileSync('dist/sitemap-0.xml', 'utf8')).not.toContain('/404');
+});
+
+test('locale pairs preserve a work identifier and JSON-LD keeps text inside the script', () => {
+  for (const route of ['/en/publications/demo', '/publicacoes/demo/']) {
+    expect(localePaths(route)).toEqual({ en: '/en/publications/demo/', pt: '/publicacoes/demo/' });
+  }
+  const node = { name: '</script><div>Research & teaching</div>' };
+  expect(jsonLd(node)).not.toContain('<');
+  expect(JSON.parse(jsonLd(node))).toEqual(node);
+});
+
+test('all translated pages point to the matching record and preserve contributor roles', async ({
+  page,
+}) => {
+  const domain = 'norberto.knebel.inf.br';
+  for (const path of ['CNAME', 'public/CNAME', 'dist/CNAME']) {
+    expect(readFileSync(path, 'utf8').trim(), path).toEqual(domain);
+  }
+  const origin = 'https://' + domain;
+  const files = globSync('**/index.html', { cwd: 'dist' });
+  const heads = files.map(
+    (file) => readFileSync('dist/' + file, 'utf8').split('</head>')[0] + '</head></html>',
+  );
+  const metadata = await page.evaluate(
+    (heads) =>
+      heads.map((html) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const values = (name: string) =>
+          Array.from(doc.getElementsByName(name), (el) => el.getAttribute('content'));
+        const links = Array.from(doc.querySelectorAll<HTMLLinkElement>('link[rel="alternate"]'));
+        const schema = doc.querySelector('script[type="application/ld+json"]')?.textContent;
+        return {
+          lang: doc.documentElement.lang,
+          author: values('author'),
+          canonical: doc.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href,
+          alternates: Object.fromEntries(links.map((link) => [link.hreflang, link.href])),
+          robots: values('robots'),
+          title: values('citation_title'),
+          authors: values('citation_author'),
+          doi: values('citation_doi'),
+          data: schema ? JSON.parse(schema) : null,
+        };
+      }),
+    heads,
+  );
+  const indexed = [];
+  for (const [i, head] of metadata.entries()) {
+    const path = '/' + files[i].replace(/index\.html$/, '');
+    const lang = path.startsWith('/en/') ? 'en' : 'pt';
+    expect(head.lang, path).toEqual(lang);
+    expect(head.author, path).toEqual([profile.name]);
+    if (path === routes.search[lang]) {
+      expect(head.robots, path).toEqual(['noindex']);
+      expect(head.canonical, path).toBeUndefined();
+      continue;
+    }
+    const { pt, en } = localePaths(path);
+    expect(head.canonical, path).toEqual(origin + path);
+    expect(head.alternates, path).toEqual({
+      pt: origin + pt,
+      en: origin + en,
+      'x-default': origin + pt,
+    });
+    expect(head.robots, path).toEqual([]);
+    indexed.push(head.canonical);
+    if (!path.startsWith(routes.publications[lang]) || path === routes.publications[lang]) continue;
+    const work = workById(path.slice(routes.publications[lang].length, -1));
+    expect(head.title, path).toEqual([work.title]);
+    expect(head.authors, path).toEqual(work.authors);
+    expect(head.doi, path).toEqual(work.doi ? [work.doi] : []);
+    expect(head.data.url, path).toEqual(head.canonical);
+    expect(
+      head.data.author.map((person: { name: string }) => person.name),
+      path,
+    ).toEqual(work.authors);
+    expect(
+      head.data.translator?.map((person: { name: string }) => person.name),
+      path,
+    ).toEqual(work.translators);
+  }
+  const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
+  const locations = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]);
+  expect(indexed.sort()).toEqual(locations.sort());
+});
