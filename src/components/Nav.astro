@@ -29,6 +29,7 @@ const destinations = [
     section: Astro.url.pathname.startsWith(routes.publications[lang]),
   },
   { label: sections.career, href: prefix ? routes.background[lang] : '#career' },
+  { label: sections.cv, href: routes.cv[lang] },
   { label: sections.contact, href: '#contact' },
 ];
 ---
@@ -103,7 +104,7 @@ const destinations = [
   function close() {
     menu.setAttribute('aria-expanded', 'false');
   }
-  window.matchMedia('(max-width: 54rem)').addEventListener('change', close);
+  window.matchMedia('(max-width: 59rem)').addEventListener('change', close);
   menu.addEventListener('click', () => {
     menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
   });
@@ -196,7 +197,7 @@ const destinations = [
     color: var(--accent);
   }
   .links {
-    gap: clamp(1.4rem, 2.5vw, 2.6rem);
+    gap: clamp(1.1rem, 2.12vw, 2rem);
   }
   .links a {
     position: relative;
@@ -260,7 +261,7 @@ const destinations = [
   #theme[aria-pressed='true'] :global(.moon) {
     display: none;
   }
-  @media (max-width: 54rem) {
+  @media (max-width: 59rem) {
     header:has(button[hidden]#menu) {
       position: static;
     }
