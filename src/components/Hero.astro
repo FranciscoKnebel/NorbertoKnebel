@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { Lang } from '../types';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
+import { routes } from '../lib/i18n';
 import city from '../assets/guaiba.webp';
 import Icon from './Icon.astro';
 interface Props {
@@ -18,7 +19,7 @@ const { hero } = ui[lang];
     <h1 id="name">Norberto<br />Knebel<span aria-hidden="true">.</span></h1>
     <p class="bio">{hero.bio}</p>
     <div class="actions">
-      <a class="button" href="#publications"><Icon name="book" />{hero.works}</a>
+      <a class="button" href={routes.publications[lang]}><Icon name="book" />{hero.works}</a>
       <a class="button secondary" href={profile.profiles.lattes.href}
         ><Icon name="document" />{hero.cv}</a
       >

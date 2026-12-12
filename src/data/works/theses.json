@@ -1,6 +1,10 @@
 [
   {
     "id": "cidades-inteligentes-e-participacao",
+    "shortTitle": {
+      "pt": "Cidades inteligentes e participação",
+      "en": "Smart cities and participation"
+    },
     "type": "phd",
     "title": "Cidades inteligentes e participação: crítica da economia política do espaço urbano contemporâneo",
     "year": 2021,
@@ -19,6 +23,10 @@
   },
   {
     "id": "gentrificacao-do-humaita",
+    "shortTitle": {
+      "pt": "A gentrificação do Humaitá",
+      "en": "Gentrification in Humaitá"
+    },
     "type": "masters",
     "title": "Questão urbana, seletividade penal e arquitetura do medo: a gentrificação do Humaitá em Porto Alegre/RS",
     "year": 2017,
@@ -38,6 +46,10 @@
   },
   {
     "id": "resumo-humaita",
+    "shortTitle": {
+      "pt": "Gentrificação no Humaitá, resumo",
+      "en": "Gentrification in Humaitá, abstract"
+    },
     "type": "thesis-abstract",
     "title": "Questão urbana, seletividade penal e arquitetura do medo: a gentrificação do Humaitá em Porto Alegre/RS",
     "year": 2018,

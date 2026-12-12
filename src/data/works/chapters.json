@@ -1,6 +1,10 @@
 [
   {
     "id": "austeridade-fiscal",
+    "shortTitle": {
+      "pt": "Austeridade fiscal e direitos humanos",
+      "en": "Fiscal austerity and human rights"
+    },
     "type": "chapter",
     "title": "Liberalismo, liberismo e austeridade fiscal: uma análise sobre como a hegemonia neoliberal fragilizou a luta pelos direitos humanos",
     "year": 2024,
@@ -17,6 +21,10 @@
   },
   {
     "id": "direito-e-sociedade-em-batman",
+    "shortTitle": {
+      "pt": "Direito e sociedade em Batman",
+      "en": "Law and society in Batman"
+    },
     "type": "chapter",
     "title": "“I am the law” - O direito e a sociedade em Batman: The Dark Knight Returns",
     "year": 2022,
@@ -33,6 +41,10 @@
   },
   {
     "id": "condominios-fechados",
+    "shortTitle": {
+      "pt": "Lógica penal nos condomínios fechados",
+      "en": "Punishment in gated communities"
+    },
     "type": "chapter",
     "title": "A privatização da lógica penal nos condomínios fechados",
     "year": 2020,
@@ -49,6 +61,10 @@
   },
   {
     "id": "ecossocialismo-e-bem-viver",
+    "shortTitle": {
+      "pt": "Ecossocialismo e bem viver",
+      "en": "Ecosocialism and buen vivir"
+    },
     "type": "chapter",
     "title": "Ecossocialismo e bem viver como crítica à concepção do direito de desenvolvimento sustentável",
     "year": 2020,
@@ -67,6 +83,10 @@
   },
   {
     "id": "fals-borda",
+    "shortTitle": {
+      "pt": "Colonialismo intelectual em Fals Borda",
+      "en": "Fals Borda and intellectual colonialism"
+    },
     "type": "chapter",
     "title": "Sobre o colonialismo intelectual em Fals Borda: para uma educação crítica do/no direito",
     "year": 2019,
@@ -85,6 +105,10 @@
   },
   {
     "id": "consciencia-juridica-japonesa",
+    "shortTitle": {
+      "pt": "Consciência jurídica japonesa",
+      "en": "Japanese legal consciousness"
+    },
     "type": "translation",
     "title": "De uma questão local a uma indagação universal: a transformação da ideia de Kawashima sobre a consciência jurídica japonesa",
     "year": 2019,

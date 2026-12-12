@@ -1,0 +1,9 @@
+---
+import WorkPage from '../../components/WorkPage.astro';
+import { publications } from '../../lib/publications';
+export function getStaticPaths() {
+  return publications.map(({ id }) => ({ params: { id } }));
+}
+---
+
+<WorkPage id={Astro.params.id!} lang="pt" />

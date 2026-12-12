@@ -1,0 +1,335 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from './Icon.astro';
+import Publication from './Publication.astro';
+import type { Lang } from '../types';
+import { catalog, kindLabel, subjects } from '../data/catalog';
+import { ui } from '../data/ui';
+import { workById, publications, isThesis, doiLink } from '../lib/publications';
+import { bibEntry, reference } from '../lib/bibliography';
+import { scholarlyWork } from '../lib/structured-data';
+import { routes, workPath } from '../lib/i18n';
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const work = workById(id);
+const t = catalog[lang];
+const kind = kindLabel(work, lang);
+const source = work.type === 'phd' ? t.defense : work.type === 'chapter' ? t.source : t.open;
+const thesis = isThesis(work);
+const companion =
+  work.type === 'masters'
+    ? workById('resumo-humaita')
+    : work.type === 'thesis-abstract'
+      ? workById('gentrificacao-do-humaita')
+      : undefined;
+const subjectsHere = subjects.filter(({ id }) => work.topics.includes(id));
+const similar = publications.filter(
+  (other) =>
+    other.id !== id && other !== companion && other.topics.some((x) => work.topics.includes(x)),
+);
+const score = (candidate: typeof work) =>
+  candidate.topics.filter((id) => work.topics.includes(id)).length * 3 +
+  Number(candidate.type === work.type);
+const related = similar.sort((a, b) => score(b) - score(a)).slice(0, 2);
+const [start, end] = work.pages?.split('-') ?? [];
+const formatDate = (date: string) =>
+  new Date(date + 'T12:00:00Z').toLocaleDateString(lang === 'pt' ? 'pt-BR' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+const volume = [
+  work.volume && 'v. ' + work.volume,
+  work.issue && 'n. ' + work.issue,
+  work.pages &&
+    (thesis
+      ? work.pages + ' f.'
+      : work.pages.startsWith('e')
+        ? work.pages
+        : 'p. ' + work.pages.replace('-', lang === 'pt' ? ' a ' : ' to ')),
+]
+  .filter(Boolean)
+  .join(' · ');
+---
+
+<Layout
+  lang={lang}
+  title={work.shortTitle[lang] + ' (' + work.year + ')'}
+  description={work.summary[lang]}
+  structuredData={scholarlyWork(work, lang, Astro.site!)}
+>
+  <Fragment slot="head">
+    <meta name="citation_title" content={work.title} />
+    {work.authors.map((author) => <meta name="citation_author" content={author} />)}
+    <meta
+      name="citation_publication_date"
+      content={work.date?.replaceAll('-', '/') ?? String(work.year)}
+    />
+    {work.doi && <meta name="citation_doi" content={work.doi} />}
+    {work.isbn && <meta name="citation_isbn" content={work.isbn} />}
+    {work.issn && <meta name="citation_issn" content={work.issn} />}
+    {
+      (work.type === 'article' || work.type === 'thesis-abstract') && (
+        <meta name="citation_journal_title" content={work.venue} />
+      )
+    }
+    {work.type === 'conference' && <meta name="citation_conference_title" content={work.venue} />}
+    {thesis && <meta name="citation_dissertation_institution" content={work.venue} />}
+    {work.volume && <meta name="citation_volume" content={work.volume} />}
+    {work.issue && <meta name="citation_issue" content={work.issue} />}
+    {!thesis && start && <meta name="citation_firstpage" content={start} />}
+    {end && <meta name="citation_lastpage" content={end} />}
+  </Fragment>
+  <article class="work">
+    <a class="outbound" data-pagefind-ignore href={routes.publications[lang] + '#' + work.id}
+      >{ui[lang].sections.publications}</a
+    >
+    <p class="eyebrow">
+      {kind} · {work.date && work.type === 'column' ? formatDate(work.date) : work.year}
+    </p>
+    <h1 lang={work.lang} data-pagefind-meta="title">{work.title}</h1>
+    <p class="intro copy">{work.summary[lang]}</p>
+    <dl>
+      <dt>{t.authors}</dt><dd>{work.authors.join(' · ')}</dd>
+      {
+        work.translators && (
+          <>
+            <dt>{t.translator}</dt>
+            <dd>{work.translators.join(' · ')}</dd>
+          </>
+        )
+      }
+      {
+        work.editors && (
+          <>
+            <dt>{t.editor}</dt>
+            <dd>{work.editors.join(' · ')}</dd>
+          </>
+        )
+      }
+      <dt>{thesis ? t.institution : t.published}</dt>
+      <dd>
+        <span lang="pt">{work.venue}</span>
+        {work.publisher && <span> · {work.publisher}</span>}
+        {volume && <div>{volume}</div>}
+      </dd>
+      {
+        work.advisor && (
+          <>
+            <dt>{t.advisor}</dt>
+            <dd>{work.advisor}</dd>
+          </>
+        )
+      }
+      {
+        work.date && thesis && (
+          <>
+            <dt>{t.date}</dt>
+            <dd>
+              <time datetime={work.date}>{formatDate(work.date)}</time>
+            </dd>
+          </>
+        )
+      }
+      {
+        work.doi && (
+          <>
+            <dt>DOI</dt>
+            <dd>
+              <a href={doiLink(work.doi)}>{work.doi}</a>
+            </dd>
+          </>
+        )
+      }
+      {
+        work.isbn && (
+          <>
+            <dt>ISBN</dt>
+            <dd>{work.isbn}</dd>
+          </>
+        )
+      }
+      {
+        work.issn && (
+          <>
+            <dt>ISSN</dt>
+            <dd>{work.issn}</dd>
+          </>
+        )
+      }
+      <dt>{t.themes}</dt><dd class="subjects">
+        {
+          subjectsHere.map(({ id, title }) => (
+            <a href={routes.publications[lang] + '?topic=' + id}>{title[lang]}</a>
+          ))
+        }
+      </dd>
+    </dl>
+    <div class="actions" data-pagefind-ignore>
+      {
+        work.type === 'phd' && (
+          <form
+            method="post"
+            enctype="multipart/form-data"
+            action="https://virtual.unijui.edu.br/Portal/Modulos/modeloInformacoes/?4uVIbiuJKyC62Ne5ufPLGwmK8oJUPMdvFBFoSmVU0VONJcdsPFJeaNAX__SLA__NPaMjf7qQ9Zvnw__SLA__Z5z5rz46__PLS__EzjdA__IGL__="
+          >
+            <input type="hidden" name="id_arquivo" value="1945" />
+            <input type="hidden" name="nome_arquivo" value="Norberto Milton Paiva Knebel.pdf" />
+            <button class="button" type="submit">
+              <Icon name="download" />
+              {t.thesis}
+            </button>
+          </form>
+        )
+      }
+      <a href={work.url} class={work.type === 'phd' ? 'outbound' : 'button'}>{source}</a>
+      {
+        work.alternate && (
+          <a class="outbound" href={work.alternate}>
+            {work.type === 'masters'
+              ? lang === 'pt'
+                ? 'Acervo da La Salle'
+                : 'La Salle repository'
+              : t.alt}
+          </a>
+        )
+      }
+      {
+        companion && (
+          <a href={workPath(lang, companion.id)} class="outbound">
+            {kindLabel(companion, lang)} ({companion.year})
+          </a>
+        )
+      }
+    </div>
+    <section id="cite" data-pagefind-ignore>
+      <h2>{t.citation}</h2>
+      <p lang="pt" id="reference" class="copy">{reference(work)}</p>
+      <div class="actions">
+        <button
+          type="button"
+          class="button secondary"
+          hidden
+          data-copy="reference"
+          data-success={t.copied}
+          data-failed={t.failed}><Icon name="copy" size={18} />{t.copy}</button
+        >
+        <a class="outbound" href={'/bib/' + id + '.bib'} download
+          ><Icon name="download" size={18} />{t.bib}</a
+        >
+        <span role="status"></span>
+      </div>
+      <details><summary>BibTeX</summary><pre>{bibEntry(work)}</pre></details>
+    </section>
+    <section data-pagefind-ignore>
+      <h2>{t.related}</h2>
+      {related.map((other) => <Publication work={other} lang={lang} />)}
+    </section>
+  </article>
+</Layout>
+<style>
+  .work {
+    max-width: 54rem;
+    margin: auto;
+    padding-block: clamp(1.75rem, 4vw, 4rem) clamp(3rem, 6vw, 6rem);
+    overflow-wrap: anywhere;
+  }
+  .eyebrow {
+    margin-block: 2rem 1.25rem;
+    color: var(--link);
+    letter-spacing: 0.075em;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 4.12vw, 3.8rem);
+    letter-spacing: -0.032em;
+    line-height: 1.09;
+  }
+  .intro {
+    font-size: clamp(1.07rem, 1.65vw, 1.3rem);
+    max-width: 40em;
+    margin-top: 1.4rem;
+  }
+  h2 {
+    font-size: clamp(1.85rem, 3vw, 2.45rem);
+    margin-bottom: 1.25rem;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 1rem 1.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    margin-top: 2.4rem;
+  }
+  dt {
+    font-weight: 580;
+  }
+  dd {
+    color: var(--muted);
+  }
+  dd a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+  }
+  dd a:hover {
+    color: var(--ink);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.6rem;
+    margin-top: 2rem;
+  }
+  .actions span {
+    color: var(--link);
+    font-size: 0.94rem;
+  }
+  section {
+    margin-top: 3rem;
+  }
+  section#cite {
+    border-top: 1px solid var(--line);
+    padding-top: 2.5rem;
+  }
+  #cite .actions {
+    margin-top: 1rem;
+  }
+  details {
+    border: 0;
+    margin-top: 0.6rem;
+  }
+  summary {
+    width: fit-content;
+    gap: 1rem;
+    padding-block: 0.6rem;
+  }
+  pre {
+    font-size: 0.9rem;
+    background: color-mix(in srgb, var(--line) 30%, transparent);
+    padding: 1.25rem;
+    white-space: pre-wrap;
+  }
+  @media (max-width: 38rem) {
+    dl {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+    dt:not(:first-child) {
+      margin-top: 0.85rem;
+    }
+    .eyebrow {
+      margin-top: 1rem;
+    }
+  }
+</style>
