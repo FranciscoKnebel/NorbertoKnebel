@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import type { Lang } from '../types';
+import { homePath } from '../lib/i18n';
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  structuredData?: object;
+  noindex?: boolean;
+  back?: { href: string; label: string };
+}
+const { lang, title, description, structuredData, noindex, back } = Astro.props;
+---
+
+<Layout
+  lang={lang}
+  title={title}
+  description={description}
+  structuredData={structuredData}
+  noindex={noindex}
+>
+  <article class="content">
+    <a class="back outbound" data-pagefind-ignore href={back?.href ?? homePath(lang)}>
+      {back?.label ?? (lang === 'pt' ? 'Página inicial' : 'Home')}
+    </a>
+    <h1>{title}</h1>
+    <p class="copy intro">{description}</p>
+    <slot />
+  </article>
+</Layout>
+<style>
+  .content {
+    max-width: 54rem;
+    padding-block: clamp(1.8rem, 4vw, 4rem) clamp(4rem, 7vw, 7rem);
+    margin: auto;
+    overflow-wrap: anywhere;
+  }
+  .back {
+    font-size: 0.935rem;
+  }
+  h1 {
+    margin-block: 1.3rem 0.9rem;
+  }
+  .intro {
+    max-width: 40rem;
+    margin-bottom: 2.3rem;
+    font-size: clamp(1.08rem, 1.6vw, 1.26rem);
+    letter-spacing: -0.01em;
+  }
+</style>

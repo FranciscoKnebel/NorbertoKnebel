@@ -1,0 +1,58 @@
+---
+import type { Lang } from '../types';
+import { profile } from '../data/profile';
+import { ui } from '../data/ui';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const pt = lang === 'pt';
+---
+
+<section class="section" id="career" aria-labelledby="background">
+  <h2 id="background">{ui[lang].sections.career}</h2>
+  <div class="copy">
+    <p>
+      {
+        pt
+          ? 'Sou Norberto Milton Paiva Knebel, advogado e pesquisador de Ijuí, no Rio Grande do Sul. Me formei em Direito na FADERGS e fiz o mestrado na Universidade La Salle, em Canoas, onde estudei as transformações do bairro Humaitá, em Porto Alegre.'
+          : 'I’m Norberto Milton Paiva Knebel, a lawyer and researcher from Ijuí, in southern Brazil. I studied law at FADERGS and earned a master’s degree from Universidade La Salle in Canoas, where I studied changes in Porto Alegre’s Humaitá neighbourhood.'
+      }
+    </p>
+    <p>
+      {
+        pt
+          ? 'Em 2021, defendi a primeira tese do Doutorado em Direitos Humanos da Unijuí. Voltei à universidade para o pós-doutorado, com bolsa da CAPES, em um projeto sobre direito à moradia e vulnerabilidade.'
+          : 'In 2021, I defended the first thesis in Unijuí’s doctoral programme in Human Rights. I returned to the university as a CAPES postdoctoral fellow to study housing rights and vulnerability.'
+      }
+    </p>
+    <p>
+      {pt ? 'Sou sócio da ' : 'I am a partner at '}<a href={profile.firm}>Knebel &amp; Knebel</a>
+      {
+        pt
+          ? 'e atuo também na área de proteção de dados pessoais.'
+          : 'and also work in personal data protection.'
+      }
+    </p>
+  </div>
+</section>
+<style>
+  #career {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    gap: 2rem;
+  }
+  .copy {
+    max-width: 40em;
+    font-size: 1.105rem;
+  }
+  p + p {
+    margin-top: 1rem;
+  }
+  @media (max-width: 47rem) {
+    #career {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+</style>

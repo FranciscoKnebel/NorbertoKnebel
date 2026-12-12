@@ -1,0 +1,37 @@
+---
+import ContentPage from './ContentPage.astro';
+import type { Lang } from '../types';
+import { ui } from '../data/ui';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const pt = lang === 'pt';
+---
+
+<ContentPage
+  lang={lang}
+  title={ui[lang].footer.privacy}
+  description={pt
+    ? 'O site não usa cookies de publicidade nem ferramentas de análise de audiência.'
+    : 'This site does not use advertising cookies or audience analytics.'}
+>
+  <div class="prose">
+    <h2>{pt ? 'No seu dispositivo' : 'On your device'}</h2>
+    <p>
+      {
+        pt
+          ? 'Se você escolher o tema claro ou escuro, o navegador guarda essa preferência neste dispositivo. Limpe os dados do site para voltar a seguir a configuração do sistema.'
+          : 'If you choose a light or dark theme, the browser saves your preference on this device. Clear site data to follow your system settings again.'
+      }
+    </p>
+    <h2>{pt ? 'Links e contato' : 'Links and contact'}</h2>
+    <p>
+      {
+        pt
+          ? 'As fontes e imagens são servidas pelo próprio site. Ao abrir os links para universidades, revistas e perfis acadêmicos, você passa a usar os serviços dessas instituições. O link de contato abre seu aplicativo de e-mail.'
+          : 'This site serves its own fonts and images. Links to universities, journals and academic profiles open those institutions’ websites. The contact link opens your email app.'
+      }
+    </p>
+  </div>
+</ContentPage>

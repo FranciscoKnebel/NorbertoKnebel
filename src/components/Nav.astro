@@ -1,0 +1,298 @@
+---
+import { localePaths, homePath, routes } from '../lib/i18n';
+import type { Lang } from '../types';
+import { ui } from '../data/ui';
+import { profile } from '../data/profile';
+import Icon from './Icon.astro';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { nav, sections } = ui[lang];
+const home = homePath(lang);
+const paths = Astro.url.pathname.startsWith('/404') ? routes.home : localePaths(Astro.url.pathname);
+const prefix = Astro.url.pathname === home ? '' : home;
+const destinations = [
+  { label: nav.home, href: prefix || '#top' },
+  { label: sections.research, href: prefix + '#research' },
+  { label: sections.publications, href: prefix + '#publications' },
+  { label: sections.career, href: prefix + '#career' },
+  { label: sections.contact, href: '#contact' },
+];
+---
+
+<header>
+  <nav class="shell" aria-label={nav.label}>
+    <a class="brand" href={prefix || '#top'} aria-label={profile.shortName}>NK<span>.</span></a>
+    <button
+      id="menu"
+      type="button"
+      aria-label={nav.menu}
+      aria-controls="sections"
+      aria-expanded="false"
+      hidden
+    >
+      <Icon name="menu" size={24} /><Icon name="close" size={24} />
+    </button>
+    <div class="links" id="sections">
+      {
+        destinations.map(({ label, href }) => (
+          <a
+            href={href}
+            aria-current={
+              href === Astro.url.pathname ? 'page' : href === '#top' ? 'location' : undefined
+            }
+          >
+            {label}
+          </a>
+        ))
+      }
+    </div>
+    <div class="actions">
+      <div class="languages">
+        {
+          (['pt', 'en'] as const).map((locale, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true">/</span>}
+              <a
+                lang={locale}
+                href={paths[locale]}
+                hreflang={locale}
+                aria-label={locale === 'pt' ? 'Português' : 'English'}
+                aria-current={lang === locale ? 'page' : undefined}
+              >
+                {locale.toUpperCase()}
+              </a>
+            </>
+          ))
+        }
+      </div>
+      <button
+        hidden
+        id="theme"
+        type="button"
+        aria-label={nav.theme}
+        aria-pressed="false"
+        title={nav.theme}><Icon name="moon" /><Icon name="sun" /></button
+      >
+    </div>
+  </nav>
+</header>
+
+<script>
+  import { remember } from '../lib/preferences';
+  const menu = document.querySelector<HTMLButtonElement>('#menu')!;
+  const nav = menu.closest('nav')!;
+  menu.hidden = false;
+  function close() {
+    menu.setAttribute('aria-expanded', 'false');
+  }
+  window.matchMedia('(max-width: 54rem)').addEventListener('change', close);
+  menu.addEventListener('click', () => {
+    menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.composedPath().includes(menu)) close();
+  });
+  nav.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      event.preventDefault();
+      close();
+      menu.focus();
+    }
+  });
+  nav.addEventListener('focusout', (event) => {
+    if (event.relatedTarget instanceof Node && !nav.contains(event.relatedTarget)) close();
+  });
+
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('#theme')!;
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  function syncTheme() {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+    toggle.setAttribute('aria-pressed', String(dark));
+  }
+  syncTheme();
+  system.addEventListener('change', syncTheme);
+  toggle.addEventListener('click', () => {
+    root.dataset.theme = toggle.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+    remember('nk-theme', root.dataset.theme);
+    syncTheme();
+  });
+  toggle.hidden = false;
+
+  const anchors = Array.from(nav.querySelectorAll<HTMLAnchorElement>('.links a[href^="#"]'));
+  const targets = anchors.map((link) => ({
+    link,
+    target: document.getElementById(link.hash.slice(1))!,
+  }));
+  function highlight() {
+    const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+    const active = targets.findLast(
+      ({ target }) => atEnd || target.getBoundingClientRect().top <= window.innerHeight * 0.33,
+    );
+    if (active?.link.getAttribute('aria-current') === 'location') return;
+    for (const { link } of targets) {
+      if (link === active?.link) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  if (anchors.length > 1) {
+    highlight();
+    window.addEventListener('scroll', highlight, { passive: true });
+    window.addEventListener('resize', highlight);
+  }
+  for (const link of nav.querySelectorAll<HTMLAnchorElement>('a[hreflang]')) {
+    link.addEventListener('click', () => {
+      link.hash =
+        location.hash && document.getElementById(location.hash.slice(1)) ? location.hash : '';
+    });
+  }
+</script>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--paper);
+  }
+  nav,
+  .links,
+  .actions,
+  .languages {
+    display: flex;
+    align-items: center;
+  }
+  nav {
+    min-height: var(--header);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.96rem;
+    font-weight: 480;
+  }
+  .brand {
+    margin-right: auto;
+    font: 640 2.25rem/1 var(--serif);
+    letter-spacing: -0.075em;
+    padding-top: 0.18em;
+  }
+  .brand span {
+    color: var(--accent);
+  }
+  .links {
+    gap: clamp(1.4rem, 2.5vw, 2.6rem);
+  }
+  .links a {
+    position: relative;
+    padding-block: 0.76rem;
+  }
+  .links a[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0.3rem;
+    height: 2px;
+    background: var(--accent);
+  }
+  .actions {
+    margin-left: clamp(1.4rem, 3.5vw, 4rem);
+    gap: 0.75rem;
+  }
+  .actions::before {
+    content: '';
+    height: 1.3rem;
+    width: 1px;
+    background: var(--line);
+    margin-right: clamp(0.3rem, 1vw, 1rem);
+  }
+  .languages {
+    font-size: 0.855rem;
+    gap: 0.125rem;
+  }
+  .languages a {
+    display: grid;
+    place-items: center;
+    height: 2.75rem;
+    min-width: 1.9rem;
+    color: var(--muted);
+  }
+  .languages span {
+    opacity: 0.4;
+  }
+  .languages [aria-current] {
+    font-weight: 680;
+    color: var(--ink);
+  }
+  button:not([hidden]),
+  .actions > .icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  #theme {
+    margin-inline-end: -0.67rem;
+  }
+  button:hover,
+  .actions a:hover,
+  .links a:hover {
+    color: var(--link);
+  }
+  #menu,
+  #menu[aria-expanded='false'] :global(.close),
+  #menu[aria-expanded='true'] :global(.menu),
+  #theme[aria-pressed='false'] :global(.sun),
+  #theme[aria-pressed='true'] :global(.moon) {
+    display: none;
+  }
+  @media (max-width: 54rem) {
+    header:has(button[hidden]#menu) {
+      position: static;
+    }
+    nav {
+      flex-wrap: wrap;
+    }
+    .actions {
+      margin-left: 0;
+      gap: 0.25rem;
+      min-height: var(--header);
+    }
+    .actions::before {
+      display: none;
+    }
+    .brand {
+      font-size: 2rem;
+    }
+    #theme {
+      margin-right: 0;
+    }
+    #menu:not([hidden]) {
+      display: grid;
+      order: 1;
+      margin-right: -0.55rem;
+    }
+    .links {
+      order: 2;
+      flex: 0 0 100%;
+      flex-wrap: wrap;
+      gap: 0 1rem;
+      padding-bottom: 0.8rem;
+    }
+    #menu[aria-expanded='true'] + .links {
+      display: grid;
+      max-height: calc(100dvh - var(--header));
+      overflow: auto;
+    }
+    #menu[aria-expanded='false']:not([hidden]) + .links {
+      display: none;
+    }
+    .links a {
+      padding-block: 0.7rem;
+    }
+    .links a[aria-current]::after {
+      display: none;
+    }
+    .links a[aria-current] {
+      color: var(--link);
+    }
+  }
+</style>

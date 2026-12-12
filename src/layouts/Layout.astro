@@ -1,0 +1,103 @@
+---
+import type { Lang } from '../types';
+import { ui } from '../data/ui';
+import { profile } from '../data/profile';
+import '@fontsource-variable/newsreader/standard.css';
+import '@fontsource-variable/geist';
+import '../styles/global.css';
+
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { localePaths, homePath, routes } from '../lib/i18n';
+import { person, jsonLd } from '../lib/structured-data';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  structuredData?: object;
+}
+
+const {
+  lang,
+  title: pageTitle,
+  description = ui[lang].meta.description,
+  noindex = false,
+  structuredData,
+} = Astro.props;
+const title = pageTitle
+  ? pageTitle + ' | ' + profile.shortName
+  : profile.name + ' | ' + profile.role[lang];
+const site = Astro.site!;
+const revision = process.env.BUILD_REVISION;
+const paths = Astro.url.pathname.startsWith('/404') ? routes.home : localePaths(Astro.url.pathname);
+const canonical = new URL(paths[lang], site).href;
+const alternates = { ...paths, 'x-default': paths.pt };
+const image = new URL('/og-image.' + lang + '.png', site).href;
+const imageAlt = profile.shortName + ' · ' + profile.role[lang];
+const schema = structuredData ?? (paths[lang] === homePath(lang) ? person(site, lang) : undefined);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    {revision && <meta name="build-revision" content={revision} />}
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111b29" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={canonical} />
+          {Object.entries(alternates).map(([hreflang, path]) => (
+            <link rel="alternate" hreflang={hreflang} href={new URL(path, site).href} />
+          ))}
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+          <meta property="og:site_name" content={profile.name} />
+          <meta property="og:image" content={image} />
+          <meta property="og:image:alt" content={imageAlt} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={title} />
+          <meta name="twitter:description" content={description} />
+          <meta name="twitter:image" content={image} />
+          <meta name="twitter:image:alt" content={imageAlt} />
+          {schema && <script type="application/ld+json" set:html={jsonLd(schema)} />}
+        </>
+      )
+    }
+    <title>{title}</title>
+
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('nk-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {
+        /* Keep the system theme if storage is unavailable. */
+      }
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">{ui[lang].nav.skip}</a>
+    <Nav lang={lang} />
+    <main id="main" class="shell" tabindex="-1" data-pagefind-body={noindex ? undefined : ''}>
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>
