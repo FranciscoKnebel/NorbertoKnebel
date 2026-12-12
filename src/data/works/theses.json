@@ -1,0 +1,56 @@
+[
+  {
+    "id": "cidades-inteligentes-e-participacao",
+    "type": "phd",
+    "title": "Cidades inteligentes e participação: crítica da economia política do espaço urbano contemporâneo",
+    "year": 2021,
+    "date": "2021-05-13",
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Universidade Regional do Noroeste do Estado do Rio Grande do Sul (Unijuí)",
+    "advisor": "Mateus de Oliveira Fornasier",
+    "pages": "290",
+    "address": "Ijuí",
+    "url": "https://www.unijui.edu.br/estude/mestrado-e-doutorado/destaques-do-mestrado-e-doutorado/246-direitos-humanos/35118-doutorado-em-direitos-humanos-tem-sua-primeira-banca-de-defesa-de-tese",
+    "topics": ["city", "data"],
+    "summary": {
+      "pt": "Uma consulta digital dá aos moradores poder sobre o futuro do bairro? A tese confronta a promessa de participação nas cidades inteligentes com o controle das plataformas que recolhem e interpretam os dados da população.",
+      "en": "Does an online consultation give residents a say in their neighbourhood’s future? The thesis examines who controls the platforms that collect and interpret residents’ data and what that means for participation in smart cities."
+    }
+  },
+  {
+    "id": "gentrificacao-do-humaita",
+    "type": "masters",
+    "title": "Questão urbana, seletividade penal e arquitetura do medo: a gentrificação do Humaitá em Porto Alegre/RS",
+    "year": 2017,
+    "date": "2017-11-10",
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Universidade La Salle",
+    "advisor": "Renata Almeida da Costa",
+    "pages": "237",
+    "address": "Canoas",
+    "url": "https://www.academia.edu/35460694/Disserta%C3%A7%C3%A3o_QUEST%C3%83O_URBANA_SELETIVIDADE_PENAL_E_ARQUITETURA_DO_MEDO",
+    "alternate": "https://repositorio.unilasalle.edu.br/bitstream/11690/774/1/nmpknebel.pdf",
+    "topics": ["city", "housing"],
+    "summary": {
+      "pt": "No Humaitá, em Porto Alegre, a pesquisa acompanha as mudanças no bairro e o crescimento dos condomínios fechados. A observação participante permite examinar como a segurança privada redesenha as fronteiras entre moradores.",
+      "en": "Drawing on participant observation in Humaitá, Porto Alegre, the study examines how the growth of gated communities and private security changes the boundaries between residents."
+    }
+  },
+  {
+    "id": "resumo-humaita",
+    "type": "thesis-abstract",
+    "title": "Questão urbana, seletividade penal e arquitetura do medo: a gentrificação do Humaitá em Porto Alegre/RS",
+    "year": 2018,
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Revista Eletrônica Direito e Sociedade - REDES",
+    "volume": "6",
+    "issue": "1",
+    "pages": "371",
+    "url": "https://revistas.unilasalle.edu.br/index.php/redes/article/view/4788",
+    "topics": ["city", "housing"],
+    "summary": {
+      "pt": "A revista REDES publicou uma síntese da dissertação sobre as transformações do Humaitá, com os dados da defesa realizada em 2017.",
+      "en": "REDES published this short account of the study of urban change in Humaitá, including details of the 2017 thesis defence."
+    }
+  }
+]

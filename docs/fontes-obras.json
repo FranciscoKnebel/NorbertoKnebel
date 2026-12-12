@@ -1,0 +1,231 @@
+{
+  "industria-e-sustentabilidade": {
+    "links": [
+      "https://dialnet.unirioja.es/descarga/articulo/10111573.pdf",
+      "https://openalex.org/W4404176259"
+    ]
+  },
+  "reforma-urbana": {
+    "links": ["https://openalex.org/W4389303272"]
+  },
+  "social-participation": {
+    "note": "Há títulos em inglês e em português na SciELO. DOI com 2022, fascículo de 2023.",
+    "links": [
+      "https://www.scielo.br/j/rdp/a/5NSMRCFsLQr3P5djCHHKfCN/?lang=en&format=pdf",
+      "https://openalex.org/W4387620162"
+    ]
+  },
+  "smart-cities-sustainability": {
+    "note": "O artigo assina Norberto Knebel e traz o ORCID e o Lattes do pesquisador.",
+    "links": [
+      "https://ojs.veredasjournal.com/index.php/veredas/article/download/2257/25365/28104",
+      "https://openalex.org/W4415153377"
+    ]
+  },
+  "political-economy": {
+    "note": "Sumário e rodapés do PDF indicam início na página 258. A versão do currículo reproduzida por um agregador indica 259.",
+    "links": [
+      "https://publicacoesacademicas.uniceub.br/rdi/en/article/download/8096/pdf",
+      "https://openalex.org/W4224609726"
+    ]
+  },
+  "politica-urbana-global": {
+    "note": "PDF, edição e registro Crossref de 2021. Publicação na plataforma em 17/02/2022. O PDF corrige a repetição da preposição no sobrenome de Fornasier na página do periódico.",
+    "links": [
+      "https://sou.ucs.br/etc/revistas/index.php/direitoambiental/article/download/10694/5002",
+      "https://openalex.org/W4212781312"
+    ]
+  },
+  "direito-de-vizinhanca": {
+    "note": "O periódico credita Norberto Knebel. O ponto e vírgula e os dois-pontos fazem parte do DOI registrado.",
+    "links": [
+      "https://periodicos.uni7.edu.br/index.php/revistajuridica/article/view/1191",
+      "https://periodicos.uni7.edu.br/index.php/revistajuridica/article/download/1191/897",
+      "https://openalex.org/W4293145812"
+    ]
+  },
+  "titular-de-dados": {
+    "note": "DOI com 2020, fascículo de 2021.",
+    "links": [
+      "https://www.scielo.br/j/rdp/a/hTqmGJVy7FP5PWq4Z7RsbCG/?lang=pt&format=pdf",
+      "https://openalex.org/W3034060846"
+    ]
+  },
+  "contratos-de-energia": {
+    "links": [
+      "https://periodicos.unipe.br/index.php/direitoedesenvolvimento/article/view/1399",
+      "https://openalex.org/W3191312172"
+    ]
+  },
+  "impressao-3d": {
+    "note": "Fascículo e rodapé do PDF de 2021. A plataforma registra publicação em 04/03/2022. A ordem dos autores segue a primeira página do trabalho, que credita Norberto Knebel.",
+    "links": ["https://revistas.unaerp.br/paradigma/pt_BR/article/download/1954/1848"]
+  },
+  "publicidade-comportamental": {
+    "note": "O catálogo oficial, os rodapés e o Crossref indicam 1536 a 1559. As referências avançam até a página 1560 do PDF.",
+    "links": [
+      "https://www.estudosinstitucionais.com/REI/article/download/506/652",
+      "https://openalex.org/W3128903077"
+    ]
+  },
+  "plataformas-de-mobilidade": {
+    "links": [
+      "https://www.portaldeperiodicos.idp.edu.br/direitopublico/article/download/3713/Fornasier%3B%20Knebel%2C%202020",
+      "https://openalex.org/W3126058897"
+    ]
+  },
+  "regulacao-by-design": {
+    "note": "Título conferido na primeira página para eliminar uma hifenização espúria. Fascículo de 2020, publicação na plataforma e no Crossref em 11/02/2021.",
+    "links": [
+      "https://revistas.faculdadedamas.edu.br/index.php/cihjur/article/download/1435/1024",
+      "https://openalex.org/W3130198579"
+    ]
+  },
+  "govtechs": {
+    "note": "A primeira página e o modelo de citação no PDF creditam Mateus de Oliveira Fornasier. A página do periódico escreve Matheus.",
+    "links": [
+      "https://ojs.uel.br/revistas/uel/index.php/iuris/article/download/42212/28422",
+      "https://openalex.org/W3111398733"
+    ]
+  },
+  "deep-web": {
+    "links": [
+      "https://revistas.unilasalle.edu.br/index.php/redes/article/download/6756/pdf",
+      "https://openalex.org/W3040342313"
+    ]
+  },
+  "inteligencia-artificial": {
+    "note": "Metadados do periódico indicam volume 2, número 43. O PDF informa ano XIV e segundo semestre, com autoria de Norberto Knebel. A página divulga 10.32713/rdp.v2i43.1279, sem registro no serviço DOI consultado, por isso foi usada a URL oficial.",
+    "links": [
+      "https://revista.unisal.br/lo/index.php/direitoepaz/article/download/1279/546",
+      "https://openalex.org/W3115953587"
+    ]
+  },
+  "vigilancia-por-dados": {
+    "note": "A ordem de autoria foi verificada na página do periódico, no PDF e no Crossref.",
+    "links": [
+      "https://revista.ibict.br/liinc/article/download/5104/4634",
+      "https://openalex.org/W3034805041"
+    ]
+  },
+  "dronificacao": {
+    "note": "O título do periódico segue o artigo, a página editorial e o Crossref.",
+    "links": [
+      "https://periodicos.uninove.br/prisma/article/download/16828/8255",
+      "https://openalex.org/W3036801364"
+    ]
+  },
+  "engenharia-social": {
+    "note": "Paginação da versão em português segundo a página inicial, o modelo de citação do próprio arquivo e a última página. A edição em inglês tem outra paginação.",
+    "links": [
+      "https://revista.fumec.br/index.php/meritum/article/download/7771/pdf_1",
+      "https://openalex.org/W3096645101"
+    ]
+  },
+  "pos-humano": {
+    "links": [
+      "https://periodicoseletronicos.ufma.br/index.php/revistahumus/article/download/13420/7797",
+      "https://openalex.org/W3035832890"
+    ]
+  },
+  "cidade-empresa": {
+    "note": "A edição, a data de publicação no periódico, o DOI e o PDF confirmam 2018. A listagem secundária aponta 2019.",
+    "links": [
+      "https://www.indexlaw.org/index.php/revistaDireitoUrbanistico/pt_BR/article/download/4711/pdf",
+      "https://openalex.org/W2912287357"
+    ]
+  },
+  "duas-dimensoes": {
+    "note": "A ficha repete o sobrenome Knebel, corrigido pela autoria da primeira página.",
+    "links": [
+      "https://biblioteca.ibdu.org.br/direitourbanistico/article/download/582/360",
+      "https://openalex.org/W4235335036"
+    ]
+  },
+  "por-que-ocupamos": {
+    "note": "Fascículo e PDF de 2016. A plataforma registra publicação em 21/06/2017. O artigo usa a forma Norberto Knebel, também identificada no ORCID.",
+    "links": [
+      "https://revistas.unaerp.br/rcd/pt_BR/article/download/640/pdf",
+      "https://openalex.org/W2746804788"
+    ]
+  },
+  "cidades-inteligentes-e-participacao": {
+    "links": [
+      "https://www.unijui.edu.br/estude/mestrado-e-doutorado/destaques-do-mestrado-e-doutorado/246-direitos-humanos/31664-unijui-recepciona-primeira-turma-de-doutorandos-em-direito",
+      "https://www.unijui.edu.br/estude/mestrado-e-doutorado/direitos-humanos"
+    ]
+  },
+  "gentrificacao-do-humaita": {
+    "links": ["https://revistas.unilasalle.edu.br/index.php/redes/article/download/4788/pdf"]
+  },
+  "resumo-humaita": {
+    "note": "Resumo de uma página na seção Dissertações e Teses. Registra a defesa em 10/11/2017. A referência 10.18316/redes.v6i1.4788 não estava registrada no serviço DOI consultado.",
+    "links": [
+      "https://revistas.unilasalle.edu.br/index.php/redes/article/download/4788/pdf",
+      "https://openalex.org/W2905834614"
+    ]
+  },
+  "austeridade-fiscal": {
+    "links": [
+      "https://www.escavador.com/sobre/3906038/norberto-milton-paiva-knebel",
+      "https://www.escavador.com/sobre/2719197/gilmar-antonio-bedin",
+      "https://plataforma-cpe.org/profile/gilmar-antonio-bedin/"
+    ]
+  },
+  "direito-e-sociedade-em-batman": {
+    "links": [
+      "https://www.escavador.com/sobre/3906038/norberto-milton-paiva-knebel",
+      "https://plataforma-cpe.org/profile/gelson-vanderlei-weschenfelder/"
+    ]
+  },
+  "ecossocialismo-e-bem-viver": {
+    "links": [
+      "https://www.escavador.com/sobre/3906038/norberto-milton-paiva-knebel",
+      "https://www.escavador.com/sobre/6723238/daniel-rubens-cenci"
+    ]
+  },
+  "fals-borda": {
+    "links": ["https://www.editorafi.org/14minorias"]
+  },
+  "consciencia-juridica-japonesa": {
+    "note": "Na edição digital de 2019 o crédito da tradução está na nota 1 da página 129. A apresentação confirma a primeira publicação impressa em 2017. Norberto foi tradutor do capítulo de Masayuki Murayama.",
+    "links": [
+      "https://www.unilasalle.edu.br/uploads/files/1236c22cdfafd330a87546ff68712eaf.pdf#page=7",
+      "https://www.unilasalle.edu.br/uploads/files/1236c22cdfafd330a87546ff68712eaf.pdf#page=143"
+    ]
+  },
+  "onu-e-crise-climatica": {
+    "links": [
+      "https://www.escavador.com/sobre/3906038/norberto-milton-paiva-knebel",
+      "https://www.escavador.com/sobre/2719197/gilmar-antonio-bedin",
+      "https://virtual.unijui.edu.br/Portal/Eventos/XIIseminarioDH"
+    ]
+  },
+  "cidades-resilientes": {
+    "links": ["https://site.conpedi.org.br/publicacoes/351f5k20/0r832nqa"]
+  },
+  "gemeos-digitais-e-trabalho": {
+    "links": ["https://www.abrasd.com.br/anais"]
+  },
+  "poder-em-batman": {
+    "links": ["https://site.conpedi.org.br/publicacoes/34q12098/50x5i8re"]
+  },
+  "cultura-do-medo": {
+    "links": ["https://site.conpedi.org.br/publicacoes/27ixgmd9/589r8e24"]
+  },
+  "pratica-juridica": {
+    "links": ["https://site.conpedi.org.br/publicacoes/27ixgmd9/m4wql6h3"]
+  },
+  "mercantilizacao-do-solo": {
+    "links": ["https://www.even3.com.br/anais/9cbdu/"]
+  },
+  "presuncao-de-inocencia": {
+    "links": ["https://site.conpedi.org.br/publicacoes/02q8agmu/a814qh38"]
+  },
+  "gentrificacao-e-criminalidade": {
+    "links": ["https://site.conpedi.org.br/publicacoes/9105o6b2/4zy4fsi0"]
+  },
+  "ocupacoes-e-direito": {
+    "links": ["https://ipdms.org.br/anais/"]
+  }
+}

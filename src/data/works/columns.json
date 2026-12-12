@@ -1,0 +1,227 @@
+[
+  {
+    "id": "algoritmos-e-democracia",
+    "type": "column",
+    "title": "Algoritmos e a marcha para outro golpe de Estado",
+    "year": 2021,
+    "date": "2021-04-02",
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Empório do Direito",
+    "url": "https://emporiododireito.com.br/leitura/algoritmos-e-a-marcha-para-outro-golpe-de-estado",
+    "topics": ["data", "law"],
+    "summary": {
+      "pt": "O texto examina a circulação de discursos autoritários nas redes sociais e o papel dos algoritmos na disputa pela memória do golpe de 1964.",
+      "en": "The column examines how authoritarian narratives circulate on social media and how algorithms shape public memory of Brazil’s 1964 coup."
+    }
+  },
+  {
+    "id": "loot-boxes",
+    "type": "column",
+    "title": "Loot boxes nos videogames serem consideradas jogos de azar não atingem o problema",
+    "year": 2020,
+    "date": "2020-10-23",
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Empório do Direito",
+    "url": "https://emporiododireito.com.br/leitura/loot-boxes-nos-videogames-serem-consideradas-jogos-de-azar-nao-atingem-o-problema",
+    "topics": ["data"],
+    "summary": {
+      "pt": "Como os jogos digitais geram receita depois da venda? A coluna discute a compra de recompensas aleatórias e os incentivos econômicos por trás das loot boxes.",
+      "en": "How do games earn revenue after the initial sale? The article examines the purchase of random rewards and the business model behind loot boxes."
+    }
+  },
+  {
+    "id": "colonialismo-intelectual",
+    "type": "column",
+    "title": "Colonialismo intelectual e teorias sociais do direito: ao modo de informe",
+    "year": 2020,
+    "date": "2020-07-16",
+    "authors": ["Norberto Milton Paiva Knebel", "Jorge Alberto de Macedo Acosta Júnior"],
+    "venue": "Empório do Direito",
+    "url": "https://emporiododireito.com.br/leitura/colonialismo-intelectual-e-teorias-sociais-do-direito-ao-modo-de-informe",
+    "topics": ["law"],
+    "summary": {
+      "pt": "A coluna discute a influência de teorias importadas na maneira de estudar o Direito e a sociedade na América Latina.",
+      "en": "The authors examine how imported theories shape the study of law and society in Latin America."
+    }
+  },
+  {
+    "id": "trabalho-e-familia",
+    "type": "column",
+    "title": "O trabalho precário e o fim da família",
+    "year": 2020,
+    "date": "2020-02-14",
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Empório do Direito",
+    "url": "https://emporiododireito.com.br/leitura/o-trabalho-precario-e-o-fim-da-familia",
+    "topics": ["law"],
+    "summary": {
+      "pt": "A partir do filme Você Não Estava Aqui, de Ken Loach, a coluna acompanha como a instabilidade do emprego reorganiza o tempo de uma família.",
+      "en": "Using Ken Loach’s film Sorry We Missed You, the column explores how insecure employment reshapes the time a family has together."
+    }
+  },
+  {
+    "id": "ordem-algoritmica",
+    "type": "column",
+    "title": "O que vem depois do progresso de consumo? Ordem algorítmica",
+    "year": 2019,
+    "date": "2019-04-26",
+    "authors": ["Norberto Milton Paiva Knebel", "Jorge Alberto de Macedo Acosta Júnior"],
+    "venue": "Empório do Direito",
+    "url": "https://emporiododireito.com.br/leitura/o-que-vem-depois-do-progresso-de-consumo-ordem-algoritmica",
+    "topics": ["data"],
+    "summary": {
+      "pt": "Os autores discutem o lugar dos algoritmos na organização do consumo e nas escolhas de quem usa plataformas digitais.",
+      "en": "The authors explore the role of algorithms in organising consumption and shaping choices on digital platforms."
+    }
+  },
+  {
+    "id": "cidade-interseccional",
+    "type": "column",
+    "title": "Direito à cidade interseccional no contexto da sociedade de consumo",
+    "year": 2019,
+    "date": "2019-01-18",
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Empório do Direito",
+    "url": "https://emporiododireito.com.br/leitura/direito-a-cidade-interseccional-no-contexto-da-sociedade-de-consumo",
+    "topics": ["city", "law"],
+    "summary": {
+      "pt": "A coluna aproxima a ideia de direito à cidade de Henri Lefebvre das desigualdades que se cruzam no cotidiano dos moradores.",
+      "en": "The column relates Henri Lefebvre’s right to the city to overlapping inequalities in residents’ daily lives."
+    }
+  },
+  {
+    "id": "lefebvre-consumo",
+    "type": "column",
+    "title": "Henri Lefebvre e o Direito III - Sociedade burocrática de consumo dirigido",
+    "year": 2018,
+    "date": "2018-09-14",
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Empório do Direito",
+    "url": "https://emporiododireito.com.br/leitura/henri-lefebvre-e-o-direito-iii-sociedade-burocratica-de-consumo-dirigido",
+    "topics": ["law", "city"],
+    "summary": {
+      "pt": "A terceira coluna sobre Henri Lefebvre investiga a organização do consumo e sua influência na vida cotidiana das cidades.",
+      "en": "The third column on Henri Lefebvre looks at the organisation of consumption and its influence on everyday urban life."
+    }
+  },
+  {
+    "id": "cidadao-consumidor",
+    "type": "column",
+    "title": "Smart cities: cidadão como consumidor/usuário na ascensão da cidade reptiliana",
+    "year": 2018,
+    "date": "2018-05-25",
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Empório do Direito",
+    "url": "https://emporiododireito.com.br/leitura/smart-cities-cidadao-como-consumidor-usuario-na-ascensao-da-cidade-reptiliana",
+    "topics": ["data", "city"],
+    "summary": {
+      "pt": "O texto examina a passagem do cidadão ao papel de usuário de serviços digitais nos projetos de cidades inteligentes.",
+      "en": "This column examines how smart city projects recast citizens as users of digital services."
+    }
+  },
+  {
+    "id": "planejamento-participativo",
+    "type": "column",
+    "title": "Para um planejamento urbano participativo é preciso superar a “gestão democrática das cidades”",
+    "year": 2018,
+    "date": "2018-02-16",
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Empório do Direito",
+    "url": "https://emporiododireito.com.br/leitura/para-um-planejamento-urbano-participativo-e-preciso-superar-a-gestao-democratica-das-cidades",
+    "topics": ["city"],
+    "summary": {
+      "pt": "A coluna questiona se os instrumentos de gestão democrática previstos no Estatuto da Cidade dão aos moradores influência efetiva no planejamento.",
+      "en": "The column asks whether the mechanisms for democratic management in Brazil’s City Statute give residents real influence over planning."
+    }
+  },
+  {
+    "id": "lefebvre-dialetica",
+    "type": "column",
+    "title": "Henri Lefebvre e o Direito II - Dialética tríade",
+    "year": 2017,
+    "date": "2017-10-20",
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Empório do Direito",
+    "url": "https://emporiododireito.com.br/leitura/henri-lefebvre-e-o-direito-ii-dialetica-triade-por-norberto-knebel",
+    "topics": ["law", "city"],
+    "summary": {
+      "pt": "O segundo texto da série aborda as relações entre o espaço percebido, o concebido e o vivido na teoria de Henri Lefebvre.",
+      "en": "The second essay in the series explores the relationships between perceived, conceived and lived space in Henri Lefebvre’s work."
+    }
+  },
+  {
+    "id": "metageografia",
+    "type": "column",
+    "title": "Direito e metageografia: pela virada espacial na sociologia jurídica",
+    "year": 2017,
+    "date": "2017-07-21",
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Empório do Direito",
+    "url": "https://emporiododireito.com.br/leitura/direito-e-metageografia-pela-virada-espacial-na-sociologia-juridica-por-norberto-knebel",
+    "topics": ["city", "law"],
+    "summary": {
+      "pt": "O texto parte da repressão aos rolezinhos para discutir como as regras de acesso a determinados lugares expressam relações de poder.",
+      "en": "The essay uses restrictions on youth gatherings known as rolezinhos to discuss how rules of access to particular spaces express power relations."
+    }
+  },
+  {
+    "id": "sociologia-juridica-canoas",
+    "type": "column",
+    "title": "“Eminentemente subversiva”, a sociologia jurídica como resistência democrático-revolucionária em Canoas/RS",
+    "year": 2017,
+    "date": "2017-06-09",
+    "authors": ["Jorge Alberto de Macedo Acosta Júnior", "Norberto Milton Paiva Knebel"],
+    "venue": "Empório do Direito",
+    "url": "https://emporiododireito.com.br/leitura/eminentemente-subversiva-a-sociologia-juridica-como-resistencia-democratico-revolucionaria-em-canoas-rs-por-jorge-alberto-de-macedo-acosta-junior-e-norberto-knebel",
+    "topics": ["law"],
+    "summary": {
+      "pt": "Os autores discutem o papel da sociologia jurídica nas disputas por democracia e direitos, a partir de um encontro em Canoas.",
+      "en": "Reflecting on a meeting in Canoas, the authors explore the place of legal sociology in struggles for democracy and rights."
+    }
+  },
+  {
+    "id": "credito-e-moradia",
+    "type": "column",
+    "title": "Financeirização e consumo de crédito: a outra face do “direito à moradia” na política habitacional",
+    "year": 2017,
+    "date": "2017-03-10",
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Empório do Direito",
+    "url": "https://emporiododireito.com.br/leitura/financeirizacao-e-consumo-de-credito-a-outra-face-do-direito-a-moradia-na-politica-habitacional-por-norberto-knebel",
+    "topics": ["housing", "city"],
+    "summary": {
+      "pt": "O texto pergunta como a dependência de crédito para comprar um imóvel afeta a realização do direito à moradia.",
+      "en": "The essay asks how reliance on credit to purchase a home affects the exercise of the right to housing."
+    }
+  },
+  {
+    "id": "lefebvre-e-o-direito",
+    "type": "column",
+    "title": "Henri Lefebvre e o Direito",
+    "year": 2017,
+    "date": "2017-01-20",
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Empório do Direito",
+    "url": "https://emporiododireito.com.br/leitura/henri-lefevbre-e-o-direito-por-norberto-knebel",
+    "topics": ["law", "city"],
+    "summary": {
+      "pt": "A abertura da série articula três ideias de Henri Lefebvre para pensar o Direito, aproximando a crítica da vida cotidiana, a produção do espaço e o direito à cidade.",
+      "en": "The series opens with three ideas from Henri Lefebvre that matter to legal studies, linking everyday life, the production of space and the right to the city."
+    }
+  },
+  {
+    "id": "seguranca-privatizada",
+    "type": "column",
+    "title": "Gentrificação e segurança privatizada",
+    "year": 2016,
+    "date": "2016-10-07",
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Empório do Direito",
+    "url": "https://emporiododireito.com.br/leitura/gentrificacao-e-seguranca-privatizada-por-norberto-knebel",
+    "topics": ["city", "housing"],
+    "summary": {
+      "pt": "O texto apresenta a história do conceito de gentrificação e examina o papel da segurança privada na transformação de bairros.",
+      "en": "This essay traces the origins of the term gentrification and explores the role of private security in changing neighbourhoods."
+    }
+  }
+]
