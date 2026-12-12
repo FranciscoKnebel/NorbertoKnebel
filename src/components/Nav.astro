@@ -36,7 +36,9 @@ const destinations = [
 
 <header>
   <nav class="shell" aria-label={nav.label}>
-    <a class="brand" href={prefix || '#top'} aria-label={profile.shortName}>NK<span>.</span></a>
+    <a class="brand" href={prefix || '#top'} aria-label={'NK. ' + profile.shortName}
+      >NK<span>.</span></a
+    >
     <button
       id="menu"
       type="button"
@@ -75,7 +77,7 @@ const destinations = [
                 lang={locale}
                 href={paths[locale]}
                 hreflang={locale}
-                aria-label={locale === 'pt' ? 'Português' : 'English'}
+                aria-label={locale === 'pt' ? 'PT, Português' : 'EN, English'}
                 aria-current={lang === locale ? 'page' : undefined}
               >
                 {locale.toUpperCase()}

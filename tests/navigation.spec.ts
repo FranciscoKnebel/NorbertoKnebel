@@ -66,3 +66,12 @@ test('navigation stays usable with scripts disabled', async ({ browser, baseURL 
   await expect(page).toHaveURL('/en/');
   await page.close();
 });
+
+test('the brand and language links include their visible names for voice navigation', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.locator('.brand')).toHaveAccessibleName('NK. Norberto Knebel');
+  await expect(page.locator('a[hreflang=pt]')).toHaveAccessibleName('PT, Português');
+  await expect(page.locator('a[hreflang=en]')).toHaveAccessibleName('EN, English');
+});
