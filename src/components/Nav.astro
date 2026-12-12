@@ -36,9 +36,7 @@ const destinations = [
 
 <header>
   <nav class="shell" aria-label={nav.label}>
-    <a class="brand" href={prefix || '#top'} aria-label={'NK. ' + profile.shortName}
-      >NK<span>.</span></a
-    >
+    <a class="brand" href={prefix || '#top'} aria-label={'NK, ' + profile.shortName}>NK</a>
     <button
       id="menu"
       type="button"
@@ -101,7 +99,7 @@ const destinations = [
         type="button"
         aria-label={nav.theme}
         aria-pressed="false"
-        title={nav.theme}><Icon name="moon" /><Icon name="sun" /></button
+        title={nav.theme}><Icon name="moon" /></button
       >
     </div>
   </nav>
@@ -204,9 +202,6 @@ const destinations = [
     letter-spacing: -0.075em;
     padding-top: 0.18em;
   }
-  .brand span {
-    color: var(--accent);
-  }
   .links {
     gap: clamp(1.1rem, 2.12vw, 2rem);
   }
@@ -260,6 +255,9 @@ const destinations = [
   #theme {
     margin-inline-end: -0.67rem;
   }
+  #theme[aria-pressed='true'] :global(.moon) {
+    fill: currentColor;
+  }
   button:hover,
   .actions .icon[aria-current],
   .actions a:hover,
@@ -268,9 +266,7 @@ const destinations = [
   }
   #menu,
   #menu[aria-expanded='false'] :global(.close),
-  #menu[aria-expanded='true'] :global(.menu),
-  #theme[aria-pressed='false'] :global(.sun),
-  #theme[aria-pressed='true'] :global(.moon) {
+  #menu[aria-expanded='true'] :global(.menu) {
     display: none;
   }
   @media (max-width: 22rem) {

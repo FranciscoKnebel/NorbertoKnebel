@@ -44,7 +44,6 @@ async function preview(lang: Lang, host: string) {
     ${line(profile.role[lang].toUpperCase(), 126, 140, 23)}
     ${line('Norberto', 60, 286, 126, true)}
     ${line('Knebel', 60, 403, 126, true)}
-    <circle cx="439" cy="392" r="11" fill="${accent}"/>
     ${line(host, 68, 514, 26)}
   </svg>`;
   const city = await sharp('src/assets/guaiba.webp').resize(596).png().toBuffer();
