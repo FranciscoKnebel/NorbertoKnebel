@@ -157,3 +157,23 @@ for (const [lang, term, fragment] of [
     },
   );
 }
+
+for (const path of ['/publicacoes/', '/busca/']) {
+  test(
+    'loading the controls leaves the content below them in place on ' + path,
+    async ({ page }) => {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const form = page.getByRole('search');
+      await expect(form).toBeVisible();
+      const anchored = page.locator(path === '/busca/' ? 'main section' : '.results');
+      const ready = await anchored.boundingBox();
+      const off = await form.evaluate((el) => {
+        el.setAttribute('inert', '');
+        return getComputedStyle(el).visibility;
+      });
+      expect(off).toBe('hidden');
+      expect((await anchored.boundingBox())?.y).toEqual(ready?.y);
+    },
+  );
+}

@@ -63,23 +63,24 @@ PUBLIC_SITE_URL=http://127.0.0.1:4328 EXPECTED_REVISION="$(git rev-parse HEAD)" 
 
 ## Stack de revisão
 
-A versão inicial foi dividida em uma base e doze branches locais cumulativas. A versão completa está em `stack/12-dependencias`. Para conferir uma etapa, compare a branch da linha anterior com a da etapa em questão. Por exemplo, `git diff stack/02-bibliografia...stack/03-publicacoes` mostra a integração do catálogo.
+A versão inicial foi dividida em uma base e treze branches locais cumulativas. A versão completa está em `stack/13-acessibilidade`. Para conferir uma etapa, compare a branch da linha anterior com a da etapa em questão. Por exemplo, `git diff stack/02-bibliografia...stack/03-publicacoes` mostra a integração do catálogo.
 
-| Branch                  | Conteúdo acrescentado                                               |
-| ----------------------- | ------------------------------------------------------------------- |
-| `main`                  | Base Astro independente e configuração do domínio                   |
-| `stack/01-identidade`   | Identidade, navegação, página inicial e idiomas                     |
-| `stack/02-bibliografia` | Dados bibliográficos, validação e BibTeX                            |
-| `stack/03-publicacoes`  | Catálogo, filtros, citações e fichas                                |
-| `stack/04-pesquisa`     | Textos temáticos e leituras relacionadas                            |
-| `stack/05-trajetoria`   | Formação, atuação, eventos e entrevistas                            |
-| `stack/06-curriculo`    | Currículos para a web, impressão e PDF                              |
-| `stack/07-busca`        | Índice bilíngue e busca local                                       |
-| `stack/08-fontes`       | Fontes complementares, PDFs e créditos                              |
-| `stack/09-qualidade`    | Testes de acessibilidade, metadados e publicação                    |
-| `stack/10-navegacao`    | Links diretos para os resultados da trajetória e revisão das fontes |
-| `stack/11-entrega`      | Validação contínua, publicação manual e documentação                |
-| `stack/12-dependencias` | Atualização das dependências e controle da prévia nos testes        |
+| Branch                    | Conteúdo acrescentado                                               |
+| ------------------------- | ------------------------------------------------------------------- |
+| `main`                    | Base Astro independente e configuração do domínio                   |
+| `stack/01-identidade`     | Identidade, navegação, página inicial e idiomas                     |
+| `stack/02-bibliografia`   | Dados bibliográficos, validação e BibTeX                            |
+| `stack/03-publicacoes`    | Catálogo, filtros, citações e fichas                                |
+| `stack/04-pesquisa`       | Textos temáticos e leituras relacionadas                            |
+| `stack/05-trajetoria`     | Formação, atuação, eventos e entrevistas                            |
+| `stack/06-curriculo`      | Currículos para a web, impressão e PDF                              |
+| `stack/07-busca`          | Índice bilíngue e busca local                                       |
+| `stack/08-fontes`         | Fontes complementares, PDFs e créditos                              |
+| `stack/09-qualidade`      | Testes de acessibilidade, metadados e publicação                    |
+| `stack/10-navegacao`      | Links diretos para os resultados da trajetória e revisão das fontes |
+| `stack/11-entrega`        | Validação contínua, publicação manual e documentação                |
+| `stack/12-dependencias`   | Atualização das dependências e controle da prévia nos testes        |
+| `stack/13-acessibilidade` | Rótulos para navegação por voz e espaço estável para os filtros     |
 
 ## Publicação futura
 

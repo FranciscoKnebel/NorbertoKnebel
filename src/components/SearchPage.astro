@@ -20,7 +20,7 @@ const links = [
 ---
 
 <ContentPage lang={lang} title={t.title} description={t.intro} noindex>
-  <form role="search" data-labels={JSON.stringify(t)} hidden>
+  <form role="search" data-labels={JSON.stringify(t)} inert>
     <label for="site-query">{t.label}</label>
     <input
       type="search"
@@ -54,7 +54,7 @@ const links = [
 <script is:inline type="module" src="/site-search.js"></script>
 
 <style>
-  form:not([hidden]) {
+  form {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
