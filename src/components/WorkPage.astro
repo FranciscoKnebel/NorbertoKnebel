@@ -88,7 +88,7 @@ const volume = [
     <a class="outbound" data-pagefind-ignore href={routes.publications[lang] + '#' + work.id}
       >{ui[lang].sections.publications}</a
     >
-    <p class="eyebrow">
+    <p class="eyebrow" data-pagefind-meta="kind">
       {kind} · {work.date && work.type === 'column' ? formatDate(work.date) : work.year}
     </p>
     <h1 lang={work.lang} data-pagefind-meta="title">{work.title}</h1>

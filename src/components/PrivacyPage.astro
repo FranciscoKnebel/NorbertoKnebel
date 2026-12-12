@@ -25,12 +25,27 @@ const pt = lang === 'pt';
           : 'If you choose a light or dark theme, the browser saves your preference on this device. Clear site data to follow your system settings again.'
       }
     </p>
+    <h2>{pt ? 'Busca e filtros' : 'Search and filters'}</h2>
+    <p>
+      {
+        pt
+          ? 'A busca geral consulta um índice do próprio site no navegador. O catálogo registra os filtros e termos de busca no endereço da página. Se você compartilhar esse endereço ou recarregar a página, os termos irão junto.'
+          : 'The site search runs in your browser using a local index. The publication catalogue includes your search terms and filters in the page address. They travel with that address when you share it or reload the page.'
+      }
+    </p>
     <h2>{pt ? 'Links e contato' : 'Links and contact'}</h2>
     <p>
       {
         pt
           ? 'As fontes e imagens são servidas pelo próprio site. Ao abrir os links para universidades, revistas e perfis acadêmicos, você passa a usar os serviços dessas instituições. O link de contato abre seu aplicativo de e-mail.'
           : 'This site serves its own fonts and images. Links to universities, journals and academic profiles open those institutions’ websites. The contact link opens your email app.'
+      }
+    </p>
+    <p>
+      {
+        pt
+          ? 'Ao baixar a tese, seu navegador solicita o arquivo diretamente à Unijuí. O formulário envia somente o identificador e o nome do arquivo.'
+          : 'When you download the doctoral thesis, your browser requests it directly from Unijuí. The form contains only the file ID and name.'
       }
     </p>
   </div>

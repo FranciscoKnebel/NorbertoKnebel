@@ -3,6 +3,7 @@ import type { Lang, Localized } from '../types';
 
 export const routes = {
   home: { pt: '/', en: '/en/' },
+  search: { pt: '/busca/', en: '/en/search/' },
   cv: { pt: '/cv/', en: '/en/cv/' },
   background: { pt: '/trajetoria/', en: '/en/background/' },
   privacy: { pt: '/privacidade/', en: '/en/privacy/' },
