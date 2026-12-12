@@ -88,7 +88,7 @@ const courses = [
           </summary>
           <ul class="courses">
             {list.map((course) => (
-              <li class="short">
+              <li class="short" id={course.id}>
                 <span>{period(course, lang)}</span>
                 <div>
                   <p lang={'lang' in course ? course.lang : 'pt'}>{course.title}</p>
@@ -199,12 +199,21 @@ const courses = [
 <script>
   function expandTarget() {
     const current = document.getElementById(location.hash.slice(1));
-    if (current instanceof HTMLDetailsElement) current.open = true;
+    const panel = current?.closest('details');
+    if (current && panel && !panel.open) {
+      panel.open = true;
+      current.scrollIntoView({ behavior: 'instant' });
+    }
   }
   expandTarget();
   window.addEventListener('hashchange', expandTarget);
 </script>
 <style>
+  section :global(li:target) {
+    scroll-margin-top: 1rem;
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+  }
   .index,
   .links {
     display: flex;

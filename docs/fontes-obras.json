@@ -159,7 +159,9 @@
     ]
   },
   "gentrificacao-do-humaita": {
+    "note": "O registro institucional e o texto indexado indicam 237 folhas. Em 12/12/2026 o repositório respondeu HTTP 503 ao pedido do PDF. A ficha prioriza a versão depositada no Academia.edu e remete ao resumo da REDES.",
     "links": [
+      "https://repositorio.unilasalle.edu.br/bitstream/11690/774/1/nmpknebel.pdf",
       "https://revistas.unilasalle.edu.br/index.php/redes/article/download/4788/pdf",
       "https://svr-net20.unilasalle.edu.br/handle/11690/774"
     ]
@@ -193,7 +195,10 @@
     ]
   },
   "fals-borda": {
-    "links": ["https://www.editorafi.org/14minorias"]
+    "note": "O sumário do volume 3 e o PDF da Editora Fi identificam o capítulo nas páginas 396 a 412.",
+    "links": [
+      "https://www.editorafi.org/_files/ugd/48d206_3acd5f9f1043479b87f1910019c89070.pdf#page=396"
+    ]
   },
   "consciencia-juridica-japonesa": {
     "note": "Na edição digital de 2019 o crédito da tradução está na nota 1 da página 129. A apresentação confirma a primeira publicação impressa em 2017. Norberto foi tradutor do capítulo de Masayuki Murayama.",
