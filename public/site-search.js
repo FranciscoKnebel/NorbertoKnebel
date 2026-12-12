@@ -112,5 +112,5 @@ form.addEventListener('reset', () => {
   clear();
   input.focus();
 });
-form.hidden = false;
+form.inert = false;
 if (input.value) void search();

@@ -32,6 +32,15 @@ body {
   width: min(86%, 76rem);
   margin-inline: auto;
 }
+/* Keep the search controls' space only when scripts can activate them. */
+form[role='search'][inert] {
+  visibility: hidden;
+}
+@media not (scripting: enabled) {
+  form[role='search'][inert] {
+    display: none;
+  }
+}
 .skip {
   position: fixed;
   z-index: 10;

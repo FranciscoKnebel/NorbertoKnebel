@@ -58,6 +58,6 @@ form.addEventListener('reset', (event) => {
 });
 window.addEventListener('pageshow', restore);
 window.addEventListener('popstate', restore);
-form.hidden = false;
+form.inert = false;
 restore();
 export {};
