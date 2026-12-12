@@ -31,7 +31,10 @@ const title = pageTitle
   : profile.name + ' | ' + profile.role[lang];
 const site = Astro.site!;
 const revision = process.env.BUILD_REVISION;
-const paths = Astro.url.pathname.startsWith('/404') ? routes.home : localePaths(Astro.url.pathname);
+const paths =
+  Astro.response.status === 404 || Astro.url.pathname.startsWith('/404')
+    ? routes.home
+    : localePaths(Astro.url.pathname);
 const canonical = new URL(paths[lang], site).href;
 const alternates = { ...paths, 'x-default': paths.pt };
 const image = new URL('/og-image.' + lang + '.png', site).href;
@@ -82,6 +85,7 @@ const schema = structuredData ?? (paths[lang] === homePath(lang) ? person(site, 
       )
     }
     <title>{title}</title>
+    <slot name="head" />
 
     <script is:inline>
       try {

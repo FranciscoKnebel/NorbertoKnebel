@@ -1,6 +1,10 @@
 [
   {
     "id": "industria-e-sustentabilidade",
+    "shortTitle": {
+      "pt": "Tecnologia e sustentabilidade",
+      "en": "Technology and sustainability"
+    },
     "type": "article",
     "title": "As novas tecnologias como premissa contemporânea da sustentabilidade e a sociedade de risco",
     "year": 2024,
@@ -24,6 +28,10 @@
   },
   {
     "id": "reforma-urbana",
+    "shortTitle": {
+      "pt": "Da reforma urbana ao direito à cidade",
+      "en": "Urban reform and the right to the city"
+    },
     "type": "article",
     "title": "Da reforma urbana ao direito à cidade: a crise urbana e suas respostas",
     "year": 2023,
@@ -42,6 +50,10 @@
   },
   {
     "id": "social-participation",
+    "shortTitle": {
+      "pt": "Participação social no planejamento urbano",
+      "en": "Public participation in urban planning"
+    },
     "type": "article",
     "title": "Social participation in urban planning as a human right",
     "lang": "en",
@@ -65,6 +77,10 @@
   },
   {
     "id": "smart-cities-sustainability",
+    "shortTitle": {
+      "pt": "Cidades inteligentes e sustentabilidade",
+      "en": "Smart cities and social sustainability"
+    },
     "type": "article",
     "title": "Smart cities, human rights and social sustainability",
     "lang": "en",
@@ -89,6 +105,10 @@
   },
   {
     "id": "political-economy",
+    "shortTitle": {
+      "pt": "Economia política das cidades inteligentes",
+      "en": "Political economy of smart cities"
+    },
     "type": "article",
     "title": "Political economy of smart cities and the Human Rights: from corporative technocracy to sensibility",
     "lang": "en",
@@ -112,6 +132,10 @@
   },
   {
     "id": "politica-urbana-global",
+    "shortTitle": {
+      "pt": "A dimensão global da política urbana",
+      "en": "The global dimension of urban policy"
+    },
     "type": "article",
     "title": "Transnacionalização da política urbana no Brasil: do interesse local dos municípios no planejamento urbano à agenda global",
     "year": 2021,
@@ -130,6 +154,10 @@
   },
   {
     "id": "direito-de-vizinhanca",
+    "shortTitle": {
+      "pt": "Impacto de vizinhança em megaeventos",
+      "en": "Mega-events and neighbourhood impacts"
+    },
     "type": "article",
     "title": "O direito de vizinhança sob a publicização do direito urbanístico: o estudo de impacto de vizinhança em megaeventos e a gestão democrática das cidades",
     "year": 2021,
@@ -148,6 +176,10 @@
   },
   {
     "id": "titular-de-dados",
+    "shortTitle": {
+      "pt": "O titular de dados e a LGPD",
+      "en": "Data subjects under Brazil’s LGPD"
+    },
     "type": "article",
     "title": "O titular de dados como sujeito de direito no capitalismo de vigilância e mercantilização dos dados na Lei Geral de Proteção de Dados",
     "year": 2021,
@@ -166,6 +198,10 @@
   },
   {
     "id": "contratos-de-energia",
+    "shortTitle": {
+      "pt": "Contratos inteligentes e energia",
+      "en": "Smart contracts and electricity trading"
+    },
     "type": "article",
     "title": "Comercialização de energia elétrica peer-to-peer, contratos inteligentes e a regulação do acesso à energia no Brasil",
     "year": 2021,
@@ -184,6 +220,10 @@
   },
   {
     "id": "impressao-3d",
+    "shortTitle": {
+      "pt": "Impressão 3D e regulação",
+      "en": "Regulating 3D printing"
+    },
     "type": "article",
     "title": "Impressão 3D: oportunidades, riscos e regulação",
     "year": 2021,
@@ -205,6 +245,10 @@
   },
   {
     "id": "publicidade-comportamental",
+    "shortTitle": {
+      "pt": "Mineração de dados e publicidade",
+      "en": "Data mining and behavioural advertising"
+    },
     "type": "article",
     "title": "Mineração de dados e publicidade comportamental: impasses para a regulação do spam e dos nudges na sociedade burocrática do consumo dirigido",
     "year": 2020,
@@ -227,6 +271,10 @@
   },
   {
     "id": "plataformas-de-mobilidade",
+    "shortTitle": {
+      "pt": "LGPD e mobilidade urbana",
+      "en": "Data protection and urban mobility"
+    },
     "type": "article",
     "title": "A Lei Geral de Proteção de Dados nas plataformas de mobilidade urbana no contexto da economia e do urbanismo orientados por dados",
     "year": 2020,
@@ -244,6 +292,10 @@
   },
   {
     "id": "regulacao-by-design",
+    "shortTitle": {
+      "pt": "Regulação de sistemas de recomendação",
+      "en": "Regulating recommender systems"
+    },
     "type": "article",
     "title": "Regulação by design, lex informatica e o direito como metatecnologia para os resultados tendenciosos sob o sistema de recomendação de bens culturais imateriais",
     "year": 2020,
@@ -262,6 +314,10 @@
   },
   {
     "id": "govtechs",
+    "shortTitle": {
+      "pt": "Govtechs e acesso à informação",
+      "en": "Govtech and access to information"
+    },
     "type": "article",
     "title": "Entre new public management (NPM) e post-NPM: govtechs de gestão de documentos na perspectiva do direito fundamental de acesso à informação",
     "year": 2020,
@@ -280,6 +336,10 @@
   },
   {
     "id": "deep-web",
+    "shortTitle": {
+      "pt": "Deep Web e Dark Web",
+      "en": "The deep web and the dark web"
+    },
     "type": "article",
     "title": "Deep Web e Dark Web: implicações sociais e repercussões jurídicas",
     "year": 2020,
@@ -302,6 +362,10 @@
   },
   {
     "id": "inteligencia-artificial",
+    "shortTitle": {
+      "pt": "Inteligência artificial e ética jurídica",
+      "en": "Artificial intelligence and legal ethics"
+    },
     "type": "article",
     "title": "Inteligência artificial: desafios e riscos ético-jurídicos",
     "year": 2020,
@@ -319,6 +383,10 @@
   },
   {
     "id": "vigilancia-por-dados",
+    "shortTitle": {
+      "pt": "Vigilância por dados e privacidade",
+      "en": "Data surveillance and privacy"
+    },
     "type": "article",
     "title": "Vigilância por dados, privacidade e segurança: entre a exploração pelo mercado e o uso estatal",
     "year": 2020,
@@ -341,6 +409,10 @@
   },
   {
     "id": "dronificacao",
+    "shortTitle": {
+      "pt": "Drones, poder e dados pessoais",
+      "en": "Drones, power and personal data"
+    },
     "type": "article",
     "title": "Dronificação do poder, violência e dados pessoais: regulação dos drones na era da \"normalização do impensável\"",
     "year": 2020,
@@ -363,6 +435,10 @@
   },
   {
     "id": "engenharia-social",
+    "shortTitle": {
+      "pt": "Phishing e engenharia social",
+      "en": "Phishing and social engineering"
+    },
     "type": "article",
     "title": "Phishing e engenharia social: entre a criminalização e a utilização de meios sociais de proteção",
     "year": 2020,
@@ -385,6 +461,10 @@
   },
   {
     "id": "pos-humano",
+    "shortTitle": {
+      "pt": "Corpo, ética e transumanismo",
+      "en": "The body, ethics and transhumanism"
+    },
     "type": "article",
     "title": "Aperfeiçoar o corpo é um direito humano? O pós-humano transhumanista sob a ética dos sujeitos nômades e a metáfora ciborgue",
     "year": 2020,
@@ -402,6 +482,10 @@
   },
   {
     "id": "cidade-empresa",
+    "shortTitle": {
+      "pt": "Smart cities e a cidade-empresa",
+      "en": "Smart cities and the corporate city"
+    },
     "type": "article",
     "title": "Smart cities no atual estágio da cidade-empresa: perspectivas tecnopolíticas para o direito à cidade",
     "year": 2018,
@@ -420,6 +504,10 @@
   },
   {
     "id": "duas-dimensoes",
+    "shortTitle": {
+      "pt": "Duas dimensões do direito à cidade",
+      "en": "Two dimensions of the right to the city"
+    },
     "type": "article",
     "title": "Duas dimensões para o direito à cidade: luta social e crítica ontológica ao direito",
     "year": 2018,
@@ -438,6 +526,10 @@
   },
   {
     "id": "por-que-ocupamos",
+    "shortTitle": {
+      "pt": "Por que ocupamos?",
+      "en": "Why do we occupy?"
+    },
     "type": "article",
     "title": "“Por que ocupamos?”: o clamor por direitos do Movimento dos Trabalhadores Sem-Teto sob a perspectiva da teoria crítica marxista da legalidade",
     "year": 2016,
