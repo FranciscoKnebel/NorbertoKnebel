@@ -1,0 +1,29 @@
+---
+import type { Lang } from '../types';
+import { profile } from '../data/profile';
+import { localePaths } from '../lib/i18n';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const other = lang === 'pt' ? 'en' : 'pt';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{profile.name}</title>
+  </head>
+  <body>
+    <main data-pagefind-body>
+      <h1>{profile.name}</h1>
+      <p>{profile.role[lang]}</p>
+      <a href={'mailto:' + profile.email}>{profile.email}</a>
+      <a lang={other} hreflang={other} href={localePaths(Astro.url.pathname)[other]}
+        >{other === 'pt' ? 'Português' : 'English'}</a
+      >
+    </main>
+  </body>
+</html>

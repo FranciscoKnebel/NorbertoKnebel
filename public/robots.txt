@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://norberto.knebel.inf.br/sitemap-index.xml

@@ -1,0 +1,8 @@
+*.svg
+dist/
+node_modules/
+.astro/
+.worktrees/
+.lighthouseci/
+playwright-report/
+test-results/
