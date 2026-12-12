@@ -10,12 +10,19 @@ interface Props {
 const { lang } = Astro.props;
 const { nav, sections } = ui[lang];
 const home = homePath(lang);
-const paths = Astro.url.pathname.startsWith('/404') ? routes.home : localePaths(Astro.url.pathname);
+const paths =
+  Astro.response.status === 404 || Astro.url.pathname.startsWith('/404')
+    ? routes.home
+    : localePaths(Astro.url.pathname);
 const prefix = Astro.url.pathname === home ? '' : home;
 const destinations = [
   { label: nav.home, href: prefix || '#top' },
   { label: sections.research, href: prefix + '#research' },
-  { label: sections.publications, href: prefix + '#publications' },
+  {
+    label: sections.publications,
+    href: routes.publications[lang],
+    section: Astro.url.pathname.startsWith(routes.publications[lang]),
+  },
   { label: sections.career, href: prefix + '#career' },
   { label: sections.contact, href: '#contact' },
 ];
@@ -36,11 +43,15 @@ const destinations = [
     </button>
     <div class="links" id="sections">
       {
-        destinations.map(({ label, href }) => (
+        destinations.map(({ label, href, section }) => (
           <a
             href={href}
             aria-current={
-              href === Astro.url.pathname ? 'page' : href === '#top' ? 'location' : undefined
+              href === Astro.url.pathname
+                ? 'page'
+                : href === '#top' || section
+                  ? 'location'
+                  : undefined
             }
           >
             {label}

@@ -1,6 +1,10 @@
 [
   {
     "id": "onu-e-crise-climatica",
+    "shortTitle": {
+      "pt": "As Nações Unidas e a crise climática",
+      "en": "The United Nations and the climate crisis"
+    },
     "type": "conference",
     "title": "Multilateralismo nas Nações Unidas e crise climática na era do imperialismo ecológico: reflexões a partir de Kohei Saito para uma ecologia materialista",
     "year": 2025,
@@ -23,6 +27,10 @@
   },
   {
     "id": "cidades-resilientes",
+    "shortTitle": {
+      "pt": "Direito dos desastres e cidades resilientes",
+      "en": "Disaster law and resilient cities"
+    },
     "type": "conference",
     "title": "Neoliberalismo e direito dos desastres: abordagem crítica ao conceito de cidades resilientes",
     "year": 2024,
@@ -40,6 +48,10 @@
   },
   {
     "id": "gemeos-digitais-e-trabalho",
+    "shortTitle": {
+      "pt": "Gêmeos digitais e trabalho urbano",
+      "en": "Digital twins and urban labour"
+    },
     "type": "conference",
     "title": "Gêmeos digitais e a reprodução digital da superexploração do trabalho na cidade-pátria inteligente",
     "year": 2022,
@@ -58,6 +70,10 @@
   },
   {
     "id": "cidadania-digital",
+    "shortTitle": {
+      "pt": "Direito à cidade e cidadania digital",
+      "en": "The right to the city and digital citizenship"
+    },
     "type": "conference",
     "title": "Direito à cidade e bem viver na cidadania digital: reconstrução do imaginário social e da vida cotidiana",
     "year": 2019,
@@ -75,6 +91,10 @@
   },
   {
     "id": "diagnostico-urbano",
+    "shortTitle": {
+      "pt": "Desentendimento e diagnóstico urbano",
+      "en": "Disagreement in urban planning"
+    },
     "type": "conference",
     "title": "Diagnóstico sócio-urbanístico pela prática do desentendimento e o comum: reflexão teórica sobre o planejamento urbano ao nível da sociedade",
     "year": 2019,
@@ -92,6 +112,10 @@
   },
   {
     "id": "poder-em-batman",
+    "shortTitle": {
+      "pt": "Estado de direito e poder em Batman",
+      "en": "The rule of law and power in Batman"
+    },
     "type": "conference",
     "title": "Estado de direito, sociedade e poder em Batman: The Dark Knight Returns",
     "year": 2018,
@@ -109,6 +133,10 @@
   },
   {
     "id": "participacao-e-paisagem",
+    "shortTitle": {
+      "pt": "Participação e paisagem urbana",
+      "en": "Participation and urban landscapes"
+    },
     "type": "conference",
     "title": "Participação no planejamento urbano: reflexões críticas a partir do Direito à Cidade, da paisagem e da Partilha do Sensível",
     "year": 2018,
@@ -127,6 +155,10 @@
   },
   {
     "id": "cultura-do-medo",
+    "shortTitle": {
+      "pt": "Cultura do medo e controle social",
+      "en": "The culture of fear and social control"
+    },
     "type": "conference",
     "title": "Cultura do medo e controle social: o direito à segurança transformado em mercadoria nos enclaves fortificados",
     "year": 2017,
@@ -144,6 +176,10 @@
   },
   {
     "id": "pratica-juridica",
+    "shortTitle": {
+      "pt": "O direito à cidade como prática jurídica",
+      "en": "The right to the city as legal practice"
+    },
     "type": "conference",
     "title": "O direito à cidade enquanto prática jurídica no neoliberalismo",
     "year": 2017,
@@ -161,6 +197,10 @@
   },
   {
     "id": "mercantilizacao-do-solo",
+    "shortTitle": {
+      "pt": "Moradia e mercantilização do solo",
+      "en": "Housing and the land market"
+    },
     "type": "conference",
     "title": "Minha Casa Minha Vida e forma jurídica: direito à moradia na mercantilização do solo",
     "year": 2017,
@@ -178,6 +218,10 @@
   },
   {
     "id": "solo-periferico",
+    "shortTitle": {
+      "pt": "Financiamento e solo periférico",
+      "en": "Housing finance on the urban periphery"
+    },
     "type": "conference",
     "title": "Direito à moradia e “Minha Casa Minha Vida”: forma jurídica e financeirização do solo periférico",
     "year": 2017,
@@ -194,6 +238,10 @@
   },
   {
     "id": "presuncao-de-inocencia",
+    "shortTitle": {
+      "pt": "Garantismo e presunção de inocência",
+      "en": "Due process and presumption of innocence"
+    },
     "type": "conference",
     "title": "Garantismo penal e presunção de inocência: reflexividade do habeas corpus 126.292/SP",
     "year": 2016,
@@ -210,6 +258,10 @@
   },
   {
     "id": "gentrificacao-e-criminalidade",
+    "shortTitle": {
+      "pt": "Gentrificação e criminalidade urbana",
+      "en": "Gentrification and urban crime"
+    },
     "type": "conference",
     "title": "Gentrificação e criminalidade urbana: uma abordagem a partir da sociologia urbana e da criminologia crítica",
     "year": 2016,
@@ -227,6 +279,10 @@
   },
   {
     "id": "ocupacoes-e-direito",
+    "shortTitle": {
+      "pt": "Ocupações, moradia e Direito",
+      "en": "Occupations, housing and law"
+    },
     "type": "conference",
     "title": "“Por que ocupamos?”: o clamor por direitos do Movimento dos Trabalhadores Sem-Teto sob a perspectiva da teoria crítica marxista do Direito",
     "year": 2016,
@@ -244,6 +300,10 @@
   },
   {
     "id": "funcao-social-da-propriedade",
+    "shortTitle": {
+      "pt": "Gentrificação e função social da propriedade",
+      "en": "Gentrification and property rights"
+    },
     "type": "conference",
     "title": "Gentrificação e função social da propriedade: forma jurídica e ordem econômica na Constituição Federal de 1988",
     "year": 2016,

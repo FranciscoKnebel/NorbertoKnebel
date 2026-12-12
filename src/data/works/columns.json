@@ -1,6 +1,10 @@
 [
   {
     "id": "algoritmos-e-democracia",
+    "shortTitle": {
+      "pt": "Algoritmos e democracia",
+      "en": "Algorithms and democracy"
+    },
     "type": "column",
     "title": "Algoritmos e a marcha para outro golpe de Estado",
     "year": 2021,
@@ -16,6 +20,10 @@
   },
   {
     "id": "loot-boxes",
+    "shortTitle": {
+      "pt": "Loot boxes e jogos de azar",
+      "en": "Loot boxes and gambling"
+    },
     "type": "column",
     "title": "Loot boxes nos videogames serem consideradas jogos de azar não atingem o problema",
     "year": 2020,
@@ -31,6 +39,10 @@
   },
   {
     "id": "colonialismo-intelectual",
+    "shortTitle": {
+      "pt": "Colonialismo e teorias sociais do direito",
+      "en": "Colonialism and social theories of law"
+    },
     "type": "column",
     "title": "Colonialismo intelectual e teorias sociais do direito: ao modo de informe",
     "year": 2020,
@@ -46,6 +58,10 @@
   },
   {
     "id": "trabalho-e-familia",
+    "shortTitle": {
+      "pt": "O trabalho precário e o fim da família",
+      "en": "Precarious work and family life"
+    },
     "type": "column",
     "title": "O trabalho precário e o fim da família",
     "year": 2020,
@@ -61,6 +77,10 @@
   },
   {
     "id": "ordem-algoritmica",
+    "shortTitle": {
+      "pt": "Consumo e ordem algorítmica",
+      "en": "Consumption and algorithmic order"
+    },
     "type": "column",
     "title": "O que vem depois do progresso de consumo? Ordem algorítmica",
     "year": 2019,
@@ -76,6 +96,10 @@
   },
   {
     "id": "cidade-interseccional",
+    "shortTitle": {
+      "pt": "Direito à cidade e interseccionalidade",
+      "en": "Intersectionality and the right to the city"
+    },
     "type": "column",
     "title": "Direito à cidade interseccional no contexto da sociedade de consumo",
     "year": 2019,
@@ -91,6 +115,10 @@
   },
   {
     "id": "lefebvre-consumo",
+    "shortTitle": {
+      "pt": "Henri Lefebvre e o Direito III",
+      "en": "Henri Lefebvre and law III"
+    },
     "type": "column",
     "title": "Henri Lefebvre e o Direito III - Sociedade burocrática de consumo dirigido",
     "year": 2018,
@@ -106,6 +134,10 @@
   },
   {
     "id": "cidadao-consumidor",
+    "shortTitle": {
+      "pt": "Cidades inteligentes e o cidadão consumidor",
+      "en": "Smart cities and the citizen as consumer"
+    },
     "type": "column",
     "title": "Smart cities: cidadão como consumidor/usuário na ascensão da cidade reptiliana",
     "year": 2018,
@@ -121,6 +153,10 @@
   },
   {
     "id": "planejamento-participativo",
+    "shortTitle": {
+      "pt": "Planejamento urbano participativo",
+      "en": "Participatory urban planning"
+    },
     "type": "column",
     "title": "Para um planejamento urbano participativo é preciso superar a “gestão democrática das cidades”",
     "year": 2018,
@@ -136,6 +172,10 @@
   },
   {
     "id": "lefebvre-dialetica",
+    "shortTitle": {
+      "pt": "Henri Lefebvre e o Direito II",
+      "en": "Henri Lefebvre and law II"
+    },
     "type": "column",
     "title": "Henri Lefebvre e o Direito II - Dialética tríade",
     "year": 2017,
@@ -151,6 +191,10 @@
   },
   {
     "id": "metageografia",
+    "shortTitle": {
+      "pt": "Direito e metageografia",
+      "en": "Law and metageography"
+    },
     "type": "column",
     "title": "Direito e metageografia: pela virada espacial na sociologia jurídica",
     "year": 2017,
@@ -166,6 +210,10 @@
   },
   {
     "id": "sociologia-juridica-canoas",
+    "shortTitle": {
+      "pt": "Sociologia jurídica e resistência em Canoas",
+      "en": "Legal sociology and resistance in Canoas"
+    },
     "type": "column",
     "title": "“Eminentemente subversiva”, a sociologia jurídica como resistência democrático-revolucionária em Canoas/RS",
     "year": 2017,
@@ -181,6 +229,10 @@
   },
   {
     "id": "credito-e-moradia",
+    "shortTitle": {
+      "pt": "Crédito e política habitacional",
+      "en": "Credit and housing policy"
+    },
     "type": "column",
     "title": "Financeirização e consumo de crédito: a outra face do “direito à moradia” na política habitacional",
     "year": 2017,
@@ -196,6 +248,10 @@
   },
   {
     "id": "lefebvre-e-o-direito",
+    "shortTitle": {
+      "pt": "Henri Lefebvre e o Direito",
+      "en": "Henri Lefebvre and law"
+    },
     "type": "column",
     "title": "Henri Lefebvre e o Direito",
     "year": 2017,
@@ -211,6 +267,10 @@
   },
   {
     "id": "seguranca-privatizada",
+    "shortTitle": {
+      "pt": "Gentrificação e segurança privatizada",
+      "en": "Gentrification and private security"
+    },
     "type": "column",
     "title": "Gentrificação e segurança privatizada",
     "year": 2016,

@@ -23,6 +23,7 @@ const record = z
       'column',
     ]),
     title: text,
+    shortTitle: z.strictObject({ pt: text.max(46), en: text.max(46) }),
     year: z.int().min(1900),
     date: z.iso.date().optional(),
     lang: z.enum(['pt', 'en']).default('pt'),

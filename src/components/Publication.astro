@@ -1,0 +1,113 @@
+---
+import type { Lang } from '../types';
+import type { Publication } from '../lib/publications';
+import { kindLabel } from '../data/catalog';
+import { workPath } from '../lib/i18n';
+interface Props {
+  lang: Lang;
+  work: Publication;
+  heading?: 'h2' | 'h3';
+  filterable?: boolean;
+}
+const { lang, work, heading: Heading = 'h3', filterable = false } = Astro.props;
+---
+
+<article
+  class="publication"
+  id={filterable ? work.id : undefined}
+  data-year={filterable ? work.year : undefined}
+  data-type={filterable ? work.type : undefined}
+  data-topics={filterable ? work.topics.join(' ') : undefined}
+  data-label={filterable ? work.shortTitle[lang] : undefined}
+  data-identifier={filterable ? (work.doi ?? work.isbn) : undefined}
+>
+  <div class="year">{work.year}</div>
+  <div>
+    <p class="category">{kindLabel(work, lang)}</p>
+    <Heading class="work-title"
+      ><a href={workPath(lang, work.id)} lang={work.lang}>{work.title}</a></Heading
+    >
+    <p class="byline">{work.authors.join(' · ')}</p>
+    {
+      work.translators && (
+        <p class="byline">
+          {lang === 'pt' ? 'Tradução de ' : 'Translated by '}
+          {work.translators.join(' · ')}
+        </p>
+      )
+    }
+    <p class="venue" lang="pt">{work.venue}</p>
+  </div>
+</article>
+<style>
+  .publication:not([hidden]) {
+    display: grid;
+  }
+  .publication {
+    grid-template-columns: clamp(4rem, 8vw, 7.5rem) minmax(0, 1fr);
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+    padding-block: 1.7rem;
+    position: relative;
+    overflow-wrap: anywhere;
+  }
+  .year {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.04rem;
+    font-weight: 560;
+  }
+  .category {
+    font-size: 0.8125rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    font-weight: 620;
+    color: var(--link);
+  }
+  .work-title {
+    font-size: clamp(1.45rem, 2vw, 1.8rem);
+    letter-spacing: -0.021em;
+    line-height: 1.19;
+    margin: 0.52rem 0 0.68rem;
+    max-width: 34em;
+  }
+  .work-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .byline,
+  .venue {
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+  .venue {
+    margin-top: 0.22rem;
+    font-size: 0.92rem;
+  }
+  .publication:hover a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .publication:target {
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+  }
+  @media (max-width: 38rem) {
+    .publication:not([hidden]) {
+      display: block;
+    }
+    .year {
+      float: left;
+      line-height: 1.5;
+      font-size: 0.84rem;
+      padding-right: 0.85rem;
+    }
+    .work-title {
+      clear: both;
+    }
+    .category {
+      font-size: 0.78rem;
+    }
+  }
+</style>
