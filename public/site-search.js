@@ -25,6 +25,9 @@ function clear() {
 function render(hit) {
   const url = new URL(hit.url, location.origin);
   if (url.origin !== location.origin || url.pathname.startsWith('/en/') === portuguese) return;
+  // The nearest preceding anchor belongs to the item containing the first match.
+  const anchor = hit.anchors?.findLast((item) => item.location <= hit.locations?.[0]);
+  if (anchor && ['section', 'details', 'li'].includes(anchor.element)) url.hash = anchor.id;
   const row = document.createElement('li');
   const link = document.createElement('a');
   link.href = url.pathname + url.hash;

@@ -51,7 +51,7 @@ const record = z
       .optional(),
     format: z.enum(['abstract', 'extended-abstract']).optional(),
     url: link,
-    alternate: link.optional(),
+    alternate: z.strictObject({ label: text, href: link }).optional(),
     pdf: link.optional(),
     openAlex: z
       .string()

@@ -103,7 +103,7 @@
     "pages": "225-248",
     "doi": "10.18623/rvd.v19i43.2257",
     "url": "https://ojs.veredasjournal.com/index.php/veredas/article/view/2257",
-    "alternate": "https://bdjur.stj.jus.br/handle/2011/165341",
+    "alternate": { "label": "BDJur", "href": "https://bdjur.stj.jus.br/handle/2011/165341" },
     "issn": "2179-8699",
     "openAlex": "W4415153377",
     "topics": ["city", "data"],
