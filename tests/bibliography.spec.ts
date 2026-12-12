@@ -47,3 +47,34 @@ test('TeX values and URLs are escaped separately', () => {
   expect(entry).toContain('Água \\& \\{Direito\\} \\#1\\_100\\%');
   expect(entry).toContain('url = {https://example.org/%7Ba%7D/_b?a=1&x=2%20~#part}');
 });
+
+test('publication identifiers are valid across all record types', () => {
+  const indexes = new Set<string>();
+  for (const work of publications) {
+    if (work.openAlex) {
+      expect(indexes.has(work.openAlex)).toBe(false);
+      indexes.add(work.openAlex);
+    }
+    if (work.issn) {
+      const check = Array.from(
+        work.issn.replace('-', ''),
+        (digit, index) => (8 - index) * (digit === 'X' ? 10 : Number(digit)),
+      );
+      expect(check.reduce((a, b) => a + b, 0) % 11, work.id).toBe(0);
+    }
+    if (work.isbn) {
+      const check = Array.from(work.isbn, (digit, index) => (index % 2 ? 3 : 1) * Number(digit));
+      expect(check.reduce((a, b) => a + b, 0) % 10, work.id).toBe(0);
+    }
+    if (work.pdf) expect(work.pdf).not.toBe(work.url);
+  }
+});
+test('the second CONPEDI volume is distinct from the third one cited on the inserted imprint page', () => {
+  const paper = workById('presuncao-de-inocencia');
+  expect(paper.isbn).toBe('9788555053597');
+  expect(bibEntry(paper)).toContain('Guaragni, Fábio André and Ribeiro, Luiz Gustavo Gonçalves');
+  expect(reference(paper)).toContain(
+    'Coordenação de Fábio André Guaragni e Luiz Gustavo Gonçalves Ribeiro',
+  );
+  expect(bibEntry(workById('pratica-juridica'))).toContain('Shiraishi Neto, Joaquim');
+});
