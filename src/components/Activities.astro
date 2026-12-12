@@ -1,0 +1,84 @@
+---
+import type { Lang } from '../types';
+import type eventsData from '../data/events.json';
+interface Props {
+  lang: Lang;
+  items: (typeof eventsData.events)[number][];
+}
+const { items, lang } = Astro.props;
+const formatDate = (iso: string) => {
+  const parts = iso.split('-');
+  if (parts.length === 1) return iso;
+  const date = new Date(iso + (parts.length === 2 ? '-01' : '') + 'T12:00:00Z');
+  return new Intl.DateTimeFormat(lang === 'pt' ? 'pt-BR' : 'en-GB', {
+    day: parts.length === 3 ? 'numeric' : undefined,
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+};
+---
+
+<ul class="activities">
+  {
+    items.map(({ date, title, event, href, role, location }) => (
+      <li>
+        <time datetime={date}>{formatDate(date)}</time>
+        <div>
+          <h3 lang="pt">
+            <a href={href}>{title}</a>
+          </h3>
+          <p class="venue" lang="pt">
+            {event}
+            {location && ' · ' + location}
+          </p>
+          <p class="copy">{role[lang]}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+<style>
+  li {
+    padding-block: 1.6rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 10.5rem 1fr;
+    gap: 1rem;
+  }
+  time,
+  .venue {
+    font-size: 0.9125rem;
+  }
+  time {
+    font-weight: 530;
+    color: var(--link);
+  }
+  h3 {
+    font-size: clamp(1.35rem, 2.1vw, 1.65rem);
+    line-height: 1.2;
+  }
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--line);
+    text-underline-offset: 0.19em;
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+  .venue {
+    margin-top: 0.7rem;
+    font-weight: 535;
+  }
+  .copy {
+    margin-top: 0.37rem;
+    font-size: 1rem;
+  }
+  @media (max-width: 46rem) {
+    li {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+  }
+</style>

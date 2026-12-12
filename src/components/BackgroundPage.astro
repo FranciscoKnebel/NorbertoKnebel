@@ -1,0 +1,316 @@
+---
+import type { Lang } from '../types';
+import { profile } from '../data/profile';
+import { routes } from '../lib/i18n';
+import { ui } from '../data/ui';
+import { education, groups, reviews, period, dawntechPolicy, bar } from '../data/trajectory';
+import { events, interviews } from '../data/events.json';
+import { postgraduate, training } from '../data/courses.json';
+import ContentPage from './ContentPage.astro';
+import Activities from './Activities.astro';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const pt = lang === 'pt';
+const sections = {
+  education: pt ? 'Formação' : 'Education',
+  groups: pt ? 'Grupos de pesquisa' : 'Research groups',
+  practice: pt ? 'Atuação profissional' : 'Professional work',
+  media: pt ? 'Entrevistas' : 'Interviews',
+  events: pt ? 'Eventos' : 'Events',
+  reviews: pt ? 'Pareceres' : 'Peer review',
+};
+const description = pt
+  ? 'Na graduação em Direito, estudei as ocupações urbanas e o acesso à moradia. No mestrado e no doutorado, estudei como a segurança privada e as plataformas digitais mudam a vida nas cidades.'
+  : 'As a law undergraduate, I studied urban occupations and access to housing. During my master’s and PhD, I studied how private security and digital platforms change life in cities.';
+const courses = [
+  { label: pt ? 'Especializações' : 'Postgraduate specialisations', list: postgraduate },
+  { label: pt ? 'Formação complementar' : 'Continuing education', list: training },
+];
+---
+
+<ContentPage lang={lang} title={ui[lang].sections.career} description={description}>
+  <nav class="index" aria-label={pt ? 'Nesta página' : 'On this page'} data-pagefind-ignore>
+    {
+      Object.entries(sections).map(([id, label]) => (
+        <a class="outbound" href={'#' + id}>
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+  <section id="education">
+    <h2>{sections.education}</h2>
+    <ol>
+      {
+        education(lang).map((item) => (
+          <li class="education">
+            <div class="dates">{period(item, lang)}</div>
+            <div>
+              <h3>{item.degree}</h3>
+              <p class="institution">
+                {item.institution}
+                {item.funding && ' · ' + item.funding}
+              </p>
+              <p class="copy" lang="pt">
+                {item.title}
+              </p>
+              <p class="by">
+                {item.supervision} · {item.advisor}
+              </p>
+              {item.note && <p class="note">{item.note}</p>}
+              <div class="links">
+                <a class="outbound" href={item.url}>
+                  {item.link}
+                </a>
+                {item.source && (
+                  <a class="outbound" href={item.source}>
+                    {pt ? 'Notícia da Unijuí' : 'University announcement'}
+                  </a>
+                )}
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    {
+      courses.map(({ label, list }) => (
+        <details>
+          <summary>
+            {label} ({list.length})
+          </summary>
+          <ul class="courses">
+            {list.map((course) => (
+              <li class="short">
+                <span>{period(course, lang)}</span>
+                <div>
+                  <p lang={'lang' in course ? course.lang : 'pt'}>{course.title}</p>
+                  <p class="copy" lang="pt">
+                    {course.institution}
+                    {'hours' in course && ' · ' + course.hours + ' h'}
+                  </p>
+                  {'paper' in course && course.paper && (
+                    <p class="copy" lang="pt">
+                      {course.paper}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <a class="outbound" href={profile.profiles.lattes.href}>
+            {pt ? 'Consultar no Lattes' : 'View Lattes CV'}
+          </a>
+        </details>
+      ))
+    }
+  </section>
+  <section id="groups">
+    <h2>{sections.groups}</h2>
+    {
+      groups.map((group) => (
+        <div class="group">
+          <h3>
+            <a lang="pt" href={group.href}>
+              {group.name}
+            </a>
+          </h3>
+          <p class="institution">{group.institution}</p>
+          <p class="copy">{group.description[lang]}</p>
+        </div>
+      ))
+    }
+  </section>
+  <section id="practice">
+    <h2>{sections.practice}</h2>
+    <div class="copy">
+      <p>
+        {
+          pt
+            ? 'Sou advogado inscrito na '
+            : 'I am a lawyer registered with the Rio Grande do Sul bar ('
+        }
+        {bar}{pt ? ' e sócio da ' : ') and a partner at '}
+        <a href={profile.firm}>Knebel &amp; Knebel</a>.
+      </p>
+      <p>
+        {
+          pt
+            ? 'Atuo como encarregado pelo tratamento de dados pessoais da Dawntech Inc. A empresa descreve minhas atribuições na seção 14 da sua '
+            : 'I serve as data protection officer for Dawntech Inc. The company describes my responsibilities in section 14 of its '
+        }
+        <a href={dawntechPolicy}>{pt ? 'política de privacidade' : 'privacy policy'}</a>.
+      </p>
+      <p>
+        {pt ? 'Escrevi para o ' : 'I wrote for '}<a
+          href={routes.publications[lang] + '?type=column'}>Empório do Direito</a
+        >{
+          pt
+            ? ' sobre a obra de Henri Lefebvre, o planejamento urbano e a relação entre tecnologia e democracia.'
+            : ' about Henri Lefebvre’s work, urban planning and the relationship between technology and democracy.'
+        }
+      </p>
+    </div>
+  </section>
+  <section id="media">
+    <h2>{sections.media}</h2>
+    <Activities lang={lang} items={interviews} />
+  </section>
+  <section id="events">
+    <h2>{sections.events}</h2>
+    <Activities lang={lang} items={events.slice(0, 3)} />
+    <details>
+      <summary>{pt ? 'Outros eventos' : 'More events'} ({events.length - 3})</summary>
+      <Activities lang={lang} items={events.slice(3)} />
+    </details>
+  </section>
+  <section id="reviews">
+    <h2>{sections.reviews}</h2>
+    <p class="copy">
+      {
+        pt
+          ? 'Avaliei artigos para os seguintes periódicos.'
+          : 'I reviewed submissions for these journals.'
+      }
+    </p>
+    <ul>
+      {
+        reviews.map(({ year, journal, href }) => (
+          <li class="short">
+            <>
+              <span>{year}</span>
+              <a class="outbound" href={href} lang="pt">
+                {journal}
+              </a>
+            </>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</ContentPage>
+<style>
+  .index,
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.65rem;
+    align-items: baseline;
+  }
+  .index {
+    border-block: 1px solid var(--line);
+    padding-block: 0.75rem;
+    font-size: 0.95rem;
+  }
+  section {
+    padding-top: 3.2rem;
+  }
+  h2 {
+    margin-bottom: 1.55rem;
+    font-size: clamp(2rem, 4vw, 2.86rem);
+  }
+  .copy,
+  .note {
+    font-size: 1.06rem;
+    max-width: 42rem;
+  }
+  .copy p + p,
+  .note {
+    margin-top: 0.75rem;
+  }
+  .education,
+  .short {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .education {
+    padding: 1.6rem 0 1.2rem;
+  }
+  .institution,
+  .by {
+    font-size: 0.95rem;
+    margin: 0.35rem 0 0.7rem;
+  }
+  .by {
+    color: var(--muted);
+  }
+  .dates,
+  .short span {
+    font-size: 0.965rem;
+    color: var(--link);
+    font-weight: 575;
+    font-variant-numeric: tabular-nums;
+  }
+  .note {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  details {
+    font-size: 1.075rem;
+  }
+  details .outbound,
+  .links {
+    font-size: 0.965rem;
+  }
+  summary {
+    gap: 1rem;
+  }
+  .short {
+    padding-block: 1rem;
+    font-size: 1.05rem;
+    align-items: baseline;
+  }
+  .short .copy {
+    font-size: 0.97rem;
+  }
+  .short p {
+    margin: 0.15rem 0;
+  }
+  .short a {
+    justify-self: start;
+  }
+  .group {
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .group h3 a {
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  .group h3 a:hover {
+    text-decoration-color: currentColor;
+  }
+  #practice {
+    padding-top: 2rem;
+  }
+  #reviews ul {
+    margin-top: 1rem;
+  }
+  #reviews .short {
+    padding-block: 0.45rem;
+  }
+  @media (max-width: 46rem) {
+    .education,
+    .short {
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+    #reviews .short {
+      gap: 0.15rem;
+      padding-block: 0.85rem;
+    }
+    .index {
+      gap: 0 1.2rem;
+    }
+    section {
+      padding-top: 2.25rem;
+    }
+  }
+</style>
