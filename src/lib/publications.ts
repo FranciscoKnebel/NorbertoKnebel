@@ -52,6 +52,11 @@ const record = z
     format: z.enum(['abstract', 'extended-abstract']).optional(),
     url: link,
     alternate: link.optional(),
+    pdf: link.optional(),
+    openAlex: z
+      .string()
+      .regex(/^W[1-9]\d+$/)
+      .optional(),
     topics: z.array(z.enum(['city', 'data', 'housing', 'law'])).min(1),
     summary: z.strictObject({ pt: text, en: text }),
   })
@@ -88,4 +93,5 @@ export const featured = ['cidades-resilientes', 'social-participation', 'titular
   workById,
 );
 export const isThesis = (work: Publication) => work.type === 'masters' || work.type === 'phd';
+export const openAlexLink = (id: string) => 'https://openalex.org/' + id;
 export const doiLink = (doi: string) => 'https://doi.org/' + doi;

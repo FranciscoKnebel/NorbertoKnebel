@@ -29,7 +29,7 @@ function escapeBibTex(value: string): string {
 
 function splitName(author: string) {
   const parts = author.split(' ');
-  const surname = parts.splice(parts.at(-1) === 'Júnior' ? -2 : -1).join(' ');
+  const surname = parts.splice(['Júnior', 'Neto'].includes(parts.at(-1)!) ? -2 : -1).join(' ');
   return { surname, given: parts.join(' ') };
 }
 
@@ -91,6 +91,10 @@ export function reference(work: Publication) {
   });
   const parts = [authors.join(' & ') + '.', work.title.replace(/([^?!.])$/, '$1.')];
   if (work.translators) parts.push('Tradução de ' + work.translators.join(' e ') + '.');
+  if (work.editors) {
+    const role = work.publisher === 'CONPEDI' ? 'Coordenação de ' : 'Organização de ';
+    parts.push(role + new Intl.ListFormat('pt-BR').format(work.editors) + '.');
+  }
   if (isThesis(work)) {
     parts.push(
       work.type === 'phd' ? 'Tese (Doutorado em Direito).' : 'Dissertação (Mestrado em Direito).',

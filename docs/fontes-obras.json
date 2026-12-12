@@ -6,7 +6,10 @@
     ]
   },
   "reforma-urbana": {
-    "links": ["https://openalex.org/W4389303272"]
+    "links": [
+      "https://openalex.org/W4389303272",
+      "https://www.e-publicacoes.uerj.br/index.php/rdc/about"
+    ]
   },
   "social-participation": {
     "note": "Há títulos em inglês e em português na SciELO. DOI com 2022, fascículo de 2023.",
@@ -156,7 +159,10 @@
     ]
   },
   "gentrificacao-do-humaita": {
-    "links": ["https://revistas.unilasalle.edu.br/index.php/redes/article/download/4788/pdf"]
+    "links": [
+      "https://revistas.unilasalle.edu.br/index.php/redes/article/download/4788/pdf",
+      "https://svr-net20.unilasalle.edu.br/handle/11690/774"
+    ]
   },
   "resumo-humaita": {
     "note": "Resumo de uma página na seção Dissertações e Teses. Registra a defesa em 10/11/2017. A referência 10.18316/redes.v6i1.4788 não estava registrada no serviço DOI consultado.",
@@ -170,7 +176,8 @@
       "https://www.escavador.com/sobre/3906038/norberto-milton-paiva-knebel",
       "https://www.escavador.com/sobre/2719197/gilmar-antonio-bedin",
       "https://plataforma-cpe.org/profile/gilmar-antonio-bedin/"
-    ]
+    ],
+    "note": "Os currículos dos dois autores divergem na paginação final. A referência omite o intervalo de páginas. A editora confirma a edição e o ISBN."
   },
   "direito-e-sociedade-em-batman": {
     "links": [
@@ -181,7 +188,8 @@
   "ecossocialismo-e-bem-viver": {
     "links": [
       "https://www.escavador.com/sobre/3906038/norberto-milton-paiva-knebel",
-      "https://www.escavador.com/sobre/6723238/daniel-rubens-cenci"
+      "https://www.escavador.com/sobre/6723238/daniel-rubens-cenci",
+      "https://www.escavador.com/sobre/2719197/gilmar-antonio-bedin"
     ]
   },
   "fals-borda": {
@@ -198,7 +206,8 @@
     "links": [
       "https://www.escavador.com/sobre/3906038/norberto-milton-paiva-knebel",
       "https://www.escavador.com/sobre/2719197/gilmar-antonio-bedin",
-      "https://virtual.unijui.edu.br/Portal/Eventos/XIIseminarioDH"
+      "https://virtual.unijui.edu.br/Portal/Eventos/XIIseminarioDH",
+      "https://pt.scribd.com/document/944544871/Artigo-Seminario-Internacional-2024-1"
     ]
   },
   "cidades-resilientes": {
@@ -220,7 +229,11 @@
     "links": ["https://www.even3.com.br/anais/9cbdu/"]
   },
   "presuncao-de-inocencia": {
-    "links": ["https://site.conpedi.org.br/publicacoes/02q8agmu/a814qh38"]
+    "links": [
+      "https://site.conpedi.org.br/publicacoes/02q8agmu/a814qh38",
+      "https://site.conpedi.org.br/publicacoes/02q8agmu/3e57x458"
+    ],
+    "note": "A capa, a apresentação do PDF e o índice oficial identificam o volume II, com ISBN 9788555053597. A ficha inserida no PDF identifica por engano o volume III, cujo próprio índice confirma outro ISBN e outros coordenadores."
   },
   "gentrificacao-e-criminalidade": {
     "links": ["https://site.conpedi.org.br/publicacoes/9105o6b2/4zy4fsi0"]

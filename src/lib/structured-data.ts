@@ -1,4 +1,4 @@
-import type { Publication, Kind } from './publications';
+import { openAlexLink, type Publication, type Kind } from './publications';
 import { kindLabel } from '../data/catalog';
 import type { Lang } from '../types';
 import { profile } from '../data/profile';
@@ -73,7 +73,11 @@ export function scholarlyWork(work: Publication, lang: Lang, site: URL) {
     author: work.authors.map(author),
     translator: work.translators?.map(author),
     datePublished: work.date ?? String(work.year),
-    sameAs: work.url,
+    sameAs: work.openAlex ? [work.url, openAlexLink(work.openAlex)] : work.url,
+    inLanguage: work.lang,
+    encoding: work.pdf
+      ? { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: work.pdf }
+      : undefined,
     identifier: work.doi
       ? { '@type': 'PropertyValue', propertyID: 'DOI', value: work.doi }
       : undefined,
@@ -91,6 +95,9 @@ export function scholarlyWork(work: Publication, lang: Lang, site: URL) {
                   ? 'Periodical'
                   : 'CreativeWork',
             name: work.venue,
+            editor: work.editors?.map(author),
+            issn: work.issn,
+            isbn: work.isbn,
           },
         }),
   };

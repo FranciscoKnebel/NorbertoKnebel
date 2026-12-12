@@ -9,6 +9,8 @@
     "title": "Liberalismo, liberismo e austeridade fiscal: uma análise sobre como a hegemonia neoliberal fragilizou a luta pelos direitos humanos",
     "year": 2024,
     "authors": ["Norberto Milton Paiva Knebel", "Gilmar Antonio Bedin"],
+    "editors": ["Elenise Felzke Schonardie", "Gilmar Antonio Bedin", "Aline Michele Pedron Leves"],
+    "address": "Ijuí",
     "venue": "Direitos humanos e vulnerabilidades sociais: os impactos emergenciais do neoliberalismo na sociedade atual",
     "publisher": "Editora Unijuí",
     "isbn": "9788541904155",
@@ -69,6 +71,13 @@
     "title": "Ecossocialismo e bem viver como crítica à concepção do direito de desenvolvimento sustentável",
     "year": 2020,
     "authors": ["Daniel Rubens Cenci", "Norberto Milton Paiva Knebel"],
+    "editors": [
+      "Daniel Rubens Cenci",
+      "Doglas César Lucas",
+      "Gilmar Antonio Bedin",
+      "Maiquel Ângelo Dezordi Wermuth"
+    ],
+    "address": "Santa Cruz do Sul",
     "venue": "Direitos humanos e democracia: desafios jurídicos em tempos de pandemia",
     "volume": "2",
     "pages": "154-160",
@@ -91,6 +100,12 @@
     "title": "Sobre o colonialismo intelectual em Fals Borda: para uma educação crítica do/no direito",
     "year": 2019,
     "authors": ["Jorge Alberto de Macedo Acosta Júnior", "Norberto Milton Paiva Knebel"],
+    "editors": [
+      "Doglas César Lucas",
+      "Daniel Rubens Cenci",
+      "Elenise Felzke Schonardie",
+      "Maiquel Ângelo Dezordi Wermuth"
+    ],
     "venue": "Direitos humanos e democracia em tempos de crise: a proteção jurídica das minorias",
     "volume": "3",
     "pages": "396-412",
