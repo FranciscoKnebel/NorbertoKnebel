@@ -6,7 +6,12 @@ export const topics = [
       pt: 'Quem decide o futuro de um bairro? Estudo a participação dos moradores no planejamento urbano e os efeitos da gentrificação.',
       en: 'Who decides the future of a neighbourhood? I study how residents shape urban planning and how gentrification affects them.',
     },
-    source: 'https://biblioteca.ibdu.org.br/direitourbanistico/article/view/582',
+    paths: { pt: '/pesquisa/direito-a-cidade/', en: '/en/research/right-to-the-city/' },
+    readings: [
+      'gentrificacao-do-humaita',
+      'cidades-inteligentes-e-participacao',
+      'social-participation',
+    ],
   },
   {
     id: 'data',
@@ -15,7 +20,8 @@ export const topics = [
       pt: 'Investigo como plataformas digitais usam dados pessoais para organizar serviços urbanos, do transporte à gestão pública.',
       en: 'I examine how digital platforms use personal data to organise urban services, from transport to public administration.',
     },
-    source: 'https://www.portaldeperiodicos.idp.edu.br/direitopublico/article/view/3713',
+    paths: { pt: '/pesquisa/tecnologia-e-sociedade/', en: '/en/research/technology-and-society/' },
+    readings: ['plataformas-de-mobilidade', 'titular-de-dados', 'regulacao-by-design'],
   },
   {
     id: 'housing',
@@ -24,7 +30,8 @@ export const topics = [
       pt: 'Analiso como as políticas de habitação e a resposta a desastres afetam o direito à moradia de quem vive em áreas de risco.',
       en: 'I look at how housing policies and disaster response affect the right to housing for people who live in high-risk areas.',
     },
-    source: 'https://www.gpmundus.com.br/projetos',
+    paths: { pt: '/pesquisa/moradia-e-clima/', en: '/en/research/housing-and-climate/' },
+    readings: ['mercantilizacao-do-solo', 'cidades-resilientes', 'onu-e-crise-climatica'],
   },
 ] as const;
 

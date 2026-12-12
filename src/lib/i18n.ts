@@ -1,3 +1,4 @@
+import { topics } from '../data/topics';
 import type { Lang, Localized } from '../types';
 
 export const routes = {
@@ -11,7 +12,9 @@ export const workPath = (lang: Lang, id: string) => routes.publications[lang] + 
 
 export function localePaths(pathname: string): Localized {
   const path = pathname.replace(/\/?$/, '/');
-  const match = Object.values(routes).find(({ pt, en }) => path === pt || path === en);
+  const match = [...Object.values(routes), ...topics.map(({ paths }) => paths)].find(
+    ({ pt, en }) => path === pt || path === en,
+  );
   if (match) return match;
   for (const base of Object.values(routes.publications)) {
     if (path.startsWith(base)) {

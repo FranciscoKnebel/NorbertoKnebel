@@ -1,6 +1,7 @@
 ---
 import { localePaths, homePath, routes } from '../lib/i18n';
 import type { Lang } from '../types';
+import { topics } from '../data/topics';
 import { ui } from '../data/ui';
 import { profile } from '../data/profile';
 import Icon from './Icon.astro';
@@ -17,7 +18,11 @@ const paths =
 const prefix = Astro.url.pathname === home ? '' : home;
 const destinations = [
   { label: nav.home, href: prefix || '#top' },
-  { label: sections.research, href: prefix + '#research' },
+  {
+    label: sections.research,
+    href: prefix + '#research',
+    section: topics.some((topic) => topic.paths[lang] === Astro.url.pathname),
+  },
   {
     label: sections.publications,
     href: routes.publications[lang],
