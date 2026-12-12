@@ -1,0 +1,456 @@
+[
+  {
+    "id": "industria-e-sustentabilidade",
+    "type": "article",
+    "title": "As novas tecnologias como premissa contemporânea da sustentabilidade e a sociedade de risco",
+    "year": 2024,
+    "authors": [
+      "Mateus de Oliveira Fornasier",
+      "Fernanda Viero da Silva",
+      "Norberto Milton Paiva Knebel"
+    ],
+    "venue": "Revista de Direito Econômico e Socioambiental",
+    "volume": "15",
+    "issue": "1",
+    "pages": "e251",
+    "doi": "10.7213/revdireconsoc.v15i1.29497",
+    "url": "https://periodicos.pucpr.br/direitoeconomico/article/view/29497",
+    "alternate": "https://dialnet.unirioja.es/servlet/articulo?codigo=10111573",
+    "topics": ["data", "housing"],
+    "summary": {
+      "pt": "A indústria 4.0 promete ganhos ambientais, mas também cria riscos. O artigo investiga como o Direito pode lidar com ambos.",
+      "en": "Industry 4.0 promises environmental gains while creating new risks. The authors examine how regulation can address both."
+    }
+  },
+  {
+    "id": "reforma-urbana",
+    "type": "article",
+    "title": "Da reforma urbana ao direito à cidade: a crise urbana e suas respostas",
+    "year": 2023,
+    "authors": ["Mateus de Oliveira Fornasier", "Norberto Milton Paiva Knebel"],
+    "venue": "Revista de Direito da Cidade",
+    "volume": "15",
+    "issue": "2",
+    "pages": "897-943",
+    "doi": "10.12957/rdc.2023.62342",
+    "url": "https://www.e-publicacoes.uerj.br/rdc/article/view/62342",
+    "topics": ["city"],
+    "summary": {
+      "pt": "Os autores revisitam a reforma urbana brasileira e perguntam por que a desigualdade persiste nas cidades apesar dos avanços na legislação.",
+      "en": "The authors revisit Brazil’s urban reform and ask why inequality persists in cities despite changes to the law."
+    }
+  },
+  {
+    "id": "social-participation",
+    "type": "article",
+    "title": "Social participation in urban planning as a human right",
+    "lang": "en",
+    "year": 2023,
+    "authors": [
+      "Norberto Milton Paiva Knebel",
+      "Mateus de Oliveira Fornasier",
+      "Gustavo Silveira Borges"
+    ],
+    "venue": "Revista Direito e Práxis",
+    "volume": "14",
+    "issue": "3",
+    "pages": "1686-1713",
+    "doi": "10.1590/2179-8966/2022/62903",
+    "url": "https://www.scielo.br/j/rdp/a/5NSMRCFsLQr3P5djCHHKfCN/?lang=en",
+    "topics": ["city"],
+    "summary": {
+      "pt": "Quem consegue participar das decisões sobre a cidade? O artigo propõe formas de incluir no planejamento grupos que enfrentam barreiras diferentes.",
+      "en": "Who gets a say in urban planning? The authors propose ways to involve communities that face different barriers to participation."
+    }
+  },
+  {
+    "id": "smart-cities-sustainability",
+    "type": "article",
+    "title": "Smart cities, human rights and social sustainability",
+    "lang": "en",
+    "year": 2022,
+    "authors": [
+      "Norberto Milton Paiva Knebel",
+      "Mateus de Oliveira Fornasier",
+      "Gustavo Silveira Borges"
+    ],
+    "venue": "Veredas do Direito",
+    "volume": "19",
+    "issue": "43",
+    "pages": "225-248",
+    "doi": "10.18623/rvd.v19i43.2257",
+    "url": "https://ojs.veredasjournal.com/index.php/veredas/article/view/2257",
+    "alternate": "https://bdjur.stj.jus.br/handle/2011/165341",
+    "topics": ["city", "data"],
+    "summary": {
+      "pt": "O artigo investiga em que condições as ferramentas digitais podem ampliar a participação de moradores nas decisões sobre a cidade.",
+      "en": "The paper explores when digital tools can give residents a greater say in decisions about their city."
+    }
+  },
+  {
+    "id": "political-economy",
+    "type": "article",
+    "title": "Political economy of smart cities and the Human Rights: from corporative technocracy to sensibility",
+    "lang": "en",
+    "year": 2022,
+    "authors": [
+      "Norberto Milton Paiva Knebel",
+      "Mateus de Oliveira Fornasier",
+      "Gustavo Silveira Borges"
+    ],
+    "venue": "Revista de Direito Internacional",
+    "volume": "19",
+    "issue": "1",
+    "pages": "258-274",
+    "doi": "10.5102/rdi.v19i1.8096",
+    "url": "https://publicacoesacademicas.uniceub.br/rdi/en/article/view/8096",
+    "topics": ["city", "data"],
+    "summary": {
+      "pt": "Quando empresas controlam as redes digitais da cidade, que poder de decisão resta aos moradores? O artigo discute como eles podem recuperar esse espaço.",
+      "en": "When companies control a city’s digital networks, how much say do residents have? The paper explores ways for residents to reclaim control over the technology."
+    }
+  },
+  {
+    "id": "politica-urbana-global",
+    "type": "article",
+    "title": "Transnacionalização da política urbana no Brasil: do interesse local dos municípios no planejamento urbano à agenda global",
+    "year": 2021,
+    "authors": ["Mateus de Oliveira Fornasier", "Norberto Milton Paiva Knebel"],
+    "venue": "Revista Direito Ambiental e Sociedade",
+    "volume": "11",
+    "issue": "3",
+    "pages": "162-177",
+    "doi": "10.18226/22370021.v11.n3.08",
+    "url": "https://sou.ucs.br/etc/revistas/index.php/direitoambiental/article/view/10694",
+    "topics": ["city"],
+    "summary": {
+      "pt": "O estudo acompanha como diretrizes internacionais de política urbana chegam ao plano diretor, instrumento de planejamento dos municípios brasileiros.",
+      "en": "The study traces how international urban policy guidelines shape local land use plans in Brazilian municipalities."
+    }
+  },
+  {
+    "id": "direito-de-vizinhanca",
+    "type": "article",
+    "title": "O direito de vizinhança sob a publicização do direito urbanístico: o estudo de impacto de vizinhança em megaeventos e a gestão democrática das cidades",
+    "year": 2021,
+    "authors": ["Mateus de Oliveira Fornasier", "Norberto Milton Paiva Knebel"],
+    "venue": "Revista Jurídica da FA7",
+    "volume": "18",
+    "issue": "2",
+    "pages": "45-61",
+    "doi": "10.24067/rjfa7;18.2:1191",
+    "url": "https://www.academia.edu/82983437/",
+    "topics": ["city"],
+    "summary": {
+      "pt": "A partir dos megaeventos no Brasil, os autores discutem como o estudo de impacto de vizinhança pode dar voz a moradores afetados por grandes obras.",
+      "en": "Drawing on major events in Brazil, the authors examine how neighborhood impact assessments can give residents a voice in large construction projects."
+    }
+  },
+  {
+    "id": "titular-de-dados",
+    "type": "article",
+    "title": "O titular de dados como sujeito de direito no capitalismo de vigilância e mercantilização dos dados na Lei Geral de Proteção de Dados",
+    "year": 2021,
+    "authors": ["Mateus de Oliveira Fornasier", "Norberto Milton Paiva Knebel"],
+    "venue": "Revista Direito e Práxis",
+    "volume": "12",
+    "issue": "2",
+    "pages": "1002-1033",
+    "doi": "10.1590/2179-8966/2020/46944",
+    "url": "https://www.scielo.br/j/rdp/a/hTqmGJVy7FP5PWq4Z7RsbCG/?lang=pt",
+    "topics": ["data"],
+    "summary": {
+      "pt": "Como o consentimento previsto na LGPD se relaciona com a venda de previsões de comportamento? O artigo acompanha a transformação de hábitos cotidianos em mercadoria.",
+      "en": "How does consent under Brazil’s data protection law relate to the sale of behavioral predictions? The paper traces how everyday habits become commodities."
+    }
+  },
+  {
+    "id": "contratos-de-energia",
+    "type": "article",
+    "title": "Comercialização de energia elétrica peer-to-peer, contratos inteligentes e a regulação do acesso à energia no Brasil",
+    "year": 2021,
+    "authors": ["Mateus de Oliveira Fornasier", "Norberto Milton Paiva Knebel"],
+    "venue": "Direito e Desenvolvimento",
+    "volume": "12",
+    "issue": "1",
+    "pages": "218-237",
+    "doi": "10.26843/direitoedesenvolvimento.v12i1.1399",
+    "url": "https://pbagora.s3.amazonaws.com/2021/07/30150359/document.pdf#page=217",
+    "topics": ["data"],
+    "summary": {
+      "pt": "O artigo examina como a venda direta de eletricidade entre consumidores por meio de contratos inteligentes se encaixa nas regras do setor elétrico brasileiro.",
+      "en": "The paper examines how direct electricity trading between consumers through smart contracts fits into Brazil’s energy regulations."
+    }
+  },
+  {
+    "id": "impressao-3d",
+    "type": "article",
+    "title": "Impressão 3D: oportunidades, riscos e regulação",
+    "year": 2021,
+    "authors": [
+      "Mateus de Oliveira Fornasier",
+      "Norberto Milton Paiva Knebel",
+      "Fernanda Viero da Silva"
+    ],
+    "venue": "Revista Paradigma",
+    "volume": "30",
+    "issue": "1",
+    "pages": "192-217",
+    "url": "https://revistas.unaerp.br/paradigma/pt_BR/article/view/1954",
+    "topics": ["data"],
+    "summary": {
+      "pt": "Quando consumidores passam a fabricar objetos em casa, como ficam a segurança dos produtos e a propriedade intelectual? O estudo analisa essas questões na impressão 3D.",
+      "en": "When people manufacture objects at home, what happens to product safety and intellectual property? The authors examine those questions through 3D printing."
+    }
+  },
+  {
+    "id": "publicidade-comportamental",
+    "type": "article",
+    "title": "Mineração de dados e publicidade comportamental: impasses para a regulação do spam e dos nudges na sociedade burocrática do consumo dirigido",
+    "year": 2020,
+    "authors": [
+      "Mateus de Oliveira Fornasier",
+      "Norberto Milton Paiva Knebel",
+      "Fernanda Viero da Silva"
+    ],
+    "venue": "Revista Estudos Institucionais",
+    "volume": "6",
+    "issue": "3",
+    "pages": "1536-1559",
+    "doi": "10.21783/rei.v6i3.506",
+    "url": "https://www.estudosinstitucionais.com/REI/article/view/506",
+    "topics": ["data"],
+    "summary": {
+      "pt": "O estudo examina como a publicidade orienta escolhas de consumo e propõe que os usuários possam auditar os algoritmos usados pelas plataformas.",
+      "en": "The authors examine how advertising shapes consumer choices and argue that users should be able to audit the algorithms platforms use."
+    }
+  },
+  {
+    "id": "plataformas-de-mobilidade",
+    "type": "article",
+    "title": "A Lei Geral de Proteção de Dados nas plataformas de mobilidade urbana no contexto da economia e do urbanismo orientados por dados",
+    "year": 2020,
+    "authors": ["Mateus de Oliveira Fornasier", "Norberto Milton Paiva Knebel"],
+    "venue": "Direito Público",
+    "volume": "17",
+    "issue": "95",
+    "pages": "266-289",
+    "url": "https://www.portaldeperiodicos.idp.edu.br/direitopublico/article/view/3713",
+    "topics": ["data", "city"],
+    "summary": {
+      "pt": "Cada viagem gera dados de localização que ajudam a orientar o transporte urbano. Os autores analisam como a LGPD se aplica ao uso e à circulação desses dados.",
+      "en": "Location data from individual trips can shape urban transport decisions. The authors examine how Brazil’s data protection law applies when platforms use and share that data."
+    }
+  },
+  {
+    "id": "regulacao-by-design",
+    "type": "article",
+    "title": "Regulação by design, lex informatica e o direito como metatecnologia para os resultados tendenciosos sob o sistema de recomendação de bens culturais imateriais",
+    "year": 2020,
+    "authors": ["Mateus de Oliveira Fornasier", "Norberto Milton Paiva Knebel"],
+    "venue": "Duc In Altum - Cadernos de Direito",
+    "volume": "12",
+    "issue": "28",
+    "pages": "309-346",
+    "doi": "10.22293/2179-507x.v12i28.1435",
+    "url": "https://revistas.faculdadedamas.edu.br/index.php/cihjur/article/view/1435",
+    "topics": ["data"],
+    "summary": {
+      "pt": "O artigo propõe incorporar a proteção de dados e a liberdade de escolha ao código dos sistemas que recomendam música, filmes e outros bens culturais.",
+      "en": "The authors propose building data protection and freedom of choice into the software that recommends music, films and other cultural works."
+    }
+  },
+  {
+    "id": "govtechs",
+    "type": "article",
+    "title": "Entre new public management (NPM) e post-NPM: govtechs de gestão de documentos na perspectiva do direito fundamental de acesso à informação",
+    "year": 2020,
+    "authors": ["Mateus de Oliveira Fornasier", "Norberto Milton Paiva Knebel"],
+    "venue": "Scientia Iuris",
+    "volume": "24",
+    "issue": "3",
+    "pages": "174-194",
+    "doi": "10.5433/2178-8189.2020v24n3p174",
+    "url": "https://ojs.uel.br/revistas/uel/index.php/iuris/article/view/42212",
+    "topics": ["data"],
+    "summary": {
+      "pt": "Se uma empresa administra os documentos de um órgão público, como garantir que a população continue a ter acesso a essas informações?",
+      "en": "When a company manages government records, how can public access to those records be protected?"
+    }
+  },
+  {
+    "id": "deep-web",
+    "type": "article",
+    "title": "Deep Web e Dark Web: implicações sociais e repercussões jurídicas",
+    "year": 2020,
+    "authors": [
+      "Fernanda Viero da Silva",
+      "Mateus de Oliveira Fornasier",
+      "Norberto Milton Paiva Knebel"
+    ],
+    "venue": "Revista Eletrônica Direito e Sociedade - REDES",
+    "volume": "8",
+    "issue": "2",
+    "pages": "227-244",
+    "doi": "10.18316/redes.v8i2.6756",
+    "url": "https://revistas.unilasalle.edu.br/index.php/redes/article/view/6756",
+    "topics": ["data"],
+    "summary": {
+      "pt": "O artigo distingue Deep Web e Dark Web e discute como as investigações de mercados clandestinos afetam a privacidade dos usuários.",
+      "en": "The paper distinguishes the deep web from the dark web and asks how investigations into illicit markets affect users’ privacy."
+    }
+  },
+  {
+    "id": "inteligencia-artificial",
+    "type": "article",
+    "title": "Inteligência artificial: desafios e riscos ético-jurídicos",
+    "year": 2020,
+    "authors": ["Mateus de Oliveira Fornasier", "Norberto Milton Paiva Knebel"],
+    "venue": "Revista Direito & Paz",
+    "volume": "2",
+    "issue": "43",
+    "pages": "207-228",
+    "url": "https://revista.unisal.br/lo/index.php/direitoepaz/article/view/1279",
+    "topics": ["data"],
+    "summary": {
+      "pt": "Os autores defendem que a população participe das decisões sobre o desenvolvimento e a adoção de sistemas de inteligência artificial.",
+      "en": "The authors argue for public participation in decisions about how artificial intelligence systems are developed and adopted."
+    }
+  },
+  {
+    "id": "vigilancia-por-dados",
+    "type": "article",
+    "title": "Vigilância por dados, privacidade e segurança: entre a exploração pelo mercado e o uso estatal",
+    "year": 2020,
+    "authors": [
+      "Mateus de Oliveira Fornasier",
+      "Norberto Milton Paiva Knebel",
+      "Fernanda Viero da Silva"
+    ],
+    "venue": "Liinc em Revista",
+    "volume": "16",
+    "issue": "1",
+    "pages": "e5104",
+    "doi": "10.18617/liinc.v16i1.5104",
+    "url": "https://revista.ibict.br/liinc/article/view/5104",
+    "topics": ["data"],
+    "summary": {
+      "pt": "Os autores comparam os usos que empresas e governos fazem dos dados pessoais gerados em comunicações on-line.",
+      "en": "The paper compares how companies and governments use personal data generated by online communications."
+    }
+  },
+  {
+    "id": "dronificacao",
+    "type": "article",
+    "title": "Dronificação do poder, violência e dados pessoais: regulação dos drones na era da \"normalização do impensável\"",
+    "year": 2020,
+    "authors": [
+      "Mateus de Oliveira Fornasier",
+      "Norberto Milton Paiva Knebel",
+      "Fernanda Viero da Silva"
+    ],
+    "venue": "Prisma Jurídico",
+    "volume": "19",
+    "issue": "1",
+    "pages": "76-94",
+    "doi": "10.5585/prismaj.v19n1.16828",
+    "url": "https://periodicos.uninove.br/prisma/article/view/16828",
+    "topics": ["data", "city"],
+    "summary": {
+      "pt": "O estudo pergunta como proteger a privacidade nas cidades quando drones coletam dados pessoais e os cruzam com informações de outros dispositivos.",
+      "en": "The study asks how to protect privacy in cities when drones collect personal data and combine it with information from other devices."
+    }
+  },
+  {
+    "id": "engenharia-social",
+    "type": "article",
+    "title": "Phishing e engenharia social: entre a criminalização e a utilização de meios sociais de proteção",
+    "year": 2020,
+    "authors": [
+      "Mateus de Oliveira Fornasier",
+      "Norberto Milton Paiva Knebel",
+      "Fernanda Viero da Silva"
+    ],
+    "venue": "Meritum, Revista de Direito da Universidade FUMEC",
+    "volume": "15",
+    "issue": "1",
+    "pages": "116-129",
+    "doi": "10.46560/meritum.v15i1.7771",
+    "url": "https://revista.fumec.br/index.php/meritum/article/view/7771",
+    "topics": ["data"],
+    "summary": {
+      "pt": "Os autores comparam a criação de um tipo penal específico para o phishing com medidas educativas e de prevenção à fraude digital.",
+      "en": "The authors compare making phishing a specific criminal offense with using education and other measures to prevent online fraud."
+    }
+  },
+  {
+    "id": "pos-humano",
+    "type": "article",
+    "title": "Aperfeiçoar o corpo é um direito humano? O pós-humano transhumanista sob a ética dos sujeitos nômades e a metáfora ciborgue",
+    "year": 2020,
+    "authors": ["Mateus de Oliveira Fornasier", "Norberto Milton Paiva Knebel"],
+    "venue": "Revista Húmus",
+    "volume": "10",
+    "issue": "28",
+    "pages": "53-72",
+    "url": "https://periodicoseletronicos.ufma.br/index.php/revistahumus/article/view/13420",
+    "topics": ["data", "law"],
+    "summary": {
+      "pt": "O artigo aproxima a ética de Rosi Braidotti e a metáfora do ciborgue de Donna Haraway para discutir a liberdade de modificar o próprio corpo.",
+      "en": "The paper draws on Rosi Braidotti’s ethics and Donna Haraway’s cyborg metaphor to explore the freedom to modify one’s own body."
+    }
+  },
+  {
+    "id": "cidade-empresa",
+    "type": "article",
+    "title": "Smart cities no atual estágio da cidade-empresa: perspectivas tecnopolíticas para o direito à cidade",
+    "year": 2018,
+    "authors": ["Norberto Milton Paiva Knebel", "Jorge Alberto de Macedo Acosta Júnior"],
+    "venue": "Revista de Direito Urbanístico, Cidade e Alteridade",
+    "volume": "4",
+    "issue": "2",
+    "pages": "1-15",
+    "doi": "10.26668/IndexLawJournals/2525-989X/2018.v4i2.4711",
+    "url": "https://www.indexlaw.org/index.php/revistaDireitoUrbanistico/pt_BR/article/view/4711",
+    "topics": ["city", "data"],
+    "summary": {
+      "pt": "Os autores discutem como os moradores podem assumir o controle das ferramentas de planejamento urbano que hoje orientam a gestão empresarial das cidades.",
+      "en": "The authors explore how residents can take control of the planning tools that underpin corporate approaches to city management."
+    }
+  },
+  {
+    "id": "duas-dimensoes",
+    "type": "article",
+    "title": "Duas dimensões para o direito à cidade: luta social e crítica ontológica ao direito",
+    "year": 2018,
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Revista Brasileira de Direito Urbanístico",
+    "volume": "4",
+    "issue": "6",
+    "pages": "133-146",
+    "doi": "10.55663/rbdu.v4i6.582",
+    "url": "https://biblioteca.ibdu.org.br/direitourbanistico/article/view/582",
+    "topics": ["city", "law"],
+    "summary": {
+      "pt": "Norberto relaciona as lutas dos movimentos sociais pelo direito à cidade com a crítica marxista da forma jurídica.",
+      "en": "Norberto brings together two readings of the right to the city, one rooted in social movements and the other in Marxist critiques of law."
+    }
+  },
+  {
+    "id": "por-que-ocupamos",
+    "type": "article",
+    "title": "“Por que ocupamos?”: o clamor por direitos do Movimento dos Trabalhadores Sem-Teto sob a perspectiva da teoria crítica marxista da legalidade",
+    "year": 2016,
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "Revista Reflexão e Crítica do Direito",
+    "volume": "4",
+    "issue": "1",
+    "pages": "250-269",
+    "url": "https://revistas.unaerp.br/rcd/pt_BR/article/view/640",
+    "topics": ["city", "housing"],
+    "summary": {
+      "pt": "O estudo analisa como o Movimento dos Trabalhadores Sem-Teto mobiliza a Constituição de 1988 em sua luta por moradia.",
+      "en": "The paper examines how Brazil’s Homeless Workers’ Movement draws on the 1988 Constitution in its campaign for housing."
+    }
+  }
+]

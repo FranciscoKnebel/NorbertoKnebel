@@ -1,0 +1,105 @@
+[
+  {
+    "id": "austeridade-fiscal",
+    "type": "chapter",
+    "title": "Liberalismo, liberismo e austeridade fiscal: uma análise sobre como a hegemonia neoliberal fragilizou a luta pelos direitos humanos",
+    "year": 2024,
+    "authors": ["Norberto Milton Paiva Knebel", "Gilmar Antonio Bedin"],
+    "venue": "Direitos humanos e vulnerabilidades sociais: os impactos emergenciais do neoliberalismo na sociedade atual",
+    "publisher": "Editora Unijuí",
+    "isbn": "9788541904155",
+    "url": "https://editoraunijui.com.br/produto/2503",
+    "topics": ["law"],
+    "summary": {
+      "pt": "O capítulo analisa como as políticas de austeridade fiscal afetam a proteção dos direitos humanos e distingue liberalismo político de liberalismo econômico.",
+      "en": "This chapter considers how austerity policies affect human rights, distinguishing political liberalism from economic liberalism."
+    }
+  },
+  {
+    "id": "direito-e-sociedade-em-batman",
+    "type": "chapter",
+    "title": "“I am the law” - O direito e a sociedade em Batman: The Dark Knight Returns",
+    "year": 2022,
+    "authors": ["Jorge Alberto de Macedo Acosta Júnior", "Norberto Milton Paiva Knebel"],
+    "editors": ["Gelson Weschenfelder"],
+    "venue": "Universos paralelos: arte sequencial, pesquisa e outras aventuras",
+    "pages": "149-202",
+    "url": "https://loja.umlivro.com.br/universos-paralelos---arte-sequencial--pesquisa-e-outras-aventuras-6872353/p",
+    "topics": ["law"],
+    "summary": {
+      "pt": "Na história em quadrinhos de Frank Miller, quem pode impor a lei? Os autores discutem o exercício da autoridade e as relações entre Estado e sociedade.",
+      "en": "Who gets to enforce the law in Frank Miller’s graphic novel? The authors explore authority and the relationship between the state and society."
+    }
+  },
+  {
+    "id": "condominios-fechados",
+    "type": "chapter",
+    "title": "A privatização da lógica penal nos condomínios fechados",
+    "year": 2020,
+    "authors": ["Norberto Milton Paiva Knebel"],
+    "venue": "O Direito Vivo: homenagem a Renata Almeida da Costa, PhD",
+    "publisher": "Brasport",
+    "isbn": "9786588431023",
+    "url": "https://editorabrasport.com.br/direito/o-direito-vivo",
+    "topics": ["city", "law"],
+    "summary": {
+      "pt": "O capítulo examina o que acontece quando a vigilância e o poder de punir passam para a administração privada dos condomínios.",
+      "en": "The chapter explores what happens when private managers of gated communities take responsibility for surveillance and punishment."
+    }
+  },
+  {
+    "id": "ecossocialismo-e-bem-viver",
+    "type": "chapter",
+    "title": "Ecossocialismo e bem viver como crítica à concepção do direito de desenvolvimento sustentável",
+    "year": 2020,
+    "authors": ["Daniel Rubens Cenci", "Norberto Milton Paiva Knebel"],
+    "venue": "Direitos humanos e democracia: desafios jurídicos em tempos de pandemia",
+    "volume": "2",
+    "pages": "154-160",
+    "publisher": "Essere nel Mondo",
+    "isbn": "9786557900284",
+    "url": "https://www.esserenelmondo.com.br/pt/direito-direitos-humanos-e-democracia-ebook191.php",
+    "topics": ["housing"],
+    "summary": {
+      "pt": "Os autores recorrem ao ecossocialismo e ao bem viver para discutir os limites da ideia de desenvolvimento sustentável no Direito.",
+      "en": "The authors use ecosocialism and the idea of buen vivir to examine the limits of sustainable development as a legal concept."
+    }
+  },
+  {
+    "id": "fals-borda",
+    "type": "chapter",
+    "title": "Sobre o colonialismo intelectual em Fals Borda: para uma educação crítica do/no direito",
+    "year": 2019,
+    "authors": ["Jorge Alberto de Macedo Acosta Júnior", "Norberto Milton Paiva Knebel"],
+    "venue": "Direitos humanos e democracia em tempos de crise: a proteção jurídica das minorias",
+    "volume": "3",
+    "pages": "396-412",
+    "publisher": "Editora Fi",
+    "isbn": "9786581512170",
+    "url": "https://www.editorafi.org/_files/ugd/48d206_3acd5f9f1043479b87f1910019c89070.pdf#page=396",
+    "topics": ["law"],
+    "summary": {
+      "pt": "A crítica de Orlando Fals Borda ao colonialismo intelectual orienta uma reflexão sobre a formação jurídica e a produção de conhecimento na América Latina.",
+      "en": "Orlando Fals Borda’s critique of intellectual colonialism informs a discussion of legal education and the production of knowledge in Latin America."
+    }
+  },
+  {
+    "id": "consciencia-juridica-japonesa",
+    "type": "translation",
+    "title": "De uma questão local a uma indagação universal: a transformação da ideia de Kawashima sobre a consciência jurídica japonesa",
+    "year": 2019,
+    "authors": ["Masayuki Murayama"],
+    "translators": ["Germano Schwartz", "Norberto Milton Paiva Knebel"],
+    "editors": ["Germano Schwartz", "Renata Almeida da Costa"],
+    "venue": "Sociologia do Direito em movimento",
+    "pages": "129-143",
+    "publisher": "Editora Unilasalle",
+    "address": "Canoas",
+    "url": "https://www.unilasalle.edu.br/uploads/files/1236c22cdfafd330a87546ff68712eaf.pdf#page=129",
+    "topics": ["law"],
+    "summary": {
+      "pt": "Na tradução para o português, Masayuki Murayama acompanha a mudança de alcance da pesquisa de Takeyoshi Kawashima sobre consciência jurídica no Japão.",
+      "en": "In this Portuguese translation, Masayuki Murayama traces how Takeyoshi Kawashima’s work on legal consciousness in Japan grew from a local study into a wider inquiry."
+    }
+  }
+]
