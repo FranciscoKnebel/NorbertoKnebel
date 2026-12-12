@@ -5,5 +5,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "exclude": ["dist", ".worktrees", "test-results", "playwright-report"]
+  "exclude": ["dist", ".worktrees", ".lighthouseci", "test-results", "playwright-report"]
 }
