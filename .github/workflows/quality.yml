@@ -1,0 +1,63 @@
+name: Qualidade
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    env:
+      BUILD_REVISION: ${{ github.sha }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Conferir formatação
+        run: npm run format:check
+
+      - name: Executar ESLint
+        run: npm run lint
+
+      - name: Conferir tipos
+        run: npm run check
+
+      - name: Gerar site e índice de busca
+        run: npm run build
+
+      - name: Guardar os dois currículos para revisão
+        uses: actions/upload-artifact@v7
+        with:
+          name: cv
+          path: dist/cv/*.pdf
+          if-no-files-found: error
+
+      - name: Validar HTML
+        run: npm run validate:html
+
+      - name: Instalar Chromium
+        run: npx --no-install playwright install --with-deps chromium
+
+      - name: Executar testes de navegação e acessibilidade
+        run: npx --no-install playwright test
+
+      - name: Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
