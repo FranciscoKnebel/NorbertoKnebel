@@ -163,8 +163,16 @@ const volume = [
       }
       <dt>{t.themes}</dt><dd class="subjects">
         {
-          subjectsHere.map(({ id, title }) => (
-            <a href={routes.publications[lang] + '?topic=' + id}>{title[lang]}</a>
+          subjectsHere.map((subject) => (
+            <a
+              href={
+                'paths' in subject
+                  ? subject.paths[lang]
+                  : routes.publications[lang] + '?topic=' + subject.id
+              }
+            >
+              {subject.title[lang]}
+            </a>
           ))
         }
       </dd>
