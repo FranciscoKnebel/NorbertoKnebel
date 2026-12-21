@@ -28,6 +28,9 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Auditar dependências
+        run: npm audit
+
       - name: Conferir formatação
         run: npm run format:check
 

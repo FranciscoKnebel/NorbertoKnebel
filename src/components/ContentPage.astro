@@ -2,15 +2,17 @@
 import Layout from '../layouts/Layout.astro';
 import type { Lang } from '../types';
 import { homePath } from '../lib/i18n';
+import type { SocialCardKey } from '../lib/social-cards';
 interface Props {
   lang: Lang;
   title: string;
   description: string;
   structuredData?: object;
   noindex?: boolean;
+  ogCard?: SocialCardKey;
   back?: { href: string; label: string };
 }
-const { lang, title, description, structuredData, noindex, back } = Astro.props;
+const { lang, title, description, structuredData, noindex, ogCard, back } = Astro.props;
 ---
 
 <Layout
@@ -19,6 +21,7 @@ const { lang, title, description, structuredData, noindex, back } = Astro.props;
   description={description}
   structuredData={structuredData}
   noindex={noindex}
+  ogCard={ogCard}
 >
   <article class="content">
     <a class="back outbound" data-pagefind-ignore href={back?.href ?? homePath(lang)}>

@@ -34,7 +34,12 @@ const courses = [
 ];
 ---
 
-<ContentPage lang={lang} title={ui[lang].sections.career} description={description}>
+<ContentPage
+  lang={lang}
+  title={ui[lang].sections.career}
+  description={description}
+  ogCard="background"
+>
   <nav class="index" aria-label={pt ? 'Nesta página' : 'On this page'} data-pagefind-ignore>
     {
       Object.entries(sections).map(([id, label]) => (

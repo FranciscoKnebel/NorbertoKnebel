@@ -23,6 +23,7 @@ const data = publicationList(publications, lang, Astro.site!);
   title={ui[lang].sections.publications}
   description={t.intro}
   structuredData={data}
+  ogCard="publications"
 >
   <a class="outbound download" href="/publications.bib" download="norberto-knebel.bib"
     ><Icon name="download" size={18} />{t.download}</a

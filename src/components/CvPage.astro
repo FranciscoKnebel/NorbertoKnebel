@@ -14,7 +14,7 @@ const cv = cvData(lang, Astro.site!);
 const t = ui[lang];
 ---
 
-<Layout lang={lang} title={cv.label} description={cv.description}>
+<Layout lang={lang} title={cv.label} description={cv.description} ogCard="cv">
   <article class="resume">
     <div class="tools" data-pagefind-ignore>
       <a class="back outbound" href={routes.background[lang]}>{t.sections.career}</a>

@@ -38,12 +38,13 @@ O catálogo exporta `/publications.bib` e um arquivo em `/bib/<id>.bib` por trab
 
 ## Dependências de compilação
 
-O [package.json](../package.json) fixa `css-what` em 8.1.0 apenas na árvore de `svgo@4.1.0`. Essa combinação permite usar a [versão corrigida](https://github.com/advisories/GHSA-4x64-245j-54h4) no Node.js 24. Em futuras atualizações do SVGO, confira `npm ls css-what` e `npm audit`, remova a exceção quando a dependência já vier corrigida e teste a geração dos ícones.
+Na árvore de `svgo@4.1.0`, o [package.json](../package.json) fixa [css-what 8.1.0](https://github.com/advisories/GHSA-4x64-245j-54h4) e `css-select` 7.0.0. O arquivo de dependências trava [domutils em 4.1.2](https://github.com/advisories/GHSA-42h4-gpjh-8xhf). Ao atualizar o SVGO, confira `npm ls css-what css-select domutils` e `npm audit`, remova as exceções que já forem dispensáveis e teste a geração dos ícones.
 
 ## Validação local
 
 ```sh
 npx --no-install playwright install chromium
+npm audit
 npm run format:check
 npm run lint
 npm run check

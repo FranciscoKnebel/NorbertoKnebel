@@ -8,7 +8,8 @@ import '../styles/global.css';
 
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { localePaths, homePath, routes } from '../lib/i18n';
+import { alternateLinks, localePaths, homePath, routes } from '../lib/i18n';
+import { socialCardAlt, socialCardPath, type SocialCardKey } from '../lib/social-cards';
 import { person, jsonLd } from '../lib/structured-data';
 
 interface Props {
@@ -17,6 +18,7 @@ interface Props {
   description?: string;
   noindex?: boolean;
   structuredData?: object;
+  ogCard?: SocialCardKey;
 }
 
 const {
@@ -25,6 +27,7 @@ const {
   description = ui[lang].meta.description,
   noindex = false,
   structuredData,
+  ogCard = 'home',
 } = Astro.props;
 const title = pageTitle
   ? pageTitle + ' | ' + profile.shortName
@@ -36,9 +39,9 @@ const paths =
     ? routes.home
     : localePaths(Astro.url.pathname);
 const canonical = new URL(paths[lang], site).href;
-const alternates = { ...paths, 'x-default': paths.pt };
-const image = new URL('/og-image.' + lang + '.png', site).href;
-const imageAlt = profile.shortName + ' · ' + profile.role[lang];
+const alternates = alternateLinks(paths);
+const image = new URL(socialCardPath(ogCard, lang), site).href;
+const imageAlt = socialCardAlt(ogCard, lang);
 const schema = structuredData ?? (paths[lang] === homePath(lang) ? person(site, lang) : undefined);
 ---
 
@@ -52,7 +55,9 @@ const schema = structuredData ?? (paths[lang] === homePath(lang) ? person(site, 
     {revision && <meta name="build-revision" content={revision} />}
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111b29" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
