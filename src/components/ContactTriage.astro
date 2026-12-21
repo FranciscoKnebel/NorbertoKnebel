@@ -1,0 +1,265 @@
+---
+import type { Lang } from '../types';
+import { profile } from '../data/profile';
+import { ui } from '../data/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].triage;
+const [local, domain] = profile.email.split('@');
+---
+
+<details class="triage-disclosure" data-pagefind-ignore>
+  <summary>{t.toggle}</summary>
+  <div class="triage-body">
+    <div class="triage-guide">
+      <p class="copy">{t.guideIntro}</p>
+      <ul>
+        {t.guideItems.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div
+      id="contact-triage"
+      class="triage-builder"
+      hidden
+      data-local={local}
+      data-domain={domain}
+      data-subject-prefix={t.subjectPrefix}
+      data-empty-note={t.emptyNote}
+      data-label-kind={t.labels.kind}
+      data-label-org={t.labels.org}
+      data-label-timeline={t.labels.timeline}
+      data-label-summary={t.labels.summary}
+    >
+      <p class="copy note">{t.note}</p>
+      <form autocomplete="off" novalidate aria-label={t.formLabel}>
+        <fieldset>
+          <legend>{t.kindLegend}</legend>
+          <div class="choices">
+            {
+              t.kinds.map((kind, index) => (
+                <label class="choice">
+                  <input type="radio" name="triage-kind" value={kind} checked={index === 0} />
+                  <span>{kind}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <div class="fields">
+          <div>
+            <label for="triage-org">{t.orgLabel}</label>
+            <input id="triage-org" type="text" maxlength="120" placeholder={t.orgPlaceholder} />
+          </div>
+          <div>
+            <label for="triage-timeline">{t.timelineLabel}</label>
+            <input
+              id="triage-timeline"
+              type="text"
+              maxlength="80"
+              placeholder={t.timelinePlaceholder}
+            />
+          </div>
+          <div class="wide">
+            <label for="triage-summary">{t.summaryLabel}</label>
+            <textarea
+              id="triage-summary"
+              rows="3"
+              maxlength="600"
+              placeholder={t.summaryPlaceholder}></textarea>
+          </div>
+        </div>
+        <div role="alert" class="warning" data-warning={t.sensitiveWarning}></div>
+        <section class="preview-wrap" aria-labelledby="triage-preview-label">
+          <p class="preview-label" id="triage-preview-label">{t.previewLabel}</p>
+          <div id="triage-preview" class="preview-text"></div>
+        </section>
+        <div class="triage-actions">
+          <button
+            type="submit"
+            class="button"
+            data-triage-copy
+            data-success={t.copied}
+            data-manual={t.manual}
+          >
+            {t.copyLabel}
+          </button>
+          <a data-triage-mailto data-email-link="triage" class="button secondary triage-mailto">
+            {t.mailtoLabel}
+          </a>
+          <button type="button" data-triage-reset class="outbound reset-btn">
+            {t.resetLabel}
+          </button>
+          <span role="status"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</details>
+
+<script>
+  import { initContactTriage } from '../lib/contact-triage';
+  initContactTriage();
+</script>
+
+<style>
+  .triage-disclosure {
+    margin-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .triage-disclosure > summary {
+    padding-block: 1.15rem;
+    font-size: 1rem;
+    gap: 1rem;
+  }
+  .triage-body {
+    padding-bottom: 2rem;
+    max-width: 52rem;
+  }
+  .triage-guide ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-top: 0.65rem;
+    color: var(--muted);
+  }
+  .triage-guide li + li {
+    margin-top: 0.35rem;
+  }
+  .triage-builder {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .note {
+    font-size: 0.94rem;
+    margin-bottom: 1.2rem;
+  }
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.25rem;
+  }
+  legend,
+  label,
+  .preview-label {
+    font-weight: 550;
+    font-size: 0.94rem;
+  }
+  legend {
+    margin-bottom: 0.5rem;
+  }
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.4rem;
+  }
+  .choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-weight: 450;
+    cursor: pointer;
+  }
+  .choice input {
+    accent-color: var(--link);
+    width: 1rem;
+    height: 1rem;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+  }
+  .fields .wide {
+    grid-column: 1 / -1;
+  }
+  input[type='text'],
+  textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.4rem;
+    padding: 0.7rem 0.85rem;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid color-mix(in srgb, var(--muted) 74%, var(--paper));
+    border-radius: 0.35rem;
+  }
+  input[type='text']::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .warning {
+    margin-top: 1.15rem;
+    padding: 0.85rem 1rem;
+    border-left: 3px solid var(--link);
+    background: color-mix(in srgb, var(--link) 10%, var(--paper));
+    color: var(--ink);
+    font-weight: 560;
+    font-size: 0.95rem;
+  }
+  .warning:empty {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .preview-wrap {
+    margin-top: 1.25rem;
+    border-left: 2px solid var(--line);
+    padding-left: 1rem;
+  }
+  .preview-text {
+    margin-top: 0.45rem;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--muted);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .triage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .triage-actions [data-triage-copy]:disabled {
+    background: var(--paper);
+    color: var(--muted);
+    border-color: var(--line);
+    cursor: not-allowed;
+  }
+  .triage-mailto[aria-disabled='true'] {
+    color: var(--muted);
+    border-style: dashed;
+    border-color: var(--line);
+    background: var(--paper);
+    cursor: not-allowed;
+  }
+  .triage-mailto[aria-disabled='true']:hover {
+    background: var(--paper);
+    color: var(--muted);
+    border-color: var(--line);
+  }
+  .reset-btn {
+    background: none;
+    border: 0;
+    font: inherit;
+  }
+  .triage-actions [role='status'] {
+    font-size: 0.92rem;
+    color: var(--link);
+  }
+  @media (max-width: 40rem) {
+    .fields {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
