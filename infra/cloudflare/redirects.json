@@ -1,0 +1,16 @@
+{
+  "ref": "norberto_site_https_redirect",
+  "description": "Norberto Knebel - Redirecionamento permanente HTTP para HTTPS preservando caminho e query string",
+  "expression": "(http.host eq \"norberto.knebel.inf.br\" and not ssl)",
+  "action": "redirect",
+  "action_parameters": {
+    "from_value": {
+      "status_code": 301,
+      "target_url": {
+        "expression": "concat(\"https://norberto.knebel.inf.br\", http.request.uri.path)"
+      },
+      "preserve_query_string": true
+    }
+  },
+  "enabled": true
+}

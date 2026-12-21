@@ -60,6 +60,7 @@ Para ensaiar a conferência do site em um segundo terminal, mantenha a prévia d
 
 ```sh
 PUBLIC_SITE_URL=http://127.0.0.1:4328 EXPECTED_REVISION="$(git rev-parse HEAD)" node scripts/verify-production.mjs
+PUBLIC_SITE_URL=http://127.0.0.1:4328 npm run verificar:publicacao
 ```
 
 ## Stack de revisão
@@ -93,5 +94,6 @@ O site pode ser servido por qualquer hospedagem estática que entregue o conteú
 2. Em **Settings > Pages**, escolha [GitHub Actions como origem da publicação](https://docs.github.com/pt/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Cadastre `norberto.knebel.inf.br` como domínio personalizado. Os arquivos CNAME no repositório servem de referência para o projeto e o verificador.
 3. Configure o registro DNS `CNAME` de `norberto` para o endereço `<conta>.github.io` do proprietário do repositório, sem incluir o caminho do projeto. Confira a [documentação de domínio personalizado e HTTPS](https://docs.github.com/pt/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 4. Quando o domínio estiver pronto, escolha a revisão aprovada em **Actions > Publicar site > Run workflow**. O fluxo usa o mesmo commit na geração e na [verificação](../scripts/verify-production.mjs). A verificação consulta o domínio por HTTPS, confere o identificador da revisão, as páginas do sitemap, as buscas, os currículos, as imagens de compartilhamento e a bibliografia.
+5. O job `verify` recupera o artefato `github-pages` da mesma execução. A [comparação da publicação](../scripts/verificar-publicacao.mjs) usa o conteúdo extraído em `dist/` para conferir os metadados, os cartões, os ícones e todos os arquivos de `/_astro/`, inclusive os módulos importados por outros scripts. Divergências fazem a verificação falhar depois do deploy.
 
 Se a verificação falhar depois da publicação, confira a rota indicada, a revisão do HTML e a propagação do domínio. Para retornar a uma versão anterior, selecione uma revisão já validada e publique novamente.

@@ -58,7 +58,7 @@ jobs:
   verify:
     needs: deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v7
         with:
@@ -69,8 +69,21 @@ jobs:
           node-version: 24
           package-manager-cache: false
 
-      - name: Conferir a versão publicada no domínio
+      - name: Baixar o mesmo pacote enviado ao GitHub Pages
+        uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/pages
+
+      - name: Extrair o build publicado
+        run: |
+          mkdir -p dist
+          tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C dist
+
+      - name: Conferir a revisão e comparar a publicação com o pacote
         env:
           EXPECTED_REVISION: ${{ github.sha }}
           PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PUBLIC_GA_MEASUREMENT_ID }}
-        run: node scripts/verify-production.mjs
+        run: |
+          node scripts/verify-production.mjs
+          node scripts/verificar-publicacao.mjs
