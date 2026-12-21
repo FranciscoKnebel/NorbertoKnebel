@@ -35,11 +35,27 @@ test('sharing assets and metadata use the active language and current identity',
     expect(sitemap).toContain('href="' + base + route + '"');
   }
   await page.goto('/');
-  const person = JSON.parse(
+  const homeSchema = JSON.parse(
     (await page.locator('script[type="application/ld+json"]').textContent())!,
   );
-  expect(person['@type']).toEqual('Person');
-  expect(person.sameAs).toContain('https://orcid.org/0000-0003-0674-8872');
+  const graph = homeSchema['@graph'] as Array<Record<string, unknown>>;
+  const website = graph.find((node) => node['@type'] === 'WebSite');
+  const person = graph.find((node) => node['@type'] === 'Person');
+  const profilePage = graph.find((node) => node['@type'] === 'ProfilePage');
+  const firm = graph.find((node) => node['@type'] === 'Organization');
+  expect(website?.['@id']).toEqual(base + '/#website');
+  expect(person?.['@id']).toEqual(base + '/#person');
+  expect(person?.sameAs).toContain('https://orcid.org/0000-0003-0674-8872');
+  expect(firm?.['@id']).toEqual(base + '/#knebel-firm');
+  expect(profilePage?.mainEntity).toEqual({ '@id': base + '/#person' });
+
+  const llms = readFileSync('dist/llms.txt', 'utf8');
+  expect(llms).toContain(profile.name);
+  expect(llms).toContain(base + '/sitemap.xml');
+  expect(llms).toContain(base + '/publications.bib');
+  expect(llms).toContain(base + '/cv/norberto-knebel-pt.pdf');
+  expect(llms).toContain(base + '/en/research/right-to-the-city/');
+  expect(llms).not.toMatch(/[\u2013\u2014]/);
 
   for (const lang of ['pt', 'en'] as const) {
     for (const card of socialCardKeys) {
@@ -154,18 +170,54 @@ test('all translated pages point to the matching record and preserve contributor
     });
     expect(head.robots, path).toEqual([]);
     indexed.push(head.canonical);
+    const nodes = (head.data?.['@graph'] ?? []) as Array<Record<string, unknown>>;
+    expect(
+      nodes.some((node) => node['@type'] === 'WebSite' && node['@id'] === origin + '/#website'),
+      path,
+    ).toBe(true);
+    if (path !== routes.home[lang]) {
+      expect(
+        nodes.some((node) => node['@type'] === 'BreadcrumbList'),
+        path,
+      ).toBe(true);
+    }
     if (!path.startsWith(routes.publications[lang]) || path === routes.publications[lang]) continue;
     const work = workById(path.slice(routes.publications[lang].length, -1));
+    const workNode = nodes.find((node) => node['@id'] === head.canonical + '#work') as {
+      '@type': string;
+      url: string;
+      mainEntityOfPage: { '@id': string };
+      inSupportOf?: string;
+      isPartOf?: { '@type': string };
+      author: Array<{ name: string }>;
+      translator?: Array<{ name: string }>;
+    };
+    const webPageNode = nodes.find((node) => node['@id'] === head.canonical + '#webpage');
+    expect(webPageNode?.mainEntity, path).toEqual({ '@id': head.canonical + '#work' });
+    expect(workNode.mainEntityOfPage, path).toEqual({ '@id': head.canonical + '#webpage' });
+    if (work.type === 'phd') {
+      expect(workNode.inSupportOf, path).toBe(
+        lang === 'pt' ? 'Doutorado em Direito' : 'PhD in Law',
+      );
+    } else if (work.type === 'masters') {
+      expect(workNode.inSupportOf, path).toBe(
+        lang === 'pt' ? 'Mestrado em Direito' : 'Master’s degree in Law',
+      );
+    } else if (work.isbn) {
+      expect(workNode.isPartOf?.['@type'], path).toBe('Book');
+    } else if (work.issn) {
+      expect(workNode.isPartOf?.['@type'], path).toBe('Periodical');
+    }
     expect(head.title, path).toEqual([work.title]);
     expect(head.authors, path).toEqual(work.authors);
     expect(head.doi, path).toEqual(work.doi ? [work.doi] : []);
-    expect(head.data.url, path).toEqual(head.canonical);
+    expect(workNode.url, path).toEqual(head.canonical);
     expect(
-      head.data.author.map((person: { name: string }) => person.name),
+      workNode.author.map((person) => person.name),
       path,
     ).toEqual(work.authors);
     expect(
-      head.data.translator?.map((person: { name: string }) => person.name),
+      workNode.translator?.map((person) => person.name),
       path,
     ).toEqual(work.translators);
   }

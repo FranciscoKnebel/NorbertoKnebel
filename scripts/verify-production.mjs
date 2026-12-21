@@ -135,6 +135,10 @@ export async function verifySite(base, revision, request = fetch) {
       }
     }
   }
+  const llms = await (await get('/llms.txt')).text();
+  if (!llms.includes(origin + '/sitemap.xml') || !llms.includes(origin + '/publications.bib')) {
+    throw new Error('Invalid llms.txt');
+  }
   const bib = await (await get('/publications.bib')).text();
   if (!/^@\w+\{/.test(bib)) throw new Error('Invalid bibliography');
   const records = Array.from(bib.matchAll(/^@\w+\{[a-z]+\d{4}-([a-z0-9-]+),/gm), ([, id]) => id);

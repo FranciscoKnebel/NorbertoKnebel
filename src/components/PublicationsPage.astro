@@ -15,7 +15,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = catalog[lang];
 const years = [...new Set(publications.map(({ year }) => year))];
-const data = publicationList(publications, lang, Astro.site!);
+const data = publicationList(publications, lang, Astro.site!, t.intro);
 ---
 
 <ContentPage

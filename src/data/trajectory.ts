@@ -45,6 +45,11 @@ export const reviews = [
 export function period({ start, end }: { start: number; end?: number }, lang: Lang) {
   return end ? start + (lang === 'pt' ? ' a ' : ' to ') + end : String(start);
 }
+export const thesisDegrees = {
+  phd: { pt: 'Doutorado em Direito', en: 'PhD in Law' },
+  masters: { pt: 'Mestrado em Direito', en: 'Master’s degree in Law' },
+};
+
 export function education(lang: Lang) {
   const pt = lang === 'pt';
   const phd = workById('cidades-inteligentes-e-participacao');
@@ -66,7 +71,7 @@ export function education(lang: Lang) {
     {
       start: 2019,
       end: phd.year,
-      degree: pt ? 'Doutorado em Direito' : 'PhD in Law',
+      degree: thesisDegrees.phd[lang],
       institution: 'Unijuí',
       title: phd.title,
       advisor: phd.advisor,
@@ -82,7 +87,7 @@ export function education(lang: Lang) {
     {
       start: 2016,
       end: masters.year,
-      degree: pt ? 'Mestrado em Direito' : 'Master’s degree in Law',
+      degree: thesisDegrees.masters[lang],
       institution: 'Universidade La Salle',
       title: masters.title,
       advisor: masters.advisor,

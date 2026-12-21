@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import type { Lang } from '../types';
 import { homePath, routes } from '../lib/i18n';
 import { cvData } from '../lib/cv';
+import { sectionPage } from '../lib/structured-data';
 import { ui } from '../data/ui';
 import Icon from './Icon.astro';
 
@@ -12,9 +13,16 @@ interface Props {
 const { lang } = Astro.props;
 const cv = cvData(lang, Astro.site!);
 const t = ui[lang];
+const schema = sectionPage('cv', cv.label, cv.description, routes.cv[lang], lang, Astro.site!);
 ---
 
-<Layout lang={lang} title={cv.label} description={cv.description} ogCard="cv">
+<Layout
+  lang={lang}
+  title={cv.label}
+  description={cv.description}
+  structuredData={schema}
+  ogCard="cv"
+>
   <article class="resume">
     <div class="tools" data-pagefind-ignore>
       <a class="back outbound" href={routes.background[lang]}>{t.sections.career}</a>
