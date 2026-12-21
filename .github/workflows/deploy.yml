@@ -32,6 +32,7 @@ jobs:
       - run: npm run build
         env:
           BUILD_REVISION: ${{ github.sha }}
+          PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PUBLIC_GA_MEASUREMENT_ID }}
       - run: npm run validate:html
 
       - uses: actions/configure-pages@v6
@@ -71,4 +72,5 @@ jobs:
       - name: Conferir a versão publicada no domínio
         env:
           EXPECTED_REVISION: ${{ github.sha }}
+          PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PUBLIC_GA_MEASUREMENT_ID }}
         run: node scripts/verify-production.mjs

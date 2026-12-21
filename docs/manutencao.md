@@ -87,6 +87,8 @@ A versão inicial foi dividida em uma base e treze branches locais cumulativas. 
 
 O site pode ser servido por qualquer hospedagem estática que entregue o conteúdo de `dist/` na raiz de `https://norberto.knebel.inf.br/` e use `404.html` para páginas ausentes. Para usar GitHub Pages, a sequência abaixo mantém a publicação sob controle manual.
 
+**Medição opcional.** Antes de definir `PUBLIC_GA_MEASUREMENT_ID` nas variáveis do GitHub Actions, desative a Medição otimizada no fluxo da Web do GA4, inclusive as [visualizações por mudança no histórico](https://developers.google.com/analytics/devguides/collection/ga4/views#disable_page_changes_based_on_browser_history_events). O catálogo atualiza a URL ao filtrar. A opção `send_page_view: false` sozinha deixa esses eventos automáticos ativos. Sem a variável, o site funciona com a medição desligada.
+
 1. Integre a versão revisada ao branch padrão e confira a execução de **Qualidade**. O fluxo [Publicar site](../.github/workflows/deploy.yml) só é iniciado manualmente.
 2. Em **Settings > Pages**, escolha [GitHub Actions como origem da publicação](https://docs.github.com/pt/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Cadastre `norberto.knebel.inf.br` como domínio personalizado. Os arquivos CNAME no repositório servem de referência para o projeto e o verificador.
 3. Configure o registro DNS `CNAME` de `norberto` para o endereço `<conta>.github.io` do proprietário do repositório, sem incluir o caminho do projeto. Confira a [documentação de domínio personalizado e HTTPS](https://docs.github.com/pt/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).

@@ -8,8 +8,9 @@ import ContactTriage from './ContactTriage.astro';
 
 interface Props {
   lang: Lang;
+  showAnalyticsSettings?: boolean;
 }
-const { lang } = Astro.props;
+const { lang, showAnalyticsSettings = false } = Astro.props;
 const { footer } = ui[lang];
 const { columns: _, ...profiles } = profile.profiles;
 const [emailLocal, emailDomain] = profile.email.split('@');
@@ -52,6 +53,19 @@ const [emailLocal, emailDomain] = profile.email.split('@');
     <span>© {new Date().getFullYear()} {profile.name}</span>
     <a href={routes.search[lang]}>{ui[lang].nav.search}</a>
     <a href={routes.privacy[lang]}>{footer.privacy}</a>
+    {
+      showAnalyticsSettings && (
+        <button
+          type="button"
+          class="settings-link"
+          aria-controls="analytics"
+          aria-expanded="false"
+          hidden
+        >
+          {footer.analyticsSettings}
+        </button>
+      )
+    }
     <a href="#top">{footer.top}</a>
   </div>
 </footer>
@@ -81,8 +95,18 @@ const [emailLocal, emailDomain] = profile.email.split('@');
     font-weight: 510;
   }
   .profiles a,
-  .credits a {
+  .credits a,
+  .credits .settings-link {
     padding-block: 0.72rem;
+  }
+  .credits .settings-link {
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 0.2em;
   }
   a:hover,
   button:hover {

@@ -17,7 +17,9 @@ const { lang } = Astro.props;
         <article>
           <TopicArt topic={topic.id} />
           <h3>
-            <a href={topic.paths[lang]}>{topic.title[lang]}</a>
+            <a data-topic-link={topic.id} href={topic.paths[lang]}>
+              {topic.title[lang]}
+            </a>
           </h3>
           <p class="copy">{topic.summary[lang]}</p>
         </article>

@@ -17,6 +17,7 @@
     "prepare": "husky",
     "check": "astro check",
     "validate:html": "html-validate \"dist/**/*.html\"",
+    "campanha": "node scripts/campanha.mjs",
     "pretest": "npm run build",
     "test": "playwright test"
   },

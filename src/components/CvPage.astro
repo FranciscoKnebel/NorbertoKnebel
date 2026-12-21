@@ -26,7 +26,7 @@ const schema = sectionPage('cv', cv.label, cv.description, routes.cv[lang], lang
   <article class="resume">
     <div class="tools" data-pagefind-ignore>
       <a class="back outbound" href={routes.background[lang]}>{t.sections.career}</a>
-      <a class="outbound" href={cv.pdf} download
+      <a class="outbound" data-cv-download="cv" href={cv.pdf} download
         ><Icon name="download" size={18} />{lang === 'pt' ? 'Baixar PDF' : 'Download PDF'}</a
       >
       <button type="button" id="print-cv" hidden

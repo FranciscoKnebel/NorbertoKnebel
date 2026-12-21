@@ -1,0 +1,180 @@
+---
+import type { Lang } from '../types';
+import { ui } from '../data/ui';
+import { hreflangs, routes } from '../lib/i18n';
+
+interface Props {
+  measurementId: string;
+  lang: Lang;
+  page: string;
+}
+
+const { measurementId, lang, page } = Astro.props;
+const t = ui[lang].analytics;
+---
+
+<aside
+  id="analytics"
+  data-analytics={measurementId}
+  data-page={page}
+  aria-labelledby="analytics-title"
+  hidden
+>
+  <div class="shell inner">
+    <div class="copy-block">
+      <h2 id="analytics-title">{t.title}</h2>
+      <p>{t.notice}</p>
+      <details>
+        <summary>{t.more}</summary>
+        <p>{t.data}</p>
+        <p>{t.choice}</p>
+        <p class="policy-links">
+          <a href={routes.privacy[lang]}>{ui[lang].footer.privacy}</a>
+          <a
+            href={`https://policies.google.com/technologies/partner-sites?hl=${hreflangs[lang]}`}
+            rel="noreferrer"
+          >
+            {t.google}
+          </a>
+        </p>
+      </details>
+    </div>
+    <div class="actions">
+      <button type="button" class="button secondary" data-decline data-revoke={t.revoke}>
+        {t.decline}
+      </button>
+      <button type="button" class="button" data-accept data-keep={t.keep}>
+        {t.accept}
+      </button>
+    </div>
+  </div>
+</aside>
+
+<script is:inline>
+  (() => {
+    try {
+      const src = new URLSearchParams(location.search);
+      const utm = new URLSearchParams();
+      for (const key of ['utm_source', 'utm_medium', 'utm_campaign']) {
+        const val = src.get(key);
+        if (val) utm.set(key, val);
+      }
+      window.__nkCampaignSearch = utm.toString();
+    } catch {
+      /* Ignore restricted URL contexts. */
+    }
+  })();
+</script>
+
+<script>
+  import { initAnalytics } from '../lib/analytics';
+  // Omit the client module from the bundle when GA4 is disabled at build time.
+  if (import.meta.env.NORBERTO_GA_ID) initAnalytics();
+</script>
+
+<style>
+  aside {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -0.4rem 1.4rem color-mix(in srgb, var(--ink) 8%, transparent);
+    max-height: 80dvh;
+    overflow: auto;
+    line-height: 1.45;
+    font-size: 0.9375rem;
+  }
+
+  /* Keep keyboard focus on the page visible above the consent controls. */
+  :global(body:has(:focus-visible)) aside:not(:focus-within) {
+    position: static;
+  }
+
+  .inner {
+    display: flex;
+    padding-block: 1.2rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2.5rem;
+  }
+
+  .copy-block {
+    max-width: 68ch;
+    min-width: 0;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.35rem;
+  }
+
+  p {
+    color: var(--muted);
+  }
+
+  details {
+    margin-top: 0.5rem;
+    border-top: 0;
+  }
+
+  summary {
+    width: fit-content;
+    gap: 0.65rem;
+    padding-block: 0.35rem;
+    color: var(--link);
+    font-size: 0.92rem;
+  }
+
+  summary::after {
+    font-size: 1.25rem;
+  }
+
+  details p {
+    margin-block: 0.45rem;
+    font-size: 0.9rem;
+  }
+
+  .policy-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .policy-links a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    flex: none;
+    min-width: 15rem;
+    max-width: 24rem;
+  }
+
+  .actions .button {
+    min-height: 2.75rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 52rem) {
+    .inner {
+      display: block;
+      padding-block: 1rem;
+      font-size: 0.875rem;
+    }
+
+    .actions {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+      margin-top: 0.85rem;
+      min-width: 0;
+      max-width: none;
+    }
+  }
+</style>
