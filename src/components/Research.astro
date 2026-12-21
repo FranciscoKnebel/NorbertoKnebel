@@ -68,7 +68,7 @@ const { lang } = Astro.props;
       padding: 0;
       border: 0;
       display: grid;
-      grid-template-columns: 3.4rem 1fr;
+      grid-template-columns: min(3.4rem, 22%) minmax(0, 1fr);
       column-gap: 1.05rem;
     }
     article + article {

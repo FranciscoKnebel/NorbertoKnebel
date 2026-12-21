@@ -23,6 +23,35 @@ test('menu responds to keyboard, outside clicks and changes in width', async ({ 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(links).toBeHidden();
 });
+test('mobile menu stays in view when opened after scrolling, even on short screens', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const height of [844, 300]) {
+    await page.setViewportSize({ width: 390, height });
+    await page.goto('/publicacoes/');
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      window.scrollTo(0, 1200);
+    });
+    const menu = page.locator('#menu');
+    await expect(menu).toBeInViewport({ ratio: 1 });
+    // Click at the current position so the automation does not scroll the sticky control.
+    const box = (await menu.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(menu).toBeInViewport({ ratio: 1 });
+    for (const link of await page.locator('#sections a').all()) {
+      await page.keyboard.press('Tab');
+      await expect(link).toBeFocused();
+      await expect(link).toBeInViewport({ ratio: 1 });
+    }
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeFocused();
+    await expect(menu).toBeInViewport({ ratio: 1 });
+    expect(Math.abs((await page.evaluate(() => window.scrollY)) - 1200)).toBeLessThanOrEqual(1);
+  }
+});
+
 test('language switch retains the current section and the chosen theme', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
   await page.goto('/');
