@@ -4,6 +4,7 @@ import { ui } from '../data/ui';
 import { profile } from '../data/profile';
 import { routes } from '../lib/i18n';
 import Icon from './Icon.astro';
+import ContactTriage from './ContactTriage.astro';
 
 interface Props {
   lang: Lang;
@@ -11,33 +12,41 @@ interface Props {
 const { lang } = Astro.props;
 const { footer } = ui[lang];
 const { columns: _, ...profiles } = profile.profiles;
+const [emailLocal, emailDomain] = profile.email.split('@');
 ---
 
 <footer class="shell" id="contact">
-  <div class="section">
-    <div>
-      <h2>{footer.title}</h2>
-      <div class="email">
-        <a id="address" href={'mailto:' + profile.email}>{profile.email}</a>
-        <button
-          id="copy-address"
-          data-copy="address"
-          type="button"
-          hidden
-          title={footer.copy}
-          aria-label={footer.copy}
-          data-success={footer.copied}
-          data-failed={footer.failed}
-        >
-          <Icon name="copy" /><Icon name="check" />
-        </button>
-        <span role="status"></span>
+  <div class="section contact-block">
+    <div class="contact-top">
+      <div>
+        <h2>{footer.title}</h2>
+        <div class="email">
+          <a id="address" data-email-link="footer" href={'mailto:' + profile.email}
+            >{profile.email}</a
+          >
+          <button
+            id="copy-address"
+            data-copy="address"
+            data-copy-local={emailLocal}
+            data-copy-domain={emailDomain}
+            type="button"
+            hidden
+            title={footer.copy}
+            aria-label={footer.copy}
+            data-success={footer.copied}
+            data-failed={footer.failed}
+          >
+            <Icon name="copy" /><Icon name="check" />
+          </button>
+          <span role="status"></span>
+        </div>
+      </div>
+      <div class="profiles">
+        {Object.values(profiles).map(({ href, label }) => <a href={href}>{label}</a>)}
+        <a href={profile.firm}>{footer.firm}</a>
       </div>
     </div>
-    <div class="profiles">
-      {Object.values(profiles).map(({ href, label }) => <a href={href}>{label}</a>)}
-      <a href={profile.firm}>{footer.firm}</a>
-    </div>
+    <ContactTriage lang={lang} />
   </div>
   <div class="credits">
     <span>© {new Date().getFullYear()} {profile.name}</span>
@@ -50,7 +59,7 @@ const { columns: _, ...profiles } = profile.profiles;
   import '../lib/copy';
 </script>
 <style>
-  .section,
+  .contact-top,
   .email,
   .credits,
   .profiles {
@@ -58,7 +67,7 @@ const { columns: _, ...profiles } = profile.profiles;
     flex-wrap: wrap;
     align-items: center;
   }
-  .section {
+  .contact-top {
     justify-content: space-between;
     gap: 2rem;
   }
