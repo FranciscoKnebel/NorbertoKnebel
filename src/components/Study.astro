@@ -3,9 +3,9 @@ import { render, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../types';
 import { ui } from '../data/ui';
 import type { topics } from '../data/topics';
-import { profile } from '../data/profile';
 import { workById, publications } from '../lib/publications';
-import { homePath, routes, workPath } from '../lib/i18n';
+import { homePath, routes } from '../lib/i18n';
+import { researchTopic } from '../lib/structured-data';
 import ContentPage from './ContentPage.astro';
 import Publication from './Publication.astro';
 import TopicArt from './TopicArt.astro';
@@ -22,16 +22,7 @@ const { summary } = entry.data;
 const title = topic.title[lang];
 const readings = topic.readings.map(workById);
 const related = publications.filter((work) => work.topics.includes(topic.id));
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: title,
-  description: summary,
-  url: new URL(topic.paths[lang], Astro.site).href,
-  inLanguage: lang,
-  about: { '@id': new URL('/#person', Astro.site).href, '@type': 'Person', name: profile.name },
-  citation: readings.map((work) => new URL(workPath(lang, work.id), Astro.site).href),
-};
+const schema = researchTopic(topic, summary, readings, lang, Astro.site!);
 ---
 
 <ContentPage

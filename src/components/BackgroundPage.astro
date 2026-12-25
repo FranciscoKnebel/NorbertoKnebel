@@ -3,6 +3,7 @@ import type { Lang } from '../types';
 import { profile } from '../data/profile';
 import { routes } from '../lib/i18n';
 import { ui } from '../data/ui';
+import { sectionPage } from '../lib/structured-data';
 import { education, groups, reviews, period, dawntechPolicy, bar } from '../data/trajectory';
 import { events, interviews } from '../data/events.json';
 import { postgraduate, training } from '../data/courses.json';
@@ -32,12 +33,21 @@ const courses = [
   },
   { id: 'training', label: pt ? 'Formação complementar' : 'Continuing education', list: training },
 ];
+const schema = sectionPage(
+  'background',
+  ui[lang].sections.career,
+  description,
+  routes.background[lang],
+  lang,
+  Astro.site!,
+);
 ---
 
 <ContentPage
   lang={lang}
   title={ui[lang].sections.career}
   description={description}
+  structuredData={schema}
   ogCard="background"
 >
   <nav class="index" aria-label={pt ? 'Nesta página' : 'On this page'} data-pagefind-ignore>

@@ -2,19 +2,31 @@
 import ContentPage from './ContentPage.astro';
 import type { Lang } from '../types';
 import { ui } from '../data/ui';
+import { routes } from '../lib/i18n';
+import { sectionPage } from '../lib/structured-data';
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const pt = lang === 'pt';
+const description = pt
+  ? 'O site não usa cookies de publicidade nem ferramentas de análise de audiência.'
+  : 'This site does not use advertising cookies or audience analytics.';
+const schema = sectionPage(
+  'privacy',
+  ui[lang].footer.privacy,
+  description,
+  routes.privacy[lang],
+  lang,
+  Astro.site!,
+);
 ---
 
 <ContentPage
   lang={lang}
   title={ui[lang].footer.privacy}
-  description={pt
-    ? 'O site não usa cookies de publicidade nem ferramentas de análise de audiência.'
-    : 'This site does not use advertising cookies or audience analytics.'}
+  description={description}
+  structuredData={schema}
   ogCard="privacy"
 >
   <div class="prose">
