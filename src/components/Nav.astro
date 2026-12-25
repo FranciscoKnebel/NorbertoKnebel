@@ -124,7 +124,8 @@ const destinations = [
     if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
       event.preventDefault();
       close();
-      menu.focus();
+      const rect = menu.getBoundingClientRect();
+      menu.focus({ preventScroll: rect.top >= 0 && rect.bottom <= window.innerHeight });
     }
   });
   nav.addEventListener('focusout', (event) => {
@@ -269,21 +270,15 @@ const destinations = [
   #menu[aria-expanded='true'] :global(.menu) {
     display: none;
   }
-  @media (max-width: 22rem) {
-    .languages a {
-      min-width: 1.7rem;
-    }
-    nav .actions {
-      gap: 0;
-    }
-    .actions > .icon,
-    nav button:not([hidden]) {
-      width: 2.5rem;
-    }
-  }
   @media (max-width: 59rem) {
     header:has(button[hidden]#menu) {
       position: static;
+    }
+    header:has(#menu[aria-expanded='true']) {
+      z-index: 7;
+      max-height: 100dvh;
+      overflow-y: auto;
+      scroll-padding-block: 0.5rem;
     }
     nav {
       flex-wrap: wrap;
@@ -316,8 +311,6 @@ const destinations = [
     }
     #menu[aria-expanded='true'] + .links {
       display: grid;
-      max-height: calc(100dvh - var(--header));
-      overflow: auto;
     }
     #menu[aria-expanded='false']:not([hidden]) + .links {
       display: none;
@@ -330,6 +323,29 @@ const destinations = [
     }
     .links a[aria-current] {
       color: var(--link);
+    }
+  }
+  @media (max-width: 22rem) {
+    header {
+      position: static;
+    }
+    nav {
+      gap: 0 0.25rem;
+    }
+    .actions {
+      flex-wrap: wrap;
+      max-width: 100%;
+      gap: 0;
+    }
+    .languages a {
+      width: 1.9rem;
+    }
+    .actions > .icon,
+    nav button:not([hidden]) {
+      width: 2.35rem;
+    }
+    #menu:not([hidden]) {
+      margin-right: 0;
     }
   }
 </style>

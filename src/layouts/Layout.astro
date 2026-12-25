@@ -2,8 +2,8 @@
 import type { Lang } from '../types';
 import { ui } from '../data/ui';
 import { profile } from '../data/profile';
-import '@fontsource-variable/newsreader/standard.css';
-import '@fontsource-variable/geist';
+import geistFont from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import newsreaderFont from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 
 import Nav from '../components/Nav.astro';
@@ -56,6 +56,8 @@ const schema =
     {revision && <meta name="build-revision" content={revision} />}
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111b29" />
+    <link rel="preload" as="font" type="font/woff2" href={geistFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={newsreaderFont} crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
