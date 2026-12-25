@@ -135,9 +135,33 @@ export async function verifySite(base, revision, request = fetch) {
       }
     }
   }
+  const manifest = await (await get('/site.webmanifest')).json();
+  if (!Array.isArray(manifest?.icons) || manifest.icons.length < 2) {
+    throw new Error('Invalid webmanifest');
+  }
+  for (const icon of ['/favicon.ico', '/favicon-96.png', '/icon-512.png']) {
+    const res = await get(icon);
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (icon.endsWith('.png')) {
+      if (buf.length < 24 || buf.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') {
+        throw new Error('Invalid PNG icon ' + icon);
+      }
+    } else if (buf.length < 6 || buf.readUInt16LE(0) !== 0 || buf.readUInt16LE(2) !== 1) {
+      throw new Error('Invalid ICO icon ' + icon);
+    }
+  }
   const llms = await (await get('/llms.txt')).text();
   if (!llms.includes(origin + '/sitemap.xml') || !llms.includes(origin + '/publications.bib')) {
     throw new Error('Invalid llms.txt');
+  }
+  const expectedGaId = process.env.PUBLIC_GA_MEASUREMENT_ID?.trim() ?? '';
+  const homeHtml = await (await get('/')).text();
+  if (expectedGaId) {
+    if (!homeHtml.includes(`data-analytics="${expectedGaId}"`)) {
+      throw new Error('Missing expected GA4 measurement ID on /');
+    }
+  } else if (homeHtml.includes('data-analytics=')) {
+    throw new Error('Unexpected GA4 markup on / when PUBLIC_GA_MEASUREMENT_ID is unset');
   }
   const bib = await (await get('/publications.bib')).text();
   if (!/^@\w+\{/.test(bib)) throw new Error('Invalid bibliography');
