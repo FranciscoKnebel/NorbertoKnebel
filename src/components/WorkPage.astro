@@ -9,6 +9,7 @@ import { workById, publications, isThesis, doiLink, openAlexLink } from '../lib/
 import { bibEntry, reference } from '../lib/bibliography';
 import { scholarlyWork } from '../lib/structured-data';
 import { routes, workPath } from '../lib/i18n';
+import type { SocialCardKey } from '../lib/social-cards';
 interface Props {
   lang: Lang;
   id: string;
@@ -62,6 +63,11 @@ const volume = [
 ]
   .filter(Boolean)
   .join(' · ');
+const workCard: SocialCardKey =
+  work.topics.find(
+    (topic): topic is 'city' | 'data' | 'housing' =>
+      topic === 'city' || topic === 'data' || topic === 'housing',
+  ) ?? 'publications';
 ---
 
 <Layout
@@ -69,6 +75,7 @@ const volume = [
   title={work.shortTitle[lang] + ' (' + work.year + ')'}
   description={work.summary[lang]}
   structuredData={scholarlyWork(work, lang, Astro.site!)}
+  ogCard={workCard}
 >
   <Fragment slot="head">
     <meta name="citation_title" content={work.title} />

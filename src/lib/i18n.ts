@@ -1,6 +1,11 @@
 import { topics } from '../data/topics';
 import type { Lang, Localized } from '../types';
 
+export const hreflangs: Record<Lang, string> = {
+  pt: 'pt-BR',
+  en: 'en',
+};
+
 export const routes = {
   home: { pt: '/', en: '/en/' },
   search: { pt: '/busca/', en: '/en/search/' },
@@ -12,6 +17,14 @@ export const routes = {
 
 export const homePath = (lang: Lang) => routes.home[lang];
 export const workPath = (lang: Lang, id: string) => routes.publications[lang] + id + '/';
+
+export function alternateLinks(paths: Localized): Record<string, string> {
+  return {
+    [hreflangs.pt]: paths.pt,
+    [hreflangs.en]: paths.en,
+    'x-default': paths.pt,
+  };
+}
 
 export function localePaths(pathname: string): Localized {
   const path = pathname.replace(/\/?$/, '/');

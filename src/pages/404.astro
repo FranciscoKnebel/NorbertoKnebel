@@ -1,5 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { routes } from '../lib/i18n';
+
+const recoveryPt = [
+  { href: routes.home.pt, label: 'Início' },
+  { href: routes.publications.pt, label: 'Publicações' },
+  { href: '/#research', label: 'Linhas de pesquisa' },
+  { href: routes.background.pt, label: 'Trajetória' },
+  { href: routes.cv.pt, label: 'Currículo' },
+  { href: routes.search.pt, label: 'Buscar no site' },
+];
+
+const recoveryEn = [
+  { href: routes.home.en, label: 'Home' },
+  { href: routes.publications.en, label: 'Publications' },
+  { href: '/en/#research', label: 'Research areas' },
+  { href: routes.background.en, label: 'Background' },
+  { href: routes.cv.en, label: 'CV' },
+  { href: routes.search.en, label: 'Search' },
+];
 ---
 
 <Layout
@@ -8,13 +27,70 @@ import Layout from '../layouts/Layout.astro';
   title="Página não encontrada"
   description="Página não encontrada. Page not found."
 >
-  <div class="grid min-h-[65vh] content-center gap-6 py-16">
+  <section class="missing" aria-labelledby="missing-title">
     <p class="eyebrow">404</p>
-    <h1>Página não encontrada</h1>
+    <h1 id="missing-title">Página não encontrada</h1>
     <p class="copy text-xl" lang="en">Page not found</p>
-    <p class="copy flex flex-wrap gap-6">
-      <a href="/">Voltar ao início</a>
-      <a href="/en/" lang="en">Back to home</a>
+    <p class="copy">
+      O endereço acessado não existe ou foi movido. Use os atalhos abaixo para continuar navegando.
     </p>
-  </div>
+    <div class="recovery">
+      <nav aria-label="Atalhos em português">
+        <h2>Português</h2>
+        <ul>
+          {
+            recoveryPt.map(({ href, label }) => (
+              <li>
+                <a class="outbound" href={href}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <nav aria-label="Shortcuts in English" lang="en">
+        <h2>English</h2>
+        <ul>
+          {
+            recoveryEn.map(({ href, label }) => (
+              <li>
+                <a class="outbound" href={href}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .missing {
+    display: grid;
+    min-height: 65vh;
+    align-content: center;
+    gap: 1.25rem;
+    padding-block: 3rem 4rem;
+    max-width: 52rem;
+  }
+  .recovery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.5rem 3rem;
+    margin-top: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.5rem;
+  }
+</style>

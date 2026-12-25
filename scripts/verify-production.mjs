@@ -44,17 +44,32 @@ export async function verifySite(base, revision, request = fetch) {
 
   // Reject an old release before downloading the rest of the site.
   await checkPage('/');
+  const sitemap = await (await get('/sitemap.xml')).text();
+  function sitemapPaths(xml) {
+    return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, href]) => {
+      const url = new URL(href);
+      if (
+        href !== origin + url.pathname ||
+        !url.pathname.endsWith('/') ||
+        searches.includes(url.pathname)
+      ) {
+        throw new Error('Unexpected sitemap entry ' + href);
+      }
+      return url.pathname;
+    });
+  }
+  const paths = sitemapPaths(sitemap);
   const index = await (await get('/sitemap-index.xml')).text();
   if (!index.includes('<loc>' + origin + '/sitemap-0.xml</loc>'))
     throw new Error('Invalid sitemap index');
-  const sitemap = await (await get('/sitemap-0.xml')).text();
-  const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, href]) => {
-    const url = new URL(href);
-    if (url.origin !== origin || !url.pathname.endsWith('/') || searches.includes(url.pathname)) {
-      throw new Error('Unexpected sitemap entry ' + href);
-    }
-    return url.pathname;
-  });
+  const sitemap0 = await (await get('/sitemap-0.xml')).text();
+  const paths0 = sitemapPaths(sitemap0);
+  if (
+    paths0.length !== paths.length ||
+    JSON.stringify([...paths0].sort()) !== JSON.stringify([...paths].sort())
+  ) {
+    throw new Error('Sitemap mismatch between /sitemap.xml and /sitemap-0.xml');
+  }
   const required = [
     '/',
     '/en/',
@@ -101,15 +116,23 @@ export async function verifySite(base, revision, request = fetch) {
     if (pdf.subarray(0, 5).toString() !== '%PDF-' || !pdf.subarray(-24).includes('%%EOF')) {
       throw new Error('Invalid CV for ' + lang);
     }
-    const image = lang === 'pt' ? '/og-image.pt.png' : '/og-image.en.png';
-    const png = Buffer.from(await (await get(image)).arrayBuffer());
-    if (
-      png.length < 24 ||
-      png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' ||
-      png.readUInt32BE(16) !== 1200 ||
-      png.readUInt32BE(20) !== 630
-    ) {
-      throw new Error('Invalid sharing image for ' + lang);
+    const socialImages = [
+      `/og-image.${lang}.png`,
+      ...['publications', 'background', 'cv', 'privacy', 'city', 'data', 'housing'].map(
+        (card) => `/og/${lang}/${card}.png`,
+      ),
+    ];
+    for (const image of socialImages) {
+      const png = Buffer.from(await (await get(image)).arrayBuffer());
+      if (
+        png.length < 24 ||
+        png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' ||
+        png.subarray(-12).toString('hex') !== '0000000049454e44ae426082' ||
+        png.readUInt32BE(16) !== 1200 ||
+        png.readUInt32BE(20) !== 630
+      ) {
+        throw new Error('Invalid sharing image ' + image);
+      }
     }
   }
   const bib = await (await get('/publications.bib')).text();

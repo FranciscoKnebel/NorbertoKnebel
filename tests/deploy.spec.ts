@@ -29,3 +29,18 @@ test('an HTML fallback at a download URL cannot pass the deployment check', asyn
     'Invalid CV for pt',
   );
 });
+
+test('the indexed sitemap must use the canonical origin for every URL', async ({ baseURL }) => {
+  const request = async (input: URL) => {
+    const response = await fetch(input);
+    if (input.pathname !== '/sitemap-0.xml') return response;
+    const xml = (await response.text()).replace(
+      '<loc>https://norberto.knebel.inf.br/',
+      '<loc>https://example.org/',
+    );
+    return new Response(xml);
+  };
+  await expect(verifySite(baseURL!, process.env.BUILD_REVISION, request)).rejects.toThrow(
+    'Unexpected sitemap entry https://example.org/',
+  );
+});

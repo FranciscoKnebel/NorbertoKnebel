@@ -4,6 +4,7 @@ import sharp from 'sharp';
 import { jsonLd } from '../src/lib/structured-data';
 import { localePaths, routes } from '../src/lib/i18n';
 import { workById } from '../src/lib/publications';
+import { socialCardKeys, socialCardPath } from '../src/lib/social-cards';
 import { profile } from '../src/data/profile';
 
 test('sharing assets and metadata use the active language and current identity', async ({
@@ -11,11 +12,15 @@ test('sharing assets and metadata use the active language and current identity',
 }) => {
   await page.route(/^https:/, (route) => route.abort());
   const base = 'https://norberto.knebel.inf.br';
-  const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
-  expect(readFileSync('dist/robots.txt', 'utf8')).toContain(base + '/sitemap-index.xml');
+  const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
+  expect(readFileSync('dist/robots.txt', 'utf8')).toContain(base + '/sitemap.xml');
   for (const [route, image] of [
     ['/en/', '/og-image.en.png'],
     ['/', '/og-image.pt.png'],
+    ['/publicacoes/', '/og/pt/publications.png'],
+    ['/en/publications/', '/og/en/publications.png'],
+    ['/pesquisa/direito-a-cidade/', '/og/pt/city.png'],
+    ['/en/research/right-to-the-city/', '/og/en/city.png'],
   ]) {
     await page.goto(route);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', base + route);
@@ -27,34 +32,62 @@ test('sharing assets and metadata use the active language and current identity',
       'content',
       base + image,
     );
-    const person = JSON.parse(
-      (await page.locator('script[type="application/ld+json"]').textContent())!,
-    );
-    expect(person['@type']).toEqual('Person');
-    expect(person.sameAs).toContain('https://orcid.org/0000-0003-0674-8872');
     expect(sitemap).toContain('href="' + base + route + '"');
-    expect(await sharp('dist' + image).metadata()).toMatchObject({
-      format: 'png',
-      width: 1200,
-      height: 630,
-    });
   }
-  for (const size of [192, 512]) {
-    expect(await sharp(`dist/icon-${size}.png`).metadata()).toMatchObject({
+  await page.goto('/');
+  const person = JSON.parse(
+    (await page.locator('script[type="application/ld+json"]').textContent())!,
+  );
+  expect(person['@type']).toEqual('Person');
+  expect(person.sameAs).toContain('https://orcid.org/0000-0003-0674-8872');
+
+  for (const lang of ['pt', 'en'] as const) {
+    for (const card of socialCardKeys) {
+      const path = socialCardPath(card, lang);
+      expect(await sharp('dist' + path).metadata(), path).toMatchObject({
+        format: 'png',
+        width: 1200,
+        height: 630,
+      });
+    }
+  }
+  for (const [file, size] of [
+    ['favicon-32.png', 32],
+    ['favicon-96.png', 96],
+    ['apple-touch-icon.png', 180],
+    ['icon-192.png', 192],
+    ['icon-512.png', 512],
+  ] as const) {
+    expect(await sharp(`dist/${file}`).metadata(), file).toMatchObject({
       width: size,
       height: size,
     });
   }
+  const ico = readFileSync('dist/favicon.ico');
+  expect(ico.readUInt16LE(0)).toBe(0);
+  expect(ico.readUInt16LE(2)).toBe(1);
+  expect(ico.readUInt16LE(4)).toBe(3);
 });
 
-test('404 offers both home pages and stays out of the index', async ({ page }) => {
+test('404 offers bilingual recovery links and stays out of the index', async ({ page }) => {
   await page.route(/^https:/, (route) => route.abort());
   await page.goto('/404.html');
   await expect(page).toHaveTitle('Página não encontrada | Norberto Knebel');
-  await expect(page.locator('main a[href="/en/"]')).toBeVisible();
-  await expect(page.locator('main a[href="/"]')).toBeVisible();
+  for (const href of [
+    '/',
+    '/publicacoes/',
+    '/trajetoria/',
+    '/cv/',
+    '/en/',
+    '/en/publications/',
+    '/en/background/',
+    '/en/cv/',
+  ]) {
+    await expect(page.locator(`main a[href="${href}"]`)).toBeVisible();
+  }
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await expect(page.locator('link[rel="canonical"], link[rel="alternate"]')).toHaveCount(0);
+  expect(readFileSync('dist/sitemap.xml', 'utf8')).not.toContain('/404');
   expect(readFileSync('dist/sitemap-0.xml', 'utf8')).not.toContain('/404');
 });
 
@@ -115,7 +148,7 @@ test('all translated pages point to the matching record and preserve contributor
     const { pt, en } = localePaths(path);
     expect(head.canonical, path).toEqual(origin + path);
     expect(head.alternates, path).toEqual({
-      pt: origin + pt,
+      'pt-BR': origin + pt,
       en: origin + en,
       'x-default': origin + pt,
     });
@@ -136,7 +169,10 @@ test('all translated pages point to the matching record and preserve contributor
       path,
     ).toEqual(work.translators);
   }
-  const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
+  const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
   const locations = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]);
   expect(indexed.sort()).toEqual(locations.sort());
+  const sitemap0 = readFileSync('dist/sitemap-0.xml', 'utf8');
+  const locations0 = Array.from(sitemap0.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]);
+  expect(indexed.sort()).toEqual(locations0.sort());
 });
