@@ -10,8 +10,8 @@ interface Props {
 const { lang } = Astro.props;
 const pt = lang === 'pt';
 const description = pt
-  ? 'O site não usa cookies de publicidade nem ferramentas de análise de audiência.'
-  : 'This site does not use advertising cookies or audience analytics.';
+  ? 'O site não usa cookies de publicidade. A medição de audiência só ocorre após consentimento explícito.'
+  : 'This site does not use advertising cookies. Audience analytics only run after explicit consent.';
 const schema = sectionPage(
   'privacy',
   ui[lang].footer.privacy,
@@ -46,6 +46,16 @@ const schema = sectionPage(
           : 'The site search runs in your browser using a local index. The publication catalogue includes your search terms and filters in the page address. They travel with that address when you share it or reload the page.'
       }
     </p>
+    <h2>{pt ? 'Medição de audiência (opcional)' : 'Audience analytics (optional)'}</h2>
+    <p>
+      {
+        pt
+          ? 'Quando a medição estiver ativada neste domínio, nenhum script do Google Analytics 4 é carregado e nenhum cookie analítico é criado antes do seu aceite. Sinais de publicidade e personalização de anúncios permanecem sempre desativados.'
+          : 'When analytics are enabled on this domain, no Google Analytics 4 scripts are loaded and no analytics cookies are created before you accept. Advertising and personalization signals remain permanently disabled.'
+      }
+    </p>
+    <p>{ui[lang].analytics.data}</p>
+    <p>{ui[lang].analytics.choice}</p>
     <h2>{pt ? 'Links e contato' : 'Links and contact'}</h2>
     <p>
       {

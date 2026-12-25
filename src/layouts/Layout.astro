@@ -8,6 +8,7 @@ import '../styles/global.css';
 
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
 import { alternateLinks, localePaths, homePath, routes } from '../lib/i18n';
 import { socialCardAlt, socialCardPath, type SocialCardKey } from '../lib/social-cards';
 import { homeGraph, jsonLd } from '../lib/structured-data';
@@ -44,6 +45,18 @@ const image = new URL(socialCardPath(ogCard, lang), site).href;
 const imageAlt = socialCardAlt(ogCard, lang);
 const schema =
   structuredData ?? (paths[lang] === homePath(lang) ? homeGraph(site, lang) : undefined);
+const measurementId = import.meta.env.NORBERTO_GA_ID || '';
+const analyticsEnabled = Boolean(measurementId && !noindex);
+function contentGroup(pathname: string): string {
+  if (pathname === routes.home[lang]) return 'home';
+  if (pathname === routes.publications[lang]) return 'publications';
+  if (pathname.startsWith(routes.publications[lang])) return 'work';
+  if (pathname === routes.background[lang]) return 'background';
+  if (pathname === routes.cv[lang]) return 'cv';
+  if (pathname === routes.privacy[lang]) return 'privacy';
+  return 'research';
+}
+const pageGroup = contentGroup(paths[lang]);
 ---
 
 <!doctype html>
@@ -110,6 +123,7 @@ const schema =
     <main id="main" class="shell" tabindex="-1" data-pagefind-body={noindex ? undefined : ''}>
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer lang={lang} showAnalyticsSettings={analyticsEnabled} />
+    {analyticsEnabled && <Analytics measurementId={measurementId} lang={lang} page={pageGroup} />}
   </body>
 </html>

@@ -55,6 +55,21 @@ export const ui = {
       copy: 'Copiar e-mail',
       copied: 'E-mail copiado',
       failed: 'Selecione o e-mail para copiar.',
+      analyticsSettings: 'Preferências de medição',
+    },
+    analytics: {
+      title: 'Medição de audiência',
+      notice:
+        'Se você aceitar, usaremos o Google Analytics 4 para medir visitas e interações com o site, sem publicidade.',
+      more: 'Ver detalhes',
+      data: 'Com sua autorização, enviamos ao Google o endereço canônico, o tipo e o idioma da página, a origem do site anterior, quando disponível, e os dados de campanha permitidos. Medimos cliques em linhas de pesquisa, downloads do currículo, cópias de citações e ações de contato, como copiar o e-mail, copiar o rascunho ou abrir o aplicativo de e-mail. Nenhum texto digitado, termo de busca ou endereço de e-mail é enviado à medição.',
+      choice:
+        'Sua escolha vale por 180 dias neste navegador. Os cookies analíticos expiram em até 90 dias. Para revogar o consentimento, abra “Preferências de medição” no rodapé e selecione “Revogar medição”.',
+      google: 'Como o Google usa dados de sites parceiros',
+      accept: 'Aceitar medição',
+      keep: 'Manter medição',
+      decline: 'Recusar',
+      revoke: 'Revogar medição',
     },
     triage: {
       toggle: 'Preparar mensagem de contato',
@@ -65,7 +80,7 @@ export const ui = {
         'Prazo ou data prevista, se houver;',
         'Resumo objetivo sem enviar CPF, senhas ou documentos sensíveis no primeiro contato.',
       ],
-      note: 'O rascunho abaixo é montado apenas no seu navegador. Nada é enviado a servidores ou ferramentas de análise.',
+      note: 'O rascunho é montado no seu navegador. O site não envia o texto a servidores nem a ferramentas de análise.',
       formLabel: 'Construtor de mensagem de contato',
       subjectPrefix: 'Contato via site',
       kindLegend: 'Motivo do contato',
@@ -153,6 +168,21 @@ export const ui = {
       copy: 'Copy email',
       copied: 'Email copied',
       failed: 'Select the email address to copy it.',
+      analyticsSettings: 'Analytics preferences',
+    },
+    analytics: {
+      title: 'Audience analytics',
+      notice:
+        'If you agree, we will use Google Analytics 4 to measure visits and interactions on this site, without advertising.',
+      more: 'Learn more',
+      data: 'With your consent, we send Google the canonical page URL, page type, language, referring site origin when available and approved campaign tags. We measure research area clicks, CV downloads, citation copies and contact actions such as copying the email address or draft and opening your email app. We never send typed text, search terms or email addresses to analytics.',
+      choice:
+        'Your choice lasts 180 days in this browser. Analytics cookies expire within 90 days. To withdraw consent, open “Analytics preferences” in the footer and select “Revoke consent”.',
+      google: 'How Google uses information from partner sites',
+      accept: 'Accept analytics',
+      keep: 'Keep enabled',
+      decline: 'Decline',
+      revoke: 'Revoke consent',
     },
     triage: {
       toggle: 'Prepare a contact message',

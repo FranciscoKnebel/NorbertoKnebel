@@ -4,6 +4,11 @@ import tailwindcss from '@tailwindcss/vite';
 import sirv from 'sirv';
 import { alternateLinks, localePaths, routes } from './src/lib/i18n';
 
+const gaMeasurementId = process.env.PUBLIC_GA_MEASUREMENT_ID?.trim() ?? '';
+if (gaMeasurementId && !/^G-[A-Z0-9]{10}$/.test(gaMeasurementId)) {
+  throw new Error('Invalid PUBLIC_GA_MEASUREMENT_ID format (expected G-XXXXXXXXXX)');
+}
+
 export default defineConfig({
   site: 'https://norberto.knebel.inf.br',
   integrations: [
@@ -28,7 +33,12 @@ export default defineConfig({
       },
     }),
   ],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    define: {
+      'import.meta.env.NORBERTO_GA_ID': JSON.stringify(gaMeasurementId),
+    },
+  },
   i18n: {
     defaultLocale: 'pt',
     locales: ['pt', 'en'],

@@ -1,0 +1,51 @@
+{
+  "sources": [
+    "linkedin",
+    "instagram",
+    "facebook",
+    "google",
+    "whatsapp",
+    "newsletter",
+    "lattes",
+    "orcid",
+    "researchgate",
+    "academia",
+    "partners",
+    "parceiros",
+    "print"
+  ],
+  "media": ["social", "email", "referral", "organic", "cpc", "qr", "profile"],
+  "destinations": {
+    "home": {
+      "paths": { "pt": "/", "en": "/en/" },
+      "campaign": { "pt": "institucional", "en": "institutional" }
+    },
+    "publications": {
+      "paths": { "pt": "/publicacoes/", "en": "/en/publications/" },
+      "campaign": { "pt": "publicacoes", "en": "publications" }
+    },
+    "background": {
+      "paths": { "pt": "/trajetoria/", "en": "/en/background/" },
+      "campaign": { "pt": "trajetoria", "en": "background" }
+    },
+    "cv": {
+      "paths": { "pt": "/cv/", "en": "/en/cv/" },
+      "campaign": { "pt": "curriculo", "en": "cv" }
+    },
+    "city": {
+      "paths": { "pt": "/pesquisa/direito-a-cidade/", "en": "/en/research/right-to-the-city/" },
+      "campaign": { "pt": "direito_a_cidade", "en": "right_to_the_city" }
+    },
+    "data": {
+      "paths": {
+        "pt": "/pesquisa/tecnologia-e-sociedade/",
+        "en": "/en/research/technology-and-society/"
+      },
+      "campaign": { "pt": "tecnologia_sociedade", "en": "technology_society" }
+    },
+    "housing": {
+      "paths": { "pt": "/pesquisa/moradia-e-clima/", "en": "/en/research/housing-and-climate/" },
+      "campaign": { "pt": "moradia_clima", "en": "housing_climate" }
+    }
+  }
+}
